@@ -31,6 +31,12 @@ class Solution:
         self.n = len(matrix[0])
         total_len = self.m * self.n
 
+        if total_len == 1:
+            if matrix[0][0] == target:
+                return True
+            else:
+                return False
+
         left = 0
         right = total_len
 
@@ -47,7 +53,7 @@ class Solution:
         return False
 
 q = Solution()
-matrix = [[1,2,4,8],[10,11,12,13],[14,20,30,40]] 
-target = 10
+matrix = [[1]] 
+target = 2
 print(q.searchMatrix(matrix, target))
 
