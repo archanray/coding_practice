@@ -44,18 +44,18 @@ class Solution:
         while left < right:
             middle = left + ((right-left)//2)
             row, col = self.convertTo2Dindex(middle)
-            # print(row, col)
+            print(middle, row, col)
             if matrix[row][col] == target:
                 return True
 
             if matrix[row][col] > target:
-                right = middle-1
+                right = middle
             else:
                 left = middle+1
         return False
 
 q = Solution()
-matrix = [[1, 1]] 
-target = 2
+matrix = [[1,3,5,7],[10,11,16,20],[23,30,34,60]]
+target = 3
 print(q.searchMatrix(matrix, target))
 
