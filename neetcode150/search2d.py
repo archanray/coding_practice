@@ -5,6 +5,7 @@ class Solution:
         row_id = (14/4).__ceil__() = 4
         col_id = 4 - (14 - row_id*4) = 4-(12-12) = 2
         """
+        # print(flat_index, self.m, self.n)
         flat_index += 1
         assert flat_index <= self.m*self.n
         
@@ -40,9 +41,10 @@ class Solution:
         left = 0
         right = total_len
 
-        while left <= right:
+        while left < right:
             middle = left + ((right-left)//2)
             row, col = self.convertTo2Dindex(middle)
+            # print(row, col)
             if matrix[row][col] == target:
                 return True
 
@@ -53,7 +55,7 @@ class Solution:
         return False
 
 q = Solution()
-matrix = [[1]] 
+matrix = [[1, 1]] 
 target = 2
 print(q.searchMatrix(matrix, target))
 
