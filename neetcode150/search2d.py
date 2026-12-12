@@ -54,8 +54,24 @@ class Solution:
                 left = middle+1
         return False
 
+    def staircaseSearch(self, matrix, target):
+        """
+        O(m+n)
+        """
+        m, n = len(matrix), len(matrix[0])
+        r, c = 0, n-1
+        while r < m and c >= 0:
+            if matrix[r][c] > target:
+                c -= 1
+            elif matrix[r][c] < target:
+                r += 1
+            else:
+                return True
+        return False
+
+
 q = Solution()
 matrix = [[1,3,5,7],[10,11,16,20],[23,30,34,60]]
 target = 3
-print(q.searchMatrix(matrix, target))
+print(q.staircaseSearch(matrix, target))
 
