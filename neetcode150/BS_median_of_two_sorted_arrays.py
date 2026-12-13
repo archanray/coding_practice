@@ -19,9 +19,10 @@ class Solution:
             right2 = nums2[partion2+1] if partion2 + 1 < n else float("inf")
 
             if left1 <= right2 and left2 <= right1:
-                if m+n % 2 == 0:
+                if (m+n) % 2 == 0:
                     median = (max(left1, left2) + min(right1, right2)) / 2.0
                 else:
+                    print("THIS")
                     median = min(right1, right2)
                 return median
             elif left1 > right2:
@@ -32,6 +33,6 @@ class Solution:
 
 if __name__ == "__main__":
     q = Solution()
-    nums1 = [1,2]
-    nums2 = [3]
+    nums1 = [1,3]
+    nums2 = [2,4]
     print(q.findMedianSortedArrays(nums1, nums2))
