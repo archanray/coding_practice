@@ -1,6 +1,5 @@
 from typing import Optional
-from collections import deque
-from T_invert_binary_tree import TreeNode, build_tree, print_level_order, print_tree
+from T_invert_binary_tree import TreeNode, build_tree, print_level_order
 
 class Solution:
     def dfs(self, root):
