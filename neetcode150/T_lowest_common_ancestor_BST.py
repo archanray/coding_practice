@@ -32,7 +32,7 @@ class Solution:
                 LCA = LCA.left
             else:
                 return LCA
-        return TreeNode()
+        return None
 
 S = Solution()
 root = [5,3,8,1,4,7,9,None,2]
