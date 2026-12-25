@@ -12,7 +12,7 @@ class Solution:
             for i in range(n):
                 if visited[i]:
                     continue
-                current_distance = (abs(points[i][0] - points[node][0])) + (abs(points[0][i] - points[0][node]))
+                current_distance = (abs(points[i][0] - points[node][0])) + (abs(points[i][1] - points[node][1]))
                 dist[i] = min(dist[i], current_distance)
                 if next_node == -1 or dist[i] < dist[next_node]:
                     next_node = i
