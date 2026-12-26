@@ -14,7 +14,7 @@ class DSU:
         pv = self.find(v)
         if pu == pv:
             return False
-        self.comps = -1
+        self.comps -= 1
         if self.size[pu] < self.size[pv]:
             pu, pv = pv, pu
         self.size[pu] += self.size[pv]
