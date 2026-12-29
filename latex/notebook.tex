@@ -847,6 +847,74 @@ def ring_allreduce(tensor, rank, world_size):
     chunks = ring_reduce_scatter(tensor, rank, world_size)
     ring_allgather(chunks, rank, world_size)
 
+def naive_alltoall(tensor, rank, world_size):
+    """
+    Communication complexity for p processes and n bytes
+    total messages: p(p-1) sends p(p-1) receives
+    bytes sent per rank: So a total of (p-1)n/p sent bytes
+    aggregate bytes transmitted: n(p-1)
+    to reduce to p-1 rounds: 
+        for each round s in [p-1], 
+            send (r+s) mod p to (r+s) mod p
+            receive (r-s)mod p into (r-s) mod p chunk
+            
+        so every process has one sender and one receiver per round.
+    
+    All to all complexity:
+        T_a = p(p-1)(a+b n/p)
+    """
+    
+    assert tensor.ndim == 1
+    assert tensor.numel() % world_size == 0
+
+    input_chunks = list(tensor.chunk(world_size))
+
+    output = torch.empty_like(tensor)
+    output_chunks = list(output.chunk(world_size))
+
+    for src in range(world_size):
+        if rank == src:
+            output_chunks[rank].copy_(input_chunks[rank])
+            
+            for dst in range(world_size):
+                if dst != rank:
+                    dist.send(input_chunks[dst], dst=dst)
+        else:
+            dist.recv(output_chunks[src], src=src)
+
+    return output
+
+def pairwise_alltoall(tensor, rank, world_size):
+    """
+    Total communication time:
+        T_p = (p-1)(a+bn/p) assuming simultaneous full duplex comms
+    Speedup of A2A: 
+        S = T_a / T_p = p
+    Cpompared to rind reduceScatter:
+        S = 1
+    """
+    
+    assert tensor.ndim == 1
+    assert tensor.numel() % world_size == 0
+
+    input_chunks = list(tensor.chunk(world_size))
+
+    output = torch.empty_like(tensor)
+    output_chunks = list(output.chunk(world_size))
+
+    # Local copy
+    output_chunks[rank].copy_(input_chunks[rank])
+
+    for step in range(1, world_size):
+        send_idx = (rank+step) % world_size
+        receive_idx = (rank-step) % world_size
+        send_req = dist.isend(input_chunks[send_idx], dst = send_idx)
+        recv_req = dist.irecv(output_chunks[receive_idx], src = receive_idx)
+        
+        send_req.wait()
+        recv_req.wait()
+    return output
+
 def worker(rank, world_size, exercise):
     dist.init_process_group(
         backend="gloo",
@@ -892,16 +960,396 @@ def worker(rank, world_size, exercise):
         torch.testing.assert_close(tensor, reference)
 
         print(f"Rank {rank}: {tensor}")
+    
+    if exercise == 7:
+        tensor = torch.arange(
+            2 * world_size, dtype=torch.float32
+        ) + 10 * rank
+
+        output = naive_alltoall(tensor, rank, world_size)
+
+        reference = torch.empty_like(tensor)
+        dist.all_to_all_single(reference, tensor)
+
+        torch.testing.assert_close(output, reference)
+
+        print(f"Rank {rank}: {output}")
 
     dist.destroy_process_group()
 
 
 if __name__ == "__main__":
-    world_size = 6
-    exercise = 6
+    world_size = 4
+    exercise = 7
     mp.spawn(worker, args=(world_size,exercise), nprocs=world_size)
+    
+    """
+    Question:
+    Model params = 7B, 8 GPUs, BF16 grad prec, 100 GB/s bandwidth/ GPU,
+    10 mu s latency, 200 ms forward+backward computation per step,
+    DDP distributed strategy, Rind allReduce collective.
+    
+    Assume one gradient synchronization per training step, a single communication bucket, and initially no computation–communication overlap.
+    
+    my comments:
+    since DDP, all GPU holds the model completely.
+    Since each gpu computes gradient independently, and BF16 2 bytes, we have 7x2 GB = 14 GB
+    Chunk size is n/p = 14/8 = 1.75 GB.
+    
+    Questions:
+    1. How many bytes of gradients does each GPU hold? 14GB
+    2. How many bytes does each GPU transmit during AllReduce? Each phase executes p-1 rounds. So a total of 2(p-1)n/p = 24.5 GB
+    3. What is the total AllReduce time? 2(p-1)(a+bn/p), latency is 2(p-1)a and rest is bandwidth. 245.14 ms.
+    4. What percentage of the training step is spent communicating? 245.14 / 200 ms + 245.14
+    5. Assuming perfect computation–communication overlap is possible, what is the theoretical minimum step time? max(T_comm, T_comp) = 245.14 ms.
+    6. Would doubling the number of GPUs to 16 necessarily improve training throughput? No. as p increases 4 also increases. 
+    """
 \end{lstlisting}
 \end{notes}
+\subsection{Distributed Training: Communication Cost Estimation}
+
+\paragraph{Communication model.}
+Let $p$ denote the number of GPUs, $n$ the tensor size in bytes
+\emph{per GPU}, $\alpha$ the message startup latency, and
+$\beta=1/B$ the inverse of the effective bandwidth $B$ (bytes/sec).
+The cost of communicating a message of $n$ bytes is
+\[
+    T(n) = \alpha + \beta n.
+\]
+Communication is \emph{latency-bound} when $n \ll \alpha/\beta$
+and \emph{bandwidth-bound} when $n \gg \alpha/\beta$.
+Under simultaneous, contention-free, full-duplex communication,
+the duration of a round is determined by its slowest transmission.
+Distinguish between the total number of messages, aggregate bytes
+transmitted, bytes transmitted per GPU, and critical-path time.
+A matching send and receive constitute a single transmission.
+
+\paragraph{Collective communication costs.}
+Assume equally sized chunks, negligible local computation costs,
+and let $L=\lceil\log_2 p\rceil$.
+
+\begin{center}
+\begin{tabular}{lcc}
+\hline
+Collective & Communication time & Aggregate bytes \\
+\hline
+Naive AllReduce
+    & $2(p-1)(\alpha+\beta n)$
+    & $2(p-1)n$ \\
+Tree AllReduce
+    & $2L(\alpha+\beta n)$
+    & $2(p-1)n$ \\
+Ring ReduceScatter
+    & $(p-1)(\alpha+\beta n/p)$
+    & $(p-1)n$ \\
+Ring AllGather
+    & $(p-1)(\alpha+\beta n/p)$
+    & $(p-1)n$ \\
+Ring AllReduce
+    & $2(p-1)(\alpha+\beta n/p)$
+    & $2(p-1)n$ \\
+Pairwise All-to-All
+    & $(p-1)(\alpha+\beta n/p)$
+    & $(p-1)n$ \\
+\hline
+\end{tabular}
+\end{center}
+
+Here $n$ denotes the full reconstructed tensor size for AllGather.
+Recall that
+\[
+    \boxed{\text{AllReduce} =
+    \text{ReduceScatter} + \text{AllGather}.}
+\]
+For a power-of-two number of processes, recursive halving and
+doubling (Rabenseifner's algorithm) achieves
+\[
+    T_{\mathrm{AR}}
+    =2\alpha\log_2p+2\beta n\frac{p-1}{p},
+\]
+combining logarithmic latency with bandwidth-optimal communication
+volume under the standard reduction model.
+
+\paragraph{Distributed Data Parallel (DDP).}
+Let $P$ denote the number of model parameters and $b$ the number of
+bytes per gradient element. FP32 requires 4 bytes, whereas FP16
+and BF16 require 2 bytes. In DDP, each GPU holds a complete model
+replica and computes gradients for all parameters using its local
+mini-batch. Therefore,
+\[
+    \boxed{n=Pb,\qquad
+    n_{\mathrm{chunk}}=\frac{Pb}{p}.}
+\]
+Using Ring AllReduce, the total bytes transmitted per GPU and
+the corresponding communication time are
+\[
+    \boxed{
+    V_{\mathrm{sent}}=2\frac{p-1}{p}Pb,\qquad
+    T_{\mathrm{comm}}=2(p-1)\alpha+
+    \frac{2(p-1)Pb}{pB}.
+    }
+\]
+Each GPU receives an equal amount of data. For large $p$ and
+bandwidth-dominated communication,
+$T_{\mathrm{comm}}\approx 2Pb/B$.
+Thus, increasing the number of GPUs does not proportionally
+decrease the gradient synchronization cost.
+
+\paragraph{Computation--communication overlap.}
+Let $T_c$ denote computation time and $T_m$ communication time.
+Without overlap, the training step time and communication fraction
+are
+\[
+    T_{\mathrm{step}}=T_c+T_m,\qquad
+    f_{\mathrm{comm}}=\frac{T_m}{T_c+T_m}.
+\]
+Under ideal overlap,
+\[
+    \boxed{T_{\mathrm{step}}^{\mathrm{ideal}}
+    =\max\{T_c,T_m\}.}
+\]
+Gradient bucketing enables communication of already computed
+gradients while backpropagation continues. Smaller buckets provide
+more opportunities for overlap but incur greater message startup
+overhead. Larger buckets amortize latency but delay communication.
+The ideal overlap bound may be unattainable due to data dependencies.
+
+\paragraph{Scaling efficiency.}
+Under strong scaling, the global batch size remains fixed.
+Assuming ideal computational scaling, $T_c(p)=T_c(1)/p$.
+Without communication overlap, the DDP training step time is
+approximately
+\[
+    T_{\mathrm{step}}(p)=
+    \frac{T_c(1)}{p}
+    +2(p-1)\alpha
+    +2\frac{p-1}{p}\frac{Pb}{B}.
+\]
+The speedup and parallel efficiency are
+\[
+    S(p)=\frac{T_{\mathrm{step}}(1)}
+    {T_{\mathrm{step}}(p)},\qquad
+    E(p)=\frac{S(p)}{p}.
+\]
+Increasing $p$ eventually yields diminishing returns as
+communication dominates computation. Under weak scaling, the
+local batch size remains fixed and the global batch size increases
+proportionally to $p$.
+
+\paragraph{Other parallelization strategies.}
+In fully sharded data parallelism (FSDP), parameters, gradients,
+and optimizer states are partitioned across GPUs. Parameters are
+materialized using AllGather, and gradients are distributed using
+ReduceScatter. In tensor parallelism, individual matrix operations
+are partitioned across GPUs, and communication typically depends
+on activation sizes. For a local batch of $m$ sequences, sequence
+length $\ell$, hidden dimension $h$, and $b$ bytes per activation,
+a full hidden-state tensor occupies $m\ell hb$ bytes.
+In expert parallelism, mixture-of-experts (MoE) layers use
+All-to-All to dispatch token representations to experts and return
+their outputs. Assuming balanced top-$k$ routing, uniform
+destinations, and no token dropping, the approximate forward-pass
+communication volume sent per GPU per MoE layer is
+\[
+    V_{\mathrm{MoE}}
+    =2\frac{p-1}{p}km\ell hb.
+\]
+Network topology, routing imbalance, congestion, and cross-node
+bandwidth can substantially affect observed communication times.
+
+\paragraph{Worked interview example.}
+Consider a 7-billion-parameter model trained using DDP on 8 GPUs
+with BF16 gradients, effective bandwidth $B=100$ GB/s,
+$\alpha=10\,\mu$s, and computation time $T_c=200$ ms.
+Assuming a single Ring AllReduce and decimal storage units,
+\begin{align*}
+    n &= 7\times10^9\times2=14~\mathrm{GB},\\
+    n_{\mathrm{chunk}} &= 14/8=1.75~\mathrm{GB},\\
+    V_{\mathrm{sent}} &= 2(7)(1.75)=24.5~\mathrm{GB},\\
+    T_{\mathrm{comm}} &= 14\left(10^{-5}
+        +\frac{1.75}{100}\right)
+        =245.14~\mathrm{ms},\\
+    T_{\mathrm{step}} &= 200+245.14=445.14~\mathrm{ms},\\
+    f_{\mathrm{comm}} &= 245.14/445.14\approx55.1\%,\\
+    T_{\mathrm{step}}^{\mathrm{ideal}}
+        &=\max\{200,245.14\}=245.14~\mathrm{ms}.
+\end{align*}
+
+\paragraph{Interview checklist.}
+Before estimating distributed training costs, identify
+(i) what is replicated and what is partitioned,
+(ii) the tensor dimensions and numerical precision,
+(iii) the collective being performed,
+(iv) the number of communication rounds and bytes per round,
+(v) the number of collective invocations per training step,
+and (vi) the extent of computation--communication overlap.
+Always verify dimensional consistency.
+
+\subsection{Practice Questions: Distributed Training Costs}
+
+\paragraph{Question 1 (DDP and strong scaling).}
+Consider a model with 12 billion parameters trained using DDP
+over 16 GPUs with BF16 gradients. Assume Ring AllReduce,
+an effective bandwidth of 200 GB/s, negligible communication
+latency, and a forward and backward computation time of 150 ms
+per GPU.
+
+\begin{enumerate}
+    \item How much gradient memory does each GPU require?
+    \item What is the size of each communication chunk?
+    \item How many bytes does each GPU transmit per training step?
+    \item What is the total communication time?
+    \item What fraction of the training step is spent communicating
+    in the absence of overlap?
+    \item What is the minimum theoretical step time under ideal
+    computation--communication overlap?
+    \item Suppose we double the number of GPUs while keeping the
+    global batch size fixed. Assuming perfect computational
+    scaling, what is the resulting speedup with and without
+    ideal overlap?
+\end{enumerate}
+
+\paragraph{Solution.}
+Each GPU maintains a complete gradient tensor. Since BF16
+occupies two bytes per element,
+\begin{align*}
+    n &= 12\times10^9\times2=24~\mathrm{GB},\\
+    n_{\mathrm{chunk}} &= \frac{24}{16}=1.5~\mathrm{GB},\\
+    V_{\mathrm{sent}} &= 2(16-1)(1.5)=45~\mathrm{GB},\\
+    T_{\mathrm{comm}} &= \frac{45}{200}
+    =225~\mathrm{ms}.
+\end{align*}
+
+Without overlap,
+\[
+    T_{\mathrm{step}}=150+225=375~\mathrm{ms},
+    \qquad
+    f_{\mathrm{comm}}=\frac{225}{375}=60\%.
+\]
+
+Under ideal overlap,
+\[
+    T_{\mathrm{step}}^{\mathrm{ideal}}
+    =\max\{150,225\}=225~\mathrm{ms}.
+\]
+
+Increasing the number of GPUs to 32 gives
+\begin{align*}
+    T_c(32)&=75~\mathrm{ms},\\
+    V_{\mathrm{sent}}(32)
+    &=2\frac{31}{32}\times24=46.5~\mathrm{GB},\\
+    T_m(32)&=\frac{46.5}{200}=232.5~\mathrm{ms}.
+\end{align*}
+
+Consequently, without overlap,
+\[
+    S=\frac{375}{75+232.5}\approx1.22.
+\]
+Under ideal overlap,
+\[
+    S_{\mathrm{ideal}}
+    =\frac{225}{232.5}\approx0.968.
+\]
+
+\textbf{Takeaway.}
+Doubling the number of GPUs yields only a $1.22\times$ speedup
+without overlap. Under ideal overlap, training actually becomes
+slower because communication already dominates the critical path
+and its cost increases with the number of GPUs.
+
+\bigskip
+\hrule
+\bigskip
+
+\paragraph{Question 2 (Mixture-of-Experts and All-to-All).}
+Consider an MoE layer distributed across 8 GPUs, with one expert
+per GPU. Each GPU initially holds 4096 tokens, each represented
+by a BF16 embedding of dimension 4096. The router uses top-2
+routing. Assume perfectly balanced routing, uniform destinations,
+no token dropping, and equal input and output embedding dimensions.
+Each GPU has an effective bandwidth of 50 GB/s and a message
+startup latency of $10~\mu$s.
+
+\begin{enumerate}
+    \item How many bytes does the original local activation
+    tensor occupy?
+    \item How many bytes must each GPU prepare for dispatch
+    after top-2 routing?
+    \item How many bytes does each GPU transmit over the network
+    during dispatch?
+    \item How many bytes does each GPU transmit during the
+    complete forward pass of this MoE layer?
+    \item What is the communication time using pairwise
+    All-to-All?
+    \item If the model contains 32 such MoE layers, what is
+    the total forward-pass communication time, assuming no
+    overlap?
+\end{enumerate}
+
+\paragraph{Solution.}
+Let $N=4096$ denote the number of local tokens, $h=4096$ the
+hidden dimension, $b=2$ the bytes per element, and $k=2$ the
+routing multiplicity.
+
+The original activation tensor occupies
+\[
+    n_0=Nhb
+    =4096\times4096\times2
+    =33{,}554{,}432~\mathrm{bytes}
+    =32~\mathrm{MiB}.
+\]
+
+Top-2 routing produces two assignments per token. Hence, the
+total dispatch payload is
+\[
+    n=kn_0=64~\mathrm{MiB}.
+\]
+
+Since a fraction $1/p$ of the assignments remains local, the
+network communication volume per GPU during dispatch is
+\[
+    V_{\mathrm{dispatch}}
+    =\frac{p-1}{p}n
+    =\frac78\times64
+    =56~\mathrm{MiB}.
+\]
+
+The expert outputs must subsequently be returned to their
+originating GPUs. Consequently,
+\[
+    V_{\mathrm{forward}}
+    =2V_{\mathrm{dispatch}}
+    =112~\mathrm{MiB}.
+\]
+
+Each All-to-All requires $p-1$ rounds, with a message size
+of $n/p=8~\mathrm{MiB}$. Therefore,
+\begin{align*}
+    T_{\mathrm{forward}}
+    &=2(p-1)\left(\alpha+\frac{n}{pB}\right)\\
+    &=14\left(10^{-5}
+    +\frac{8\times2^{20}}{50\times10^9}\right)\\
+    &\approx2.489~\mathrm{ms}.
+\end{align*}
+
+Across 32 MoE layers,
+\[
+    \boxed{
+    T_{\mathrm{total}}\approx32\times2.489
+    =79.64~\mathrm{ms}.
+    }
+\]
+
+This estimate excludes backward communication, routing metadata,
+packing and unpacking costs, expert computation, and congestion.
+
+\textbf{Takeaway.}
+DDP gradient communication scales primarily with the number of
+model parameters, whereas MoE activation communication scales
+with the number of tokens, embedding dimension, routing
+multiplicity, and number of MoE layers. Increasing the number
+of experts alone does not proportionally increase communication
+volume when the routing multiplicity remains fixed.
 
 
 % ===== Day 5 =====

@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.25 (MiKTeX 23.10.12) (preloaded format=pdflatex 2023.11.26)  29 DEC 2026 14:07
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (MiKTeX 23.10.12) (preloaded format=pdflatex 2023.11.26)  29 DEC 2026 15:16
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -581,217 +581,217 @@ File: ts1lmtt.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 Day 4.
 [12
 
-] [13] [14] [15] [16] [17] [18]
+] [13] [14] [15] [16] [17] [18] [19] [20] [21] [22] [23] [24] [25]
 Day 5.
-LaTeX Font Info:    Trying to load font information for TS1+lmr on input line 914.
+LaTeX Font Info:    Trying to load font information for TS1+lmr on input line 1362.
 (C:\Users\Archan\AppData\Local\Programs\MiKTeX\tex/latex/lm\ts1lmr.fd
 File: ts1lmr.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <14.4> on input line 938.
+(Font)              <14.4> on input line 1386.
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <10> on input line 938.
+(Font)              <10> on input line 1386.
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <7> on input line 938.
+(Font)              <7> on input line 1386.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 938.
+(hyperref)                removing `math shift' on input line 1386.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 938.
+(hyperref)                removing `math shift' on input line 1386.
 
-[19
+[26
 
-] [20] [21]
+] [27] [28]
 Day 6.
-[22
+[29
 
-] [23] [24]
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 1234.
-
+] [30] [31]
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 1234.
+(hyperref)                removing `math shift' on input line 1682.
 
-[25] [26]
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `math shift' on input line 1682.
+
+[32] [33]
 Day 7.
-[27
-
-] [28] [29]
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 1454.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 1454.
-
-[30] [31] [32] [33]
-Day 8.
 [34
 
-] [35] [36] [37]
+] [35] [36]
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `math shift' on input line 1902.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `math shift' on input line 1902.
+
+[37] [38] [39] [40]
+Day 8.
+[41
+
+] [42] [43] [44]
 Day 9.
-[38
+[45
 
-] [39]
+] [46]
 Day 10.
-[40
-
-]
-Underfull \hbox (badness 1681) in paragraph at lines 2003--2003
-[]\T1/lmr/m/n/10.95 Analyze \T1/lmr/bx/n/10.95 KV Cache op-ti-miza-tion meth-ods \T1/lmr/m/n/10.95 (Page-dAt-ten-tion, Multi-Query, and
- []
-
-[41] [42]
-Day 11.
-[43
-
-] [44] [45] [46]
-Day 12.
 [47
 
 ]
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 2245.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 2245.
+Underfull \hbox (badness 1681) in paragraph at lines 2451--2451
+[]\T1/lmr/m/n/10.95 Analyze \T1/lmr/bx/n/10.95 KV Cache op-ti-miza-tion meth-ods \T1/lmr/m/n/10.95 (Page-dAt-ten-tion, Multi-Query, and
+ []
 
 [48] [49]
-Day 13.
+Day 11.
 [50
 
 ] [51] [52] [53]
-Day 14.
+Day 12.
 [54
-
-] [55] [56] [57]
-Day 15.
-[58
-
-] [59] [60]
-Day 16.
-[61
-
-] [62] [63]
-Day 17.
-[64
 
 ]
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 2945.
+(hyperref)                removing `math shift' on input line 2693.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 2945.
+(hyperref)                removing `math shift' on input line 2693.
 
-[65] [66]
+[55] [56]
+Day 13.
+[57
+
+] [58] [59] [60]
+Day 14.
+[61
+
+] [62] [63] [64]
+Day 15.
+[65
+
+] [66] [67]
+Day 16.
+[68
+
+] [69] [70]
+Day 17.
+[71
+
+]
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `math shift' on input line 3393.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `math shift' on input line 3393.
+
+[72] [73]
 Day 18.
-[67
+[74
 
-] [68] [69]
+] [75] [76]
 Day 19.
-[70
-
-] [71] [72]
-Day 20.
-[73
-
-] [74] [75] [76]
-Day 21.
 [77
 
 ] [78] [79]
-Day 22.
+Day 20.
 [80
 
-] [81]
-Day 23.
-[82
+] [81] [82] [83]
+Day 21.
+[84
 
-] [83] [84]
-Day 24.
-[85
-
-]
-Day 25.
-[86
-
-]
-Day 26.
+] [85] [86]
+Day 22.
 [87
 
-]
-Day 27.
-[88
+] [88]
+Day 23.
+[89
 
-] [89]
-Day 28.
-[90
-
-] [91]
-Day 29.
+] [90] [91]
+Day 24.
 [92
 
 ]
-Day 30.
+Day 25.
 [93
 
 ]
-Day 31.
+Day 26.
 [94
 
 ]
-Day 32.
+Day 27.
 [95
 
-]
-Day 33.
-[96
-
-]
-Day 34.
+] [96]
+Day 28.
 [97
 
 ] [98]
-Day 35.
+Day 29.
 [99
 
-] [100]
-Day 36.
+]
+Day 30.
+[100
+
+]
+Day 31.
 [101
 
 ]
-Day 37.
+Day 32.
 [102
 
 ]
-Day 38.
+Day 33.
 [103
 
 ]
-Day 39.
+Day 34.
 [104
+
+] [105]
+Day 35.
+[106
+
+] [107]
+Day 36.
+[108
+
+]
+Day 37.
+[109
+
+]
+Day 38.
+[110
+
+]
+Day 39.
+[111
 
 ]
 Day 40.
-[105
+[112
 
 ]
 Day 41.
-[106
+[113
 
 ]
 Day 42.
-[107
+[114
 
 ] (notebook.aux)
  ***********
@@ -802,17 +802,17 @@ Package rerunfilecheck Info: File `notebook.out' has not changed.
 (rerunfilecheck)             Checksum: 8F1B9D0490608BDD6DAEB8F4A6DE655A;26337.
  ) 
 Here is how much of TeX's memory you used:
- 16923 strings out of 474587
- 260650 string characters out of 5745229
+ 17078 strings out of 474587
+ 263055 string characters out of 5745229
  2487558 words of memory out of 5000000
- 35883 multiletter control sequences out of 15000+600000
- 658755 words of font info for 91 fonts, out of 8000000 for 9000
+ 35898 multiletter control sequences out of 15000+600000
+ 664735 words of font info for 93 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
  79i,13n,93p,752b,2042s stack positions out of 10000i,1000n,20000p,200000b,200000s
 <C:/Users/Archan/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmbx10.pfb><C:/Users/Archan/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmbx12.pfb><C:/Users/Archan/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmex10.pfb><C:/Users/Archan/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmmi10.pfb><C:/Users/Archan/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmmi12.pfb><C:/Users/Archan/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmmi8.pfb><C:/Users/Archan/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr10.pfb><C:/Users/Archan/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr12.pfb><C:/Users/Archan/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr8.pfb><C:/Users/Archan/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmri10.pfb><C:/Users/Archan/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmri12.pfb><C:/Users/Archan/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmss10.pfb><C:/Users/Archan/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmssbx10.pfb><C:/Users/Archan/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmsy10.pfb><C:/Users/Archan/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmsy8.pfb><C:/Users/Archan/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmsy9.pfb><C:/Users/Archan/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmtk10.pfb><C:/Users/Archan/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmtt10.pfb><C:/Users/Archan/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmtt9.pfb>
-Output written on notebook.pdf (111 pages, 1113576 bytes).
+Output written on notebook.pdf (118 pages, 1166254 bytes).
 PDF statistics:
- 4834 PDF objects out of 5155 (max. 8388607)
- 3015 named destinations out of 3580 (max. 500000)
+ 5022 PDF objects out of 5155 (max. 8388607)
+ 3153 named destinations out of 3580 (max. 500000)
  1473 words of extra memory for PDF output out of 10000 (max. 10000000)
 

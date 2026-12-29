@@ -164,6 +164,22 @@ def ring_allreduce(tensor, rank, world_size):
     ring_allgather(chunks, rank, world_size)
 
 def naive_alltoall(tensor, rank, world_size):
+    """
+    Communication complexity for p processes and n bytes
+    total messages: p(p-1) sends p(p-1) receives
+    bytes sent per rank: So a total of (p-1)n/p sent bytes
+    aggregate bytes transmitted: n(p-1)
+    to reduce to p-1 rounds: 
+        for each round s in [p-1], 
+            send (r+s) mod p to (r+s) mod p
+            receive (r-s)mod p into (r-s) mod p chunk
+            
+        so every process has one sender and one receiver per round.
+    
+    All to all complexity:
+        T_a = p(p-1)(a+b n/p)
+    """
+    
     assert tensor.ndim == 1
     assert tensor.numel() % world_size == 0
 
@@ -174,12 +190,45 @@ def naive_alltoall(tensor, rank, world_size):
 
     for src in range(world_size):
         if rank == src:
-            # TODO
-            pass
+            output_chunks[rank].copy_(input_chunks[rank])
+            
+            for dst in range(world_size):
+                if dst != rank:
+                    dist.send(input_chunks[dst], dst=dst)
         else:
-            # TODO
-            pass
+            dist.recv(output_chunks[src], src=src)
 
+    return output
+
+def pairwise_alltoall(tensor, rank, world_size):
+    """
+    Total communication time:
+        T_p = (p-1)(a+bn/p) assuming simultaneous full duplex comms
+    Speedup of A2A: 
+        S = T_a / T_p = p
+    Cpompared to rind reduceScatter:
+        S = 1
+    """
+    
+    assert tensor.ndim == 1
+    assert tensor.numel() % world_size == 0
+
+    input_chunks = list(tensor.chunk(world_size))
+
+    output = torch.empty_like(tensor)
+    output_chunks = list(output.chunk(world_size))
+
+    # Local copy
+    output_chunks[rank].copy_(input_chunks[rank])
+
+    for step in range(1, world_size):
+        send_idx = (rank+step) % world_size
+        receive_idx = (rank-step) % world_size
+        send_req = dist.isend(input_chunks[send_idx], dst = send_idx)
+        recv_req = dist.irecv(output_chunks[receive_idx], src = receive_idx)
+        
+        send_req.wait()
+        recv_req.wait()
     return output
 
 def worker(rank, world_size, exercise):
@@ -249,3 +298,26 @@ if __name__ == "__main__":
     world_size = 4
     exercise = 7
     mp.spawn(worker, args=(world_size,exercise), nprocs=world_size)
+    
+    """
+    Question:
+    Model params = 7B, 8 GPUs, BF16 grad prec, 100 GB/s bandwidth/ GPU,
+    10 mu s latency, 200 ms forward+backward computation per step,
+    DDP distributed strategy, Rind allReduce collective.
+    
+    Assume one gradient synchronization per training step, a single communication bucket, and initially no computation–communication overlap.
+    
+    my comments:
+    since DDP, all GPU holds the model completely.
+    Since each gpu computes gradient independently, and BF16 2 bytes, we have 7x2 GB = 14 GB
+    Chunk size is n/p = 14/8 = 1.75 GB.
+    
+    Questions:
+    1. How many bytes of gradients does each GPU hold? 14GB
+    2. How many bytes does each GPU transmit during AllReduce? Each phase executes p-1 rounds. So a total of 2(p-1)n/p = 24.5 GB
+    3. What is the total AllReduce time? 2(p-1)(a+bn/p), latency is 2(p-1)a and rest is bandwidth. 245.14 ms.
+    4. What percentage of the training step is spent communicating? 245.14 / 200 ms + 245.14
+    5. Assuming perfect computation–communication overlap is possible, what is the theoretical minimum step time? max(T_comm, T_comp) = 245.14 ms.
+    6. Would doubling the number of GPUs to 16 necessarily improve training throughput? No. as p increases 4 also increases. 
+    """
+    
