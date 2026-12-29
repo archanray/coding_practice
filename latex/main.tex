@@ -1,0 +1,19 @@
+% Set main.tex as the Overleaf main document and use pdfLaTeX.
+% Edit notebook.tex as usual. Compile it directly for syntax highlighting.
+\RequirePackage{verbatim}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\leq}}
+\makeatletter
+\AddToHook{begindocument/end}{%
+  \renewenvironment{lstlisting}{%
+    \fontsize{9}{10.3}\selectfont
+    \setlength{\parskip}{0pt}%
+    \setlength{\leftmargini}{9pt}%
+    \def\FastSpace{\leavevmode\hskip\fontdimen2\font\relax}%
+    \let\@xobeysp\FastSpace
+    \let\OriginalLine\verbatim@processline
+    \def\verbatim@processline{\rightskip=0pt plus 1fil\OriginalLine}%
+    \verbatim
+  }{\endverbatim}%
+}
+\makeatother
+\input{notebook.tex}

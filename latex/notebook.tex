@@ -1,0 +1,4350 @@
+\documentclass[11pt,openany,oneside]{book}
+\usepackage[paperwidth=7.9in,paperheight=10.5in,hmargin=.81in,vmargin=.9in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,xcolor,amsmath,hyperref}
+\usepackage{mdframed}
+\definecolor{ink}{HTML}{163454}
+\definecolor{accent}{HTML}{006C71}
+\hypersetup{colorlinks=true,urlcolor=accent,linkcolor=black}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{3em}
+\raggedbottom
+
+
+\usepackage{fancyhdr}
+\definecolor{blue}{HTML}{254E96}
+\definecolor{plum}{HTML}{70426F}
+\pagestyle{fancy}\fancyhf{}
+\setlength{\headheight}{15pt}
+\fancyhead[L]{\small\itshape\nouppercase{\leftmark}}
+\fancyhead[R]{\small page \thepage}
+
+\renewcommand{\headrulewidth}{0pt}
+
+\usepackage{listings}
+\usepackage{upquote,needspace}
+\lstset{language=Python,basicstyle=\ttfamily\fontsize{9}{10.3}\selectfont,columns=fullflexible,
+ keepspaces=true,showstringspaces=false,breaklines=true,breakatwhitespace=false,
+ keywordstyle=\color{blue}\bfseries,commentstyle=\color{accent},
+ stringstyle=\color{plum},frame=l,rulecolor=\color{blue!32},xleftmargin=9pt,
+ framesep=6pt,aboveskip=5pt,belowskip=10pt,
+ literate={≤}{{\(\leq\)}}1 {–}{{--}}1}
+\newcommand{\task}[3]{\par\addvspace{12pt}\begingroup\setlength{\fboxsep}{9pt}%
+\noindent\textcolor{#1}{\vrule width 3pt}%
+\colorbox{#1!6}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep-3pt\relax}
+{\sffamily\bfseries\color{#1}#2\par}\vspace{3pt}#3\end{minipage}}\par\endgroup}
+\newcommand{\coding}[1]{\task{blue}{Coding}{#1}}
+\newcommand{\ml}[1]{\task{accent}{ML essentials}{#1}}
+\newcommand{\practice}[2]{\task{plum}{#1}{#2}}
+\newcommand{\problem}[1]{\section{#1}}
+\newcommand{\sourcefile}[1]{\par\smallskip{\small\sffamily\color{blue}
+\href{https://github.com/archanray/coding_practice/blob/main/neetcode150/#1}{Python code:\quad\texttt{\detokenize{#1}}}}\par\nopagebreak}
+% Add your own notes inside this environment. Empty notes print nothing.
+\newenvironment{notes}{\par}{\par}
+\newcommand{\studyday}[1]{\chapter{#1}}
+\setcounter{tocdepth}{0}
+\hypersetup{bookmarksdepth=1,pdftitle={Algorithms and Machine Learning Systems}}
+\renewcommand{\chaptermark}[1]{\markboth{Day \thechapter\quad #1}{}}
+\renewcommand{\chaptername}{Day}
+\makeatletter
+\renewcommand{\l@chapter}[2]{\addvspace{5pt}\@dottedtocline{0}{0pt}{4.1em}{#1}{#2}}
+\renewcommand{\numberline}[1]{\hb@xt@\@tempdima{\bfseries Day #1\hfil}}
+\def\@makechapterhead#1{{\raggedright\large\sffamily\bfseries\color{accent}Day \thechapter\par
+\medskip\normalfont\huge\bfseries\color{ink}#1\par}\vspace{8pt}}
+\makeatother
+
+\newenvironment{timecomplexity}[1]{%
+ \begin{mdframed}[backgroundcolor=black!3,linecolor=black!50,
+ linewidth=0.6pt,roundcorner=0pt,skipabove=10pt,skipbelow=10pt,
+ innerleftmargin=9pt,innerrightmargin=9pt,innertopmargin=7pt,
+ innerbottommargin=7pt,frametitle={#1},
+ frametitlefont={\normalfont\bfseries\small},nobreak=true]
+ \small\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+}{\end{mdframed}}
+
+
+\begin{document}
+\frontmatter
+\begin{titlepage}
+\vspace*{0.15\textheight}
+{\Huge\bfseries Algorithms and\\[4pt] Machine Learning Systems\par}
+\bigskip
+{\LARGE\itshape A handbook for research interviews\par}
+\vfill
+{\large Archan Ray\par}
+\end{titlepage}
+\chapter*{Introduction}
+\markboth{Introduction}{}
+This notebook pairs the \href{https://neetcode.io/roadmap}{\textbf{\textcolor{blue}{NeetCode 150 roadmap}}} with readings in machine learning systems and practice for research interviews. Each chapter represents one study day. The order is fixed, but the pace is yours.
+
+\section*{Reading a solution}
+Start with the example and try to predict the output. Then trace the state that changes at each iteration. For instance, in Two Sum, a hash table answers a membership question, but the stored index also explains why one element cannot be used twice.
+
+The Python listings come from \href{https://github.com/archanray/coding_practice/tree/main/neetcode150}{\textcolor{blue}{the coding practice repository}}. Each filename links to its source. Some files contain alternative implementations and small test cases. 
+
+\section*{Working through a chapter}
+\coding{Record the problem, a small example, the key invariant and the cost of the solution. Keep the implementation beside the explanation.}
+\ml{Use the reading prompt to organize your notes. A small numerical example can clarify which data move, how much memory they occupy and where synchronization occurs.}
+\practice{Interview practice}{Use these prompts for a research talk, mock interview or retrospective.}
+\tableofcontents
+\mainmatter
+% To extend the notebook, copy a day block. Use \problem{Title} and
+% \begin{lstlisting} ... \end{lstlisting} for each new solution.
+
+% ===== Day 1 =====
+\studyday{Hash tables and TPU architecture}
+\coding{Solve 3 NeetCode problems (Arrays \& Hashing). Focus on optimal time/space trade-offs.}
+
+
+\problem{Contains Duplicate}
+A set holds the values seen before the current position. Return \texttt{True} on the first repeat and \texttt{False} if the scan ends without one. In \([4,2,4]\), the last \(4\) is already present. Hashing takes expected \(O(n)\) time and \(O(n)\) space.
+\sourcefile{AH_contains_duplicate.py}
+\begin{lstlisting}
+
+class Solution:
+    def hasDuplicateSort(self, nums: list[int]) -> bool:
+        """
+        Time complexity: O(nlog n), Space complexity O(1) or O(n)
+        """
+        nums.sort()
+        for i in range(1,len(nums)):
+            if nums[i] == nums[i-1]:
+                return True
+        return False
+    def hasDuplicateSet(self, nums: list[int]) -> bool:
+        """
+        Time complexity: O(n), Space complexity: O(n)
+        """
+        seen = set()
+        for i in range(len(nums)):
+            if nums[i] in seen:
+                return True
+            else:
+                seen.add(nums[i])
+        return False
+    def hasDuplicate(self, nums: list[int]) -> bool:
+        if len(nums) == len(set(nums)):
+            return False
+        else:
+            return True
+    
+q = Solution()
+print(q.hasDuplicate([-1,0,1,2,-2,-4]))
+\end{lstlisting}
+\begin{timecomplexity}{Time and space complexity}
+\end{timecomplexity}
+
+\Needspace{225pt}
+\problem{Valid Anagram}
+Equal sets of letters do not imply equal multiplicities. For example, \texttt{aab} and \texttt{abb} use the same letters but disagree on the count of \texttt{a}. Compare frequency maps in linear expected time. The extra space is constant only for a fixed alphabet.
+\sourcefile{AH_valid_anagram.py}
+\begin{lstlisting}
+class Solution:
+    def isAnagramSorting(self, s:str, t:str) -> bool:
+        """
+        Time complexity: O(nlog n), space complexity O(n)
+        """
+        if not (len(s) == len(t)):
+            return False
+        s = [ord(char) for char in s]
+        s.sort()
+        t = [ord(char) for char in t]
+        t.sort()
+        if s == t:
+            return True
+        return False
+    
+    def isAnagramSorted(self, s:str, t:str) -> bool:
+        """
+        Time complexity: O(nlog n)
+        """
+        if not (len(s) == len(t)):
+            return False
+        return sorted(s) == sorted(t)
+    
+    def isAnagram(self, s:str, t:str) -> bool:
+        """
+        using hashmap, time complexity O(n+m), space complexity is O(1) since fixed.
+        """
+        if not (len(s) == len(t)):
+            return False
+        s_set = {}
+        t_set = {}
+        for i in range(len(s)):
+            s_set[s[i]] = 1+ s_set.get(s[i], 0)
+            t_set[t[i]] = 1+ t_set.get(t[i], 0)
+        return s_set == t_set
+    
+q = Solution()
+print(q.isAnagram(s = "racecar", t = "carrace"))
+\end{lstlisting}
+\begin{timecomplexity}{Time and space complexity}
+\end{timecomplexity}
+
+\Needspace{225pt}
+\problem{Two Sum}
+Map each value to an index. For \(x_i\), look up \(t-x_i\) and require a different index. With \([3,3]\) and \(t=6\), the last index stored for \(3\) is \(1\), so index \(0\) finds a valid partner. The two passes take expected \(O(n)\) time and \(O(n)\) space.
+\sourcefile{AH_two_sum.py}
+\begin{lstlisting}
+from copy import copy
+class Solution:
+    def twoSumSort(self, nums: list[int], target: int) -> list[int]:
+        """
+        exactly one pair matches target, O(nlog n)
+        """
+        sortednums = copy(nums)
+        sortednums.sort()
+        l, r = 0, len(nums)-1
+        while l < r:
+            TS = sortednums[l] + sortednums[r]
+            if TS == target:
+                break
+            if TS < target: 
+                l += 1
+            else:
+                r -= 1 
+        first_index = nums.index(sortednums[l])
+        
+        for index, item in enumerate(nums):
+            """
+            this is O(n)
+            """
+            if (item == sortednums[r]) and (not index == first_index):
+                returnVal = [first_index, index]
+                returnVal.sort()
+                return returnVal
+        return None
+    def twoSums(self, nums: list[int], target: int) -> list[int]:
+        """
+        use hashmap to do this.
+        1. So first create a hash index with 
+            the number and containing index.
+        2. For each pair, set the target as diff-n,
+            if the diff is in indices, and indices[diff] != i,
+            return i, diff[i]
+        """
+        indices = {}
+        for i, n in enumerate(nums):
+            indices[n] = i
+        
+        for i, n in enumerate(nums):
+            diff = target - n
+            if diff in indices and indices[diff] != i:
+                return [i, indices[diff]]
+        return []
+q = Solution()
+print(q.twoSums(nums=[-1,-2,-3,-4,-5], target=-8))
+\end{lstlisting}
+\begin{timecomplexity}{Time and space complexity}
+\end{timecomplexity}
+\ml{Read foundational \textbf{Google TPU architecture papers}. Understand compute vs.~memory bandwidth limitations.}
+
+\subsection*{From scalar operations to a systolic array}
+For \(C=AB\), output entry \(C_{ij}\) is the inner product of row \(i\) and column \(j\). A multiply-accumulate unit updates a partial sum by \(s\gets s+A_{ik}B_{kj}\). For row \((2,3)\) and column \((4,5)^\top\), the partial sum moves from \(0\) to \(8\) to \(23\).
+
+A systolic array passes operands or partial sums between neighboring units. Reusing data locally reduces repeated transfers from high-bandwidth memory. A TPU's matrix unit handles dense products, while vector units handle operations such as elementwise activations. A useful first estimate compares the compute time \(F/P\) with the transfer time \(B/W\), where \(F\) counts operations, \(P\) is peak throughput, \(B\) counts bytes moved and \(W\) is bandwidth. Even with perfect overlap the runtime is at least \(\max(F/P,B/W)\).
+
+\subsection*{Distributed training}
+
+1. Data parallelism. Model copied into each chip, data is distributed. So syncing gradients (via AllReduce) is the bottleneck.
+
+2. Tensor parallelism. This splits a single layer (e.g., large matmul) into multiple chips. However, since the operation is trying to simulate a matmul, it needs to work extremely fast (low latency). TPUs use inter-core interconnect as a solution for this.
+
+3. Pipeline parallelism. Splitting different layers across different chips. Bottleneck is chip idle time waiting for micro-batches to arrive (\emph{pipeline bubble}). This is mitigated using 1F1B (\url{https://arxiv.org/pdf/2104.04473}).
+
+\paragraph{Attention tiling.} The score matrix \(QK^\top\) is an intermediate result. With \(4096\) tokens, one head has \(4096^2\) scores, occupying \(32\) MiB at two bytes per score. Processing blocks avoids storing the entire matrix. Combining blocks requires a shared normalization: maintain a running row maximum and rescale the accumulated exponential sum and weighted value sum whenever that maximum increases.
+
+On TPU generations with SparseCore, specialized hardware handles sparse embedding workloads while the matrix units process dense products.
+
+Need to read: compilation layer (XLA) (\url{https://openxla.org/xla/tf2xla}), 3D Torus interconnect.
+
+Amazing resource: \url{https://jax-ml.github.io/scaling-book/tpus/}.
+
+
+% ===== Day 2 =====
+\studyday{Two pointers and model parallelism}
+\coding{Solve 3 NeetCode problems (Two Pointers). Focus on in-place array manipulation.}
+
+
+\problem{Valid Palindrome}
+Skip nonalphanumeric characters on both sides and compare the remaining characters without regard to case. For \texttt{A,b,a!}, the first comparison is between \texttt{A} and \texttt{a}. Each pointer moves inward at most \(n\) times.
+\sourcefile{TP_valid_palindrome.py}
+\begin{lstlisting}
+import string
+class Solution:
+    def isPalindromeOwn(self, s: str) -> bool:
+        """
+        solution:
+        start witha pointer on the left and one on the right, 
+        if they match keep increasing and decreasing respectively,
+        else return False
+        Space complexity O(1)
+        Time complexity O(n)
+        """
+        left = 0
+        right = len(s)-1
+        num_list = list(map(str, list(range(10))))
+        sets_valid = set(list(string.ascii_lowercase) + num_list)
+
+        while left < right:
+            if s[left].lower() not in sets_valid:
+                left = left+1
+                continue
+            if s[right].lower() not in sets_valid:
+                right = right-1
+                continue
+            if right < left:
+                return True
+            if s[left].lower() != s[right].lower():
+                print(s[left], s[right], left, right)
+                return False
+            else:
+                left = left+1
+                right = right-1
+        return True
+
+    def isPalindrome(self, s: str) -> bool:
+        """
+        same as above but much faster
+        """
+        l, r = 0, len(s)-1
+        while l < r:
+            while l < r and not s[l].isalnum():
+                l += 1
+            while l < r and not s[r].isalnum():
+                r -= 1
+            if s[l].lower() != s[r].lower():
+                return False
+            l += 1
+            r -= 1
+        return True
+
+q = Solution()
+print(q.isPalindrome("Was it a car or a cat I saw?"))
+\end{lstlisting}
+\begin{timecomplexity}{Time and space complexity}
+\end{timecomplexity}
+
+\problem{Two Sum II}
+For sorted input, if the endpoint sum is too small, even the largest candidate cannot pair with the left endpoint. Discard it. Apply the symmetric argument when the sum is too large. For \([2,3,4]\) and target \(6\), the one-based indices are \([1,3]\). The scan uses \(O(n)\) time and constant space.
+\sourcefile{TP_two_integer_sum_2.py}
+\begin{lstlisting}
+
+from typing import List
+
+class Solution:
+    def twoSum(self, numbers: List[int], target: int) -> List[int]:
+        """
+        since already sorted we can use two pointers
+        """
+        l, r = 0, len(numbers)-1
+        while l < r:
+            if numbers[l]+numbers[r] == target:
+                return [l+1,r+1]
+            elif numbers[l]+numbers[r] < target:
+                l += 1
+            else:
+                r -= 1
+        return []
+\end{lstlisting}
+\begin{timecomplexity}{Time and space complexity}
+\end{timecomplexity}
+
+\problem{3Sum}
+Sort the array, fix \(a\), and search the suffix for a pair summing to \(-a\). Skip repeated anchors and repeated left values after a match. For \([-1,0,1,2,-1,-4]\), the distinct triples are \((-1,-1,2)\) and \((-1,0,1)\). The nested scans take \(O(n^2)\) time.
+\sourcefile{TP_three_sums.py}
+\begin{lstlisting}
+from typing import List
+class Solution:
+    def threeSum(self, nums: List[int]) -> List[List[int]]:
+        target = 0
+        nums.sort()
+        res = []
+
+        for i, a in enumerate(nums):
+            if i > 0 and a == nums[i-1]:
+                continue
+        
+            l, r  = i+1, len(nums)-1
+            while l < r:
+                threeSums = a + nums[l] + nums[r]
+                if threeSums < target:
+                    l += 1
+                elif threeSums > target:
+                    r -= 1
+                else:
+                    res.append([a, nums[l], nums[r]])
+                    l += 1
+                    while l < r and nums[l] == nums[l-1]:
+                        l += 1
+        return res
+\end{lstlisting}
+
+\begin{timecomplexity}{Time and space complexity}
+\end{timecomplexity}
+
+\ml{Deep dive into \textbf{Data Parallelism vs.~Model Parallelism} (Tensor and Pipeline partitioning rules).}
+
+\subsection*{What does each worker store?}
+In ordinary data parallelism each worker holds a model replica and processes a different batch shard. For equal local batch sizes, workers with gradients \((2,4)\) and \((4,8)\) should both update with \((3,6)\). A sum all-reduce followed by division by two produces that mean.
+
+\paragraph{Sharded training.}
+\href{https://www.deepspeed.ai/tutorials/zero/}{ZeRO} progressively shards optimizer state, gradients and parameters across workers. With full sharding, an all-gather reconstructs parameters when needed, while a reduce-scatter sums gradient contributions and returns the appropriate shard to each worker. Offloading to CPU memory is a separate choice. See the \href{https://engineering.fb.com/2021/07/15/open-source/fsdp/}{FSDP overview} and \href{https://arxiv.org/pdf/2304.11277}{paper}.
+
+\paragraph{Partitioning the computation.}
+Pipeline parallelism assigns groups of layers to stages. Balancing parameter counts can leave one stage slower than another, so measure forward and backward latency. Compare \href{https://arxiv.org/pdf/1811.06965}{GPipe} and \href{https://arxiv.org/pdf/1806.03377}{PipeDream}. Tensor parallelism instead splits an operation within a layer, as in \href{https://arxiv.org/pdf/1909.08053}{Megatron-LM}. Combining data, pipeline and tensor parallelism gives \href{https://uvadlc-notebooks.readthedocs.io/en/latest/tutorial_notebooks/scaling/JAX/3d_parallelism.html}{3D parallelism}. \href{https://arxiv.org/pdf/2105.13120}{Sequence parallelism} distributes work along the token dimension.
+
+
+% ===== Day 3 =====
+\studyday{Sliding windows and transformer layers}
+\coding{Solve 3 NeetCode problems (Sliding Window). Handle edge cases with dynamic window sizes.}
+
+
+\problem{Best Time to Buy and Sell Stock}
+Track the lowest price seen so far. Selling today gives today's price minus that minimum. For \([7,1,5,3,6,4]\), buying at \(1\) and selling at \(6\) earns \(5\). Starting the best profit at zero handles a falling market. One pass suffices.
+\sourcefile{SW_buy_sell_stock.py}
+\begin{lstlisting}
+class Solution:
+    def maxProfit(self, prices: List[int]) -> int:
+        """
+        smallest tracker tracks the smallest price
+        profit tracks the max profit
+        """
+        if not prices:
+            return 0
+        smallest_tracker = prices[0]
+        profit = 0
+        for i in range(len(prices)):
+            if prices[i] <= smallest_tracker:
+                smallest_tracker = prices[i]
+            profit = max(profit, prices[i]-smallest_tracker)
+        return profit
+\end{lstlisting}
+
+\begin{timecomplexity}{Time and space complexity}
+\end{timecomplexity}
+
+\problem{Longest Substring Without Repeating Characters}
+Track the last position of each character. On a repeat at index \(r\), update \(\ell\gets\max(\ell,\mathrm{last}[s_r]+1)\). In \texttt{abba}, the second \texttt{b} moves \(\ell\) to \(2\). The final \texttt{a} must not move it back. The answer is \(2\).
+\sourcefile{SW_longestSubstring.py}
+\begin{lstlisting}
+class Solution:
+    def lengthOfLongestSubstring(self, s: str) -> int:
+        """
+        if s[i] is in seen_hash, then we have a duplicate, and we need to update the start_id to be the max of the current start_id and the index of the last occurrence of s[i]+1
+        we also need to update the seen_hash with the current index of s[i]
+        we also need to update the max_length with the current length of the substring, which is i - start_id + 1
+        """
+        if len(s) < 2:
+            return len(s)
+        max_length = 0
+        start_id = 0
+        seen_hash = {}
+        for i in range(len(s)):
+            if s[i] in seen_hash.keys():
+                start_id = max(start_id, seen_hash[s[i]]+1)
+            seen_hash[s[i]] = i
+            max_length = max(max_length, i - start_id+1)
+        return max(max_length, i - start_id)
+    
+q = Solution()
+print(q.lengthOfLongestSubstring("au"), q.lengthOfLongestSubstring("dvdf"))
+\end{lstlisting}
+
+\begin{timecomplexity}{Time and space complexity}
+\end{timecomplexity}
+
+\problem{Longest Repeating Character Replacement}
+A window of length \(w\) whose most common letter occurs \(f\) times needs \(w-f\) replacements. Thus \texttt{AABA} needs one. The code keeps a historical maximum frequency. A retained window can be infeasible, but while that maximum is stale the length cannot exceed a previously attainable length. Each pointer advances at most \(n\) times.
+\sourcefile{SW_characterReplacement.py}
+\begin{lstlisting}
+class Solution:
+    def characterReplacement(self, s: str, k: int) -> int:
+        """
+        We want the longest window where we can make all characters the same using at most k replacements.
+        The key insight is that the window is valid as long as:
+
+        window size – count of the most frequent character ≤ k
+
+        Why?
+        Because the characters that aren't the most frequent are the ones we would need to replace.
+
+        So while expanding the window, we track:
+
+        the frequency of each character,
+        the most frequent character inside the window (maxf).
+        If the window becomes invalid, we shrink it from the left.
+        This gives us one clean sliding window pass.
+        """
+        count = {}
+        l = 0
+        maxf = 0
+        res = 0
+        for r in range(len(s)):
+            count[s[r]] = count.get(s[r],0) +1 
+            maxf = max(maxf, count[s[r]])
+            
+            while (r-l+1) - maxf > k:
+                count[s[l]] -= 1
+                l += 1
+            res = max(res, r-l+1)
+        return res
+\end{lstlisting}
+
+\begin{timecomplexity}{Time and space complexity}
+\end{timecomplexity}
+
+\ml{Study Megatron-LM or DeepSpeed styles of splitting transformer layers across multiple GPU/TPU nodes.}
+
+\subsection*{Why the first projection needs no reduction}
+Consider a two-layer feedforward block \(Y=\operatorname{GeLU}(XA)B\). Split \(A\) by columns and \(B\) by matching rows:
+\[
+ A=[A_1\ A_2],\qquad B=\begin{bmatrix} B_1\\ B_2\end{bmatrix}.
+\]
+Since GeLU acts entrywise, each worker can compute its own activation before communicating. Block multiplication gives
+\[
+ Y=\operatorname{GeLU}(XA_1)B_1+\operatorname{GeLU}(XA_2)B_2.
+\]
+For example, if \(X\) has shape \(8\times 4\) and the hidden width is \(12\), each worker forms an \(8\times6\) activation. If the output width is \(4\), each partial result is \(8\times4\). One all-reduce sums those results. In the backward pass, contributions to the input gradient must likewise be summed.
+
+With a sharded vocabulary, cross-entropy can use per-token reductions instead of gathering every logit. For batch size \(b\), sequence length \(s\) and vocabulary size \(v\), this replaces a \(bsv\)-element gather with reductions over \(bs\) values each. DeepSpeed also supports sharding and offloading training state.
+
+
+% ===== Day 4 =====
+\studyday{Stacks and collective communication}
+\coding{Solve 3 NeetCode problems (Stacks). Focus on monotonic stack problems.}
+
+\problem{Valid Parentheses}
+The top of the stack is the most recent unmatched opening bracket. In \texttt{([)]}, the closing parenthesis meets an opening square bracket, so the string fails immediately. At the end the stack must be empty. Both time and worst-case space are \(O(n)\).
+\sourcefile{St_valid_parentheses.py}
+\begin{lstlisting}
+class Solution:
+    def isValid(self, s: str) -> bool:
+        check_dict = {}
+        check_dict[")"] = "("
+        check_dict["}"] = "{"
+        check_dict["]"] = "["
+
+        n = len(s)
+        if n % 2 != 0:
+            return False
+        if n == 0:
+            return True
+        stack_res = []
+        for i in range(n):
+            if s[i] not in check_dict.keys():
+                stack_res.append(s[i])
+            else:
+                try:
+                    if stack_res[-1] == check_dict[s[i]]:
+                        stack_res.pop()
+                    else:
+                        stack_res.append(s[i])
+                except:
+                    return False
+        if len(stack_res) > 0:
+            return False
+        else:
+            return True
+
+    def simpleIsValid(self, s: str) -> bool:
+        stack = []
+        closeToOpen = { ")" : "(", "]" : "[", "}" : "{" }
+
+        for c in s:
+            if c in closeToOpen:
+                if stack and stack[-1] == closeToOpen[c]:
+                    stack.pop()
+                else:
+                    return False
+            else:
+                stack.append(c)
+
+        return True if not stack else False
+
+
+q = Solution()
+inputs = "]]"
+print(q.isValid(inputs))
+\end{lstlisting}
+
+\begin{timecomplexity}{Time and space complexity}
+\end{timecomplexity}
+
+\problem{Min Stack}
+Keep enough history to restore the previous minimum after a pop. Push \(3,1,1\), then pop once. The minimum must still be \(1\). This tests duplicate handling. Storing a running minimum for each depth gives constant-time operations with linear storage.
+\sourcefile{St_MinStack.py}
+\begin{lstlisting}
+class MinStack:
+    """
+    Time complexity is O(1)
+    Space complexity is O(n)
+    """
+    def __init__(self):
+        self.s = []
+        self.minstack = []
+
+    def push(self, val: int) -> None:
+        self.s.append(val)
+        val = min(val, self.minstack[-1] if self.minstack else val)
+        self.minstack.append(val)
+
+    def pop(self) -> None:
+        if not self.s:
+            return
+        self.s.pop()
+        self.minstack.pop()
+
+    def top(self) -> int:
+        return self.s[-1]
+
+    def getMin(self) -> int:
+        return self.minstack[-1]
+
+class MinStack:
+    """
+    Time complexity is O(1)
+    Space complexity is O(1)
+    """
+    def __init__(self):
+        self.s = []
+        self.minval = float("inf")
+
+    def push(self, val: int) -> None:
+        if not self.s:
+            self.s.append(0)
+            self.minval = val
+        else:
+            self.s.append(val - self.minval)
+            if val < self.minval:
+                self.minval = val
+
+    def pop(self):
+        if not self.s:
+            return
+        popval = self.s.pop()
+        if popval < 0:
+            self.minval = self.minval - popval
+
+    def top(self) -> int:
+        top = self.s[-1]
+        if top > 0:
+            return top + self.minval
+        else:
+            return self.minval
+
+    def getMin(self) -> int:
+        return self.minval
+\end{lstlisting}
+
+\begin{timecomplexity}{Time and space complexity}
+\end{timecomplexity}
+
+\problem{Evaluate Reverse Polish Notation}
+Pop the right operand first. For tokens \texttt{5 2 - 3 *}, subtraction leaves \(5-2=3\), then multiplication gives \(9\). Division truncates toward zero. Every token causes a constant number of stack operations.
+\sourcefile{St_evalRPN.py}
+\begin{lstlisting}
+import operator
+class Solution:
+    """
+    evaluate RPN expressions
+    time compelxity is O(n)
+    space complexity is O(n)
+    """
+    def truncated_div(self, a, b):
+        return int(operator.truediv(a, b))
+    def evalRPN(self, tokens: list[int]) -> int:
+        stackvals = []
+        ops = {
+            "+": operator.add,
+            "-": operator.sub,
+            "*": operator.mul,
+            "/": self.truncated_div,
+        }
+        for i in range(len(tokens)):
+            if tokens[i] in ops:
+                a = stackvals.pop()
+                b = stackvals.pop()
+                stackvals.append(ops[tokens[i]](b, a))
+            else:
+                stackvals.append(int(tokens[i]))
+        return stackvals[-1]
+
+q = Solution()
+tokens=["10","6","9","3","+","-11","*","/","*","17","+","5","+"]
+print(q.evalRPN(tokens))
+\end{lstlisting}
+
+\begin{timecomplexity}{Time and space complexity}
+\end{timecomplexity}
+
+\ml{Analyze the communication overheads of \textbf{All-Reduce vs.~All-to-All} collective primitives.}
+\begin{notes}
+\begin{lstlisting}
+import torch
+import torch.distributed as dist
+import torch.multiprocessing as mp
+
+def point_to_point(rank, world_size):
+    """
+    This follows single program multiple data programming model.
+    Every process executes the same python script, and its rank determines
+    which instructions it executes.
+    
+    Suppose we want to send n bytes from one process to another.
+    Communication time is: T(n) = a + bn, 
+    where a is cost of initiating messege, and b is cost of transmitting one byte.
+    1/b is the badwidth (basically byte per second).
+    
+    If both send at first, there can be a deadlock:
+    rank 0 waits for 1 to receive, and rank 1 waits for 0 to receive.
+    """
+    assert world_size == 2
+    
+    if rank == 0:
+        tensor = torch.arange(4, dtype=torch.float32)
+        dist.send(tensor, dst=1)
+        dist.recv(tensor, src=1)
+        print(tensor)
+    elif rank == 1:
+        tensor = torch.empty(4)
+        dist.recv(tensor, src=0)
+        dist.send(tensor.mul_(2), dst=0)
+
+def naive_allreduce(tensor, rank, world_size):
+    """
+    reduction is whenever the non zero rank sends the info over to the 0
+    so for a world size of p:
+    there are 1 reductions, 1 broadcast, all broadcasts by rank 0,
+    each of reductions and broadcast consist of p-1 messages
+    total messages: 2(p-1)
+    total communication time: 2(p-1)(a+bn)
+    """
+    
+    if rank == 0:
+        received = torch.empty_like(tensor)
+        for idx in range(1, world_size):
+            dist.recv(received, src = idx)
+            tensor += received
+        for idx in range(1, world_size):
+            dist.send(tensor, dst = idx)
+    elif rank > 0:
+        dist.send(tensor, dst = 0)
+        dist.recv(tensor, src = 0)
+
+def tree_allreduce(tensor, rank, world_size):
+    """
+    Communication rounds: 2 * ceil(log2(p))
+    Total messages: 2 * (p-1)
+    Aggregate bytes transmitted: 2 * (p-1) * n
+    
+    Communication time:
+        T_tree = 2 * ceil(log2(p))(a + bn) 
+    -- the first part is latency and second is called the bandwidth.
+    
+    Speed up over naive all reduce:
+        S = (p-1) / ceil(log2(p))
+    
+    Auxillary space per process: O(n), the buffer.
+    """
+    assert world_size > 0
+
+    buffer = torch.empty_like(tensor)
+
+    # Phase 1: Reduce
+    step = 1
+    while step < world_size:
+        if rank % (2 * step) == 0 and rank+step < world_size:
+            dist.recv(buffer, src = rank+step)
+            tensor += buffer
+        elif rank % (2*step) == step:
+            dist.send(tensor, dst = rank-step)
+        step *= 2
+    
+    # Phase 2: Broadcast
+    step //= 2
+    while step >= 1:
+        if rank % (2 * step) == 0 and rank+step < world_size:
+            dist.send(tensor, dst = rank+step)
+        elif rank % (2*step) == step:
+            dist.recv(tensor, src = rank-step)
+        step //= 2
+        
+def ring_exchange(send_tensor, recv_tensor, rank, world_size):
+    """
+    A nonm-blocking send may still be reading from tensor
+    So use a buffer to avoid mismatch as receive starts writing it, 
+    creating a race condition
+    
+    total time:
+        T = max_{i in [p]} T_i = a + bn 
+    """
+    # return the tensor received from the left neighbor
+    assert world_size >= 2
+    
+    buffer = torch.empty_like(recv_tensor)
+    send_req = dist.isend(send_tensor, dst = (rank+1) % world_size)
+    recv_req = dist.irecv(buffer, src = (rank-1) % world_size)
+    
+    send_req.wait()
+    recv_req.wait()
+    return buffer
+
+def ring_reduce_scatter(tensor, rank, world_size):
+    """
+    After p-1 rounds:
+        final iter has s = p-2, 
+        so recv(r, p-2) = (r-(p-2)-1) mod p 
+        = (r-p+1)mod p = (r+1) mod p
+        i.e., rank r has fully reduced (r+1) mod p chunk
+    
+    bytes sent per rank:
+        one chunk is ceil(n/p) per round. For p-1 rounds
+        V_sent = (p-1) ceil(n/p)
+        Same volume is received
+    
+    aggregate communication volume:
+        V_add = p(p-1)ceil(n/p)
+    
+    communication time:
+        T_RS = (p-1)(a+b*ceil(n/p))
+    """
+    
+    assert tensor.ndim == 1
+    assert tensor.numel() >= world_size
+
+    # chunks = list(tensor.chunk(world_size))
+    chunks = list(torch.tensor_split(tensor, world_size))
+
+    for step in range(world_size - 1):
+        send_idx = (rank-step) % world_size
+        recv_idx = (rank-step-1) % world_size
+
+        received = ring_exchange(
+            chunks[send_idx], chunks[recv_idx], rank, world_size
+        )
+        chunks[recv_idx] += received
+    return chunks
+
+def ring_allgather(chunks, rank, world_size):
+
+    for step in range(world_size - 1):
+        send_idx = (rank+1-step) % world_size
+        recv_idx = (rank-step) % world_size
+
+        received = ring_exchange(
+            chunks[send_idx],  chunks[recv_idx], rank, world_size
+        )
+        chunks[recv_idx].copy_(received)
+    return chunks
+
+def ring_allreduce(tensor, rank, world_size):
+    """
+    Communication time:
+        T_ring = 2(p-1)a + 2(p-1)bn/p
+    """
+    chunks = ring_reduce_scatter(tensor, rank, world_size)
+    ring_allgather(chunks, rank, world_size)
+
+def worker(rank, world_size, exercise):
+    dist.init_process_group(
+        backend="gloo",
+        init_method="tcp://127.0.0.1:29500?use_libuv=0",
+        rank=rank,
+        world_size=world_size,
+    )
+
+    # exercise 1: implement point to point
+    if exercise == 1:
+        point_to_point(rank, world_size)
+    
+    # exercise 2: implement all reduce naively
+    # exercise 3: implement tree reduce
+    if exercise in (2,3):
+        tensor = torch.full((4,), rank + 1, dtype=torch.float32)
+        if exercise == 2:
+            naive_allreduce(tensor, rank, world_size)
+        else:
+            tree_allreduce(tensor, rank, world_size)
+        expected = world_size * (world_size + 1) / 2
+        assert torch.all(tensor == expected)
+        print(f"Rank {rank}: {tensor}")
+    
+    # exercise 4: implement ring exchange
+    if exercise == 4:
+        tensor = torch.full((4,), rank + 1, dtype=torch.float32)
+        received = ring_exchange(tensor, tensor, rank, world_size)
+        print(f"Rank {rank}: {received}")
+        
+    # exercise 5: implement ring reduce scatter
+    if exercise == 5:
+        tensor = torch.arange(8, dtype=torch.float32) + 10 * rank
+        chunks = ring_reduce_scatter(tensor, rank, world_size)
+        print(f"Rank {rank}: {chunks}")
+    
+    # exercise 6: use full ring aall reduce
+    if exercise == 6:
+        tensor = torch.arange(17, dtype=torch.float32) + 10 * rank
+        reference = tensor.clone()
+        ring_allreduce(tensor, rank, world_size)
+        dist.all_reduce(reference, op=dist.ReduceOp.SUM)
+        torch.testing.assert_close(tensor, reference)
+
+        print(f"Rank {rank}: {tensor}")
+
+    dist.destroy_process_group()
+
+
+if __name__ == "__main__":
+    world_size = 6
+    exercise = 6
+    mp.spawn(worker, args=(world_size,exercise), nprocs=world_size)
+\end{lstlisting}
+\end{notes}
+
+
+% ===== Day 5 =====
+\studyday{Review of data structures and sharding}
+\coding{Solve 3 NeetCode problems (Review / Mixed Core DS). Eliminate syntax friction.}
+\begin{notes}
+\problem{Group anagrams}
+Two solutions for a $m$ length input each with strings of size $n$.
+\begin{itemize}
+    \item Sort each string and then check for a match. This should take about $O(mnlog n)$ time.
+    \item Hash table. Each item is sorted and that serves as a key for the hash table. Keep increasing the corresponding key as you see more strings. Return grouping in however they are expected. Time $O(m + n\log n)$.
+\end{itemize}
+\sourcefile{AH_group_anagrams.py}
+\begin{lstlisting}
+class Solution:
+def groupAnagrams(self, strs: list[str]) -> list[list[str]]:
+    """
+    Solutions --
+    1) Sort each string and then check for match. O(m*n log n)
+    2) Hashtable
+    """
+    string_dict = defaultdict(list)
+    for s in strs:
+        string_dict["".join(sorted(s))].append(s)
+    groupList = []
+    for k in string_dict.keys():
+        groupList.append(string_dict[k])
+    return groupList
+\end{lstlisting}
+
+\begin{timecomplexity}{Time and space complexity}
+\end{timecomplexity}
+
+\problem{Top $k$ frequent element}
+Again two solutions.
+\begin{itemize}
+    \item Using a hash table only. For each element create a hash table entry and count the number of their occurrences. This should take about $O(n)$ time. Once done, sort the hash table on the key values, which should take about $O(n\log n)$ time. Then, return the last $k$ elements. Total time is $O(n\log n)$.
+    \item A cleaner idea is to use a \emph{min heap} along with the hash table. Again build the hash table as before. This should take $O(n)$ time. Create a min heap. Push entries of the hash table into the min heap using the count as the measure for whether the element is min or whatever. This should take about $O(n\log k)$ to push (average time complexity for pushing into a min heap of length $k$ is $O(\log k$). If length of heap is greater than $k$, pop the min element and then push. So total time is $O(n\log k)$.
+\end{itemize}
+\sourcefile{AH_top_k_frequent.py}
+\begin{lstlisting}
+from collections import defaultdict
+import heapq
+
+class Solution():
+    def hashTopKFrequent(self, nums: list, k: int) -> list[int]:
+        """
+        uses hashtable
+        """
+        hashtable = defaultdict(int)
+        for n in nums:
+            hashtable[n] = 1+hashtable.get(n, 0)
+        pair_list = []
+        for key in hashtable.keys():
+            pair_list.append([hashtable[key], key])
+        pair_list = sorted(pair_list, key=lambda x: x[0])
+        vals = []
+        for id in range(k):
+            if id < k:
+                vals.append(pair_list[-1-id][1])
+        return vals
+    def topKFrequent(self, nums: list, k: int) -> list[int]:
+        """
+        uses min heap
+        """
+        hashtable = defaultdict(int)
+        for n in nums:
+            hashtable[n] = 1+hashtable.get(n, 0)
+        min_heap = []
+        for key in hashtable.keys():
+            heapq.heappush(min_heap, (hashtable[key], key))
+            if len(min_heap) > k:
+                heapq.heappop(min_heap)
+        vals = []
+        for i in range(k):
+            vals.append(heapq.heappop(min_heap)[1])
+        return vals
+\end{lstlisting}
+
+\begin{timecomplexity}{Time and space complexity}
+\end{timecomplexity}
+
+\problem{Encode and decode string}
+
+A straightforward problem. To encode use length of string followed by a special character to delimit the start of the string. 
+
+\sourcefile{AH_encode_decode.py}
+
+\begin{lstlisting}
+class Solution:
+    def encode(self, strs: list[str]) -> str:
+        encoded_string = ""
+        special_char = "#"
+        for string in strs:
+            encoded_string = f"{encoded_string}{len(string)}{special_char}{string}"
+        return encoded_string
+
+    def decode(self, s: str) -> list[str]:
+        special_char = "#"
+        output = []
+        index = 0
+        n = len(s)
+        while index < n:
+            next = index
+            len_str = ""            
+            while s[next] != special_char:
+                len_str = f"{len_str}{s[next]}"
+                next = next+1
+            len_str = int(len_str)
+            string = s[next+1:next+1+len_str]
+            output.append(string)
+            index = next+1+len_str
+            pass
+        return output
+\end{lstlisting}
+
+\begin{timecomplexity}{Time and space complexity}
+\end{timecomplexity}
+
+
+
+
+
+\end{notes}
+
+\ml{Review the systems architectures from Days 1--4. Map how a large model is sharded across a multi-node pod.}
+\begin{notes}
+% Add your ml essentials notes here.
+\end{notes}
+
+
+% ===== Day 6 =====
+\studyday{Linked lists and distributed training}
+\coding{Complete 5 NeetCode problems (Linked Lists). Focus on pointer manipulation.}
+
+
+\problem{Reverse Linked List}
+Save the next node before changing the current link. At each step the previous pointer heads the reversed prefix and the current pointer heads the untouched suffix. After two steps on \(1\to2\to3\), these are \(2\to1\) and \(3\). The iterative method uses constant extra space. Practice building and printing the list separately.
+\sourcefile{LL_reverse_linked_list.py}
+\begin{lstlisting}
+from typing import Optional
+
+# Definition for singly-linked list.
+class ListNode:
+    def __init__(self, val=0, next=None):
+        self.val = val
+        self.next = next
+
+def makeLLfromList(listvals: list[int]) -> ListNode:
+    head = ListNode(val = None, next= None)
+    temp = head
+    for i in range(len(listvals)):
+        temp.val = listvals[i]
+        if i == len(listvals)-1:
+            continue
+        newNode = ListNode(val = None, next= None)
+        temp.next = newNode
+        temp = newNode
+    return head
+
+def printLL(head: Optional[ListNode]):
+    if head == None:
+        return
+    temp = head
+    while temp.next != None:
+        print(temp.val)
+        temp = temp.next
+    if temp.next == None:
+        if not temp.val == None:
+            print(temp.val)
+    return
+
+class Solution:
+    def reverseList(self, head: Optional[ListNode]) -> Optional[ListNode]:
+        """
+        From head to tail, use a third pointer, and remove the to to it
+        add to to the correct node and set to to None if head.
+        """
+        current = head
+        previous = None
+        while current is not None:
+            next_node = current.next
+            current.next = previous
+            previous = current
+            current = next_node
+        return previous
+\end{lstlisting}
+
+\begin{timecomplexity}{Time and space complexity}
+\end{timecomplexity}
+
+\problem{Merge Two Sorted Lists}
+Attach the smaller head to the output tail and advance only that input. For \([2,3]\) and \([1,4,5]\), the merged prefix is \(1,2,3\), then the remaining \(4,5\) can be attached at once. Check an empty input as well. The worst-case time is \(O(m+n)\).
+\sourcefile{LL_merge_linked_list.py}
+\begin{lstlisting}
+from typing import Optional
+from LL_reverse_linked_list import ListNode, makeLLfromList, printLL
+
+class Solution:
+    def mergeTwoLists(self, list1: Optional[ListNode], list2: Optional[ListNode]) -> Optional[ListNode]:
+        dummy = ListNode()
+        tail = dummy
+        
+        while list1 and list2:
+            if list1.val <= list2.val:
+                tail.next = list1
+                list1 = list1.next
+            else:
+                tail.next = list2
+                list2 = list2.next
+            tail = tail.next
+        if list1 is not None:
+            tail.next = list1
+        else:
+            tail.next = list2
+        return dummy.next
+\end{lstlisting}
+
+\begin{timecomplexity}{Time and space complexity}
+\end{timecomplexity}
+
+\problem{Linked List Cycle}
+Advance one pointer by one link and the other by two. Once both are in a cycle of length \(c\), their separation changes by one modulo \(c\), so they meet within \(c\) steps. For \(1\to2\to3\to2\), they meet at \(3\). Compare node identity, since distinct nodes may store equal values.
+\sourcefile{LL_detect_cycle.py}
+\begin{lstlisting}
+from typing import Optional
+from LL_reverse_linked_list import ListNode, makeLLfromList, printLL
+
+class Solution:
+    def hasCycle(self, head: Optional[ListNode]) -> bool:
+        """
+        Floyd's algorithm: two pointer, 
+        one slow and one fast they will meet if ran sufficient times
+        since while in the cycle, the fast catches up the slow at a rate 
+        of 1 step per step.
+        """
+        slowPtr = head
+        fastPtr = head
+        index = 1
+        
+        while slowPtr != None and fastPtr != None:
+            slowPtr = slowPtr.next
+            if fastPtr.next == None:
+                return False
+            else:
+                fastPtr = fastPtr.next.next
+            if slowPtr == fastPtr:
+                return True
+        return False
+\end{lstlisting}
+
+\begin{timecomplexity}{Time and space complexity}
+\end{timecomplexity}
+
+\problem{Reorder List}
+Split at the midpoint, reverse the second half, then alternate nodes from each half. For \(1,2,3,4,5\), weave \(1,2,3\) with \(5,4\) to obtain \(1,5,2,4,3\). Severing the original link between halves prevents a cycle.
+\sourcefile{LL_reorder_ll.py}
+\begin{lstlisting}
+from typing import Optional
+from LL_reverse_linked_list import ListNode, makeLLfromList, printLL
+
+class Solution:
+    def printLL(self, head: Optional[ListNode]):
+        temp = head
+        while temp.next != None:
+            print(temp.val)
+            temp = temp.next
+        if temp.next == None:
+            if not temp.val == None:
+                print(temp.val)
+        return
+    
+    def reverse_list(self, head):
+        previous, current = None, head
+        
+        while current:
+            next_node = current.next
+            current.next = previous
+            previous = current
+            current = next_node
+        return previous
+    
+    def interleave_list(self, list1, list2):
+        res = list1
+        while list2:
+            dummy1 = list1.next
+            dummy2 = list2.next
+            list1.next = list2
+            list2.next = dummy1
+            
+            list1 = dummy1
+            list2 = dummy2
+        
+        self.printLL(res)
+        
+        return None
+    
+    def reorderList(self, head: Optional[ListNode]) -> None:
+        if head.next == None:
+            self.printLL(head)
+            return
+        
+        start = head
+        midpoint = 0
+        
+        while start.next != None:
+            midpoint += 1
+            start = start.next
+        midpoint = midpoint // 2 if midpoint % 2 != 0 else midpoint // 2 - 1
+        
+        tail = head
+        
+        for i in range(midpoint+1):
+            tail = tail.next
+        
+        dummy = tail
+        tail = tail.next
+        dummy.next = None
+        
+        # at this point we have two lists head and tail. reverse tail then.
+        tail = self.reverse_list(tail)
+        
+        # interleave
+        self.interleave_list(head, tail)
+\end{lstlisting}
+
+\begin{timecomplexity}{Time and space complexity}
+\end{timecomplexity}
+
+\problem{Remove $n$th from the end}
+Go over once, reverse it. Go from back and remove. Again reverse it. Total time: approx $n+n+n = 3n$
+\begin{lstlisting}
+    class Solution:
+            def removeNthFromEnd(self, head: Optional[ListNode], n: int) -> Optional[ListNode]:
+                """
+                Idea: Go over once, reverse it. go from back and remove. again reverse it
+                Total time: approx n+n+n = 3n
+                """
+                head = self.reverseLL(head)
+                count = 0
+                
+                prev = None
+                dummy = head
+                
+                # print("--- start of debug ---")
+                while dummy != None and count < n:
+                    count += 1
+                    # print(f"count: {count}")
+                    # printLL(head)
+                    if count == n:
+                        if prev == None:
+                            head = head.next
+                        else:
+                            prev.next = dummy.next
+                    else:
+                        prev = dummy
+                        dummy = dummy.next
+                
+                head = self.reverseLL(head)
+                return head
+\end{lstlisting}
+A simpler idea is to go over the string once, and count the number of entries. Let this be $N$. then we know $N-n$ is the element that needs to go. Go over the list again and delete the $N-n$th entry. This should take $2N-n$ time.
+
+\begin{timecomplexity}{Time and space complexity}
+\end{timecomplexity}
+
+
+\ml{\textbf{MLSD Case Study:} Design a distributed training infrastructure for a 100-Billion parameter dense LLM.}
+\begin{notes}
+% Add your ml essentials notes here.
+\end{notes}
+
+
+% ===== Day 7 =====
+\studyday{Bottlenecks in large model training}
+\coding{Complete 5 NeetCode problems (Mixed Core DS Hard problems).}
+
+\begin{notes}
+\problem{Trap rain water}
+
+Use prefix and suffix to compute left and right heights. For each position find max height to the left, and max height to the right. The valume to be held at each position is then $\max(\min(p_i + s_i) - h_i, 0)$.
+
+\sourcefile{TP_trap_rain_water.py}
+\begin{lstlisting}
+class Solution:
+    def trap(self, height: list[int]) -> int:
+        """
+        use prefix and suffix for left and right arrays to measure
+        prefix max and suffix max at each position. 
+        Then use the formula: min(prefix i, suffix i) - height i
+        to measure total water that can be held in position i.
+        """
+        n = len(height)
+        if n == 0:
+            return 0
+        prefix = [0] * n
+        suffix = [0] * n
+        max_l = 0
+        max_r = 0
+        for i in range(1, n):
+            max_l = max(max_l, height[i-1])
+            prefix[i] = max_l
+        for i in range(n-2, -1, -1):
+            max_r = max(max_r, height[i+1])
+            suffix[i] = max_r
+            
+        volume = 0
+        for i in range(n):
+            volume += max(min(prefix[i], suffix[i]) - height[i], 0)
+        return volume
+\end{lstlisting}
+\begin{timecomplexity}{Time and space complexity}
+\end{timecomplexity}
+
+\problem{Minimum window of a substring}
+
+This is a big involved. The basic idea is -- create a hashmap for $t$. Start a sliding window. keep trying to find (move the right pointer) and account for elements in $t$'s hashmap. Once it is fulfilled, start shrinking from the left, until the the match becomes invalid. Stop here and again increase right. Keep doing this until end of $s$.
+
+\sourcefile{SW_minimum_window_substring.py}
+\begin{lstlisting}
+class Solution:
+    def minWindow(self, s: str, t: str) -> str:
+        if t == "":
+            return ""
+        
+        hashmap_t = defaultdict(int)
+        for character in t:
+            hashmap_t[character] = 1 + hashmap_t.get(character, 0)
+        
+        hashmap_window = defaultdict(int)
+        l = 0
+        result_length = float("inf")
+        keys_count = len(hashmap_t)
+        result = [-1,-1]
+        counted_for = 0
+        ns = len(s)
+        for r in range(ns):
+            present_char = s[r]
+            hashmap_window[present_char] = 1 + hashmap_window.get(present_char, 0)
+                
+            if present_char in hashmap_t and hashmap_window[present_char] == hashmap_t[present_char]:
+                counted_for += 1
+            
+            while counted_for == keys_count:
+                if r - l + 1 < result_length:
+                    result = [l,r]
+                    result_length = r-l+1
+                
+                hashmap_window[s[l]] -= 1
+                if s[l] in hashmap_t and hashmap_window[s[l]] < hashmap_t[s[l]]:
+                    counted_for -= 1
+                l += 1
+                
+        l, r = result
+        return s[l:r+1] if result_length != float("inf") else ""
+\end{lstlisting}
+
+\begin{timecomplexity}{Time and space complexity}
+\end{timecomplexity}
+
+\problem{Sliding window max}
+
+This is a much simpler problem. Create a max heap (negate values so its basically a min heap) and also store the location of the value. Step through the windows, and check if the to element in the heap is in the window. If not, keep popping until the top element is in the window. Now, read the top, and push the new element as the window moves to the right. Do keep track of the top values!
+
+\sourcefile{SW_sliding_window_max.py}
+\begin{lstlisting}
+    import heapq
+
+class Solution:
+    def maxSlidingWindow(self, nums: list[int], k: int) -> list[int]:
+        """ 
+        will use headp for this
+        the heap will need to trace both max val and index.
+        """
+        if len(nums) < k:
+            maxval = -float("inf")
+            for i in nums:
+                maxval = max(maxval, i)
+            return [maxval]
+
+        max_heap = []
+        n = len(nums)
+        for i in range(k):
+            heapq.heappush(max_heap, (-nums[i], i))
+        l = 0
+        r = k-1
+        max_vals = [0] * (n-k+1)
+        for i in range(n-k+1):
+            # print(i, l, r)
+            top_val, top_index = -max_heap[0][0], max_heap[0][1]
+            # print("HERE:", top_index, l, max_heap)
+            if top_index < l:
+                while top_index < l:
+                    heapq.heappop(max_heap)
+                    top_val, top_index = -max_heap[0][0], max_heap[0][1]
+                    # print(top_val, top_index)
+            max_vals[i] = -max_heap[0][0]
+            l += 1
+            r += 1
+            if r < n:
+                heapq.heappush(max_heap, (-nums[r], r))
+            # print(max_vals, max_heap)
+        return max_vals
+\end{lstlisting}
+\begin{timecomplexity}{Time and space complexity}
+\end{timecomplexity}
+
+\problem{Median of two sorted arrays}
+
+The idea is a bit tricky. You switch to using only the smaller of the two arrays as the left one and the bigger of the two as the right one. Then split the left in half. Find the two boundary elements. Also since the median position is known, split the right array accordingly and find the boundary. Now check for conditions such that aleft is to the left of bright and bleft is to the left of aright. Then we have a valid partition and we can compute the medians from the boundary only! Else check if aleft is bigger than bright, move the r to mid index - 1 and then again redo, else move l to mid index + 1 and redo.
+
+\sourcefile{BS_median_of_two_sorted_arrays.py}
+\begin{lstlisting}
+class Solution:
+    def findMedianSortedArrays(self, nums1: list[int], nums2: list[int]) -> float:
+        m, n = len(nums1), len(nums2)
+        if m > n:
+            nums1, nums2 = nums2, nums1
+            m, n = n, m
+            
+        mid_index = (m+n)// 2
+        l, r = 0, m - 1
+        median = -float("inf")
+        
+        while True:
+            partion1 = (l+r)//2
+            partion2 = mid_index - partion1 - 2
+            
+            left1 = nums1[partion1] if partion1 >= 0 else -float("inf")
+            right1 = nums1[partion1+1] if partion1 + 1 < m else float("inf")
+            left2 = nums2[partion2] if partion2 >= 0 else -float("inf")
+            right2 = nums2[partion2+1] if partion2 + 1 < n else float("inf")
+
+            if left1 <= right2 and left2 <= right1:
+                if (m+n) % 2 == 0:
+                    median = (max(left1, left2) + min(right1, right2)) / 2.0
+                else:
+                    median = min(right1, right2)
+                return median
+            elif left1 > right2:
+                r = partion1 - 1
+            else:
+                l = partion1 + 1
+        return None
+\end{lstlisting}
+
+\begin{timecomplexity}{Time and space complexity}
+\end{timecomplexity}
+
+\problem{Merge $k$ sorted lists}
+
+One can always merge and remerge and remerge and so on. But that is pretty inefficient, as it scales with $O(nk)$. A better solution would merge all the lists and sort. using merge sort that would be $O(n\log n)$. Ideally we'd need something like $O(k + n\log k)$ to outperform this baseline and perhaps merge sort's merging is what we need!
+
+\sourcefile{LL_merge_k_sorted_ll.py}
+\begin{lstlisting}
+class Solution:
+    def sortedMerge(self, left, right):
+        dummy = ListNode()
+        tail = dummy
+        count = 0
+        while left and right:
+            if left.val <= right.val:
+                tail.next = left
+                left = left.next
+            else:
+                tail.next = right
+                right = right.next
+            tail = tail.next
+            
+        if left is not None:
+            tail.next = left
+        else:
+            tail.next = right
+        return dummy.next
+    
+    def mergeKLists(self, lists: list[Optional[ListNode]]) -> Optional[ListNode]:
+        """
+        basically merge operation of merge sort
+        O(n) time to merge. need to happen log(k) times
+        """
+        while len(lists) > 1:
+            dummy = []
+            print("list length:", len(lists))
+            for i in range(0, len(lists), 2):
+                if i+1 == len(lists):
+                    continue
+                dummy.append(self.sortedMerge(lists[i], lists[i+1]))
+            if len(lists) % 2 != 0:
+                dummy.append(lists[-1])
+            lists = dummy
+        if len(lists) == 0:
+            return None
+        return lists[-1]
+\end{lstlisting}
+
+\begin{timecomplexity}{Time and space complexity}
+\end{timecomplexity}
+
+\end{notes}
+
+\ml{Practise some ML coding. Map out structural bottlenecks of your previous LLM design. Address device-to-device latency and checkpointing storage.}
+\begin{notes}
+\problem{Gradient descent}
+\begin{lstlisting}
+class Solution:
+    def get_minimizer(self, iterations: int, learning_rate: float, init: int) -> float:
+        # Objective function: f(x) = x^2
+        # Derivative:         f'(x) = 2x
+        # Update rule:        x = x - learning_rate * f'(x)
+        # Round final answer to 5 decimal places
+        x = init
+        for i in range(iterations):
+            x = x - learning_rate * 2 * x 
+        return round(x, 5)
+\end{lstlisting}
+
+\problem{Sigmoid and ReLU}
+\begin{lstlisting}
+import numpy as np
+from numpy.typing import NDArray
+
+class Solution:
+    def sigmoid(self, z: NDArray[np.float64]) -> NDArray[np.float64]:
+        # z is a 1D NumPy array
+        # Formula: 1 / (1 + e^(-z))
+        # return np.round(your_answer, 5)
+        for i in range(len(z)):
+            z[i] = np.round(1.0 / (1.0+np.exp(-z[i])), 5)
+        return z
+
+    def relu(self, z: NDArray[np.float64]) -> NDArray[np.float64]:
+        # z is a 1D NumPy array
+        # Formula: max(0, z) element-wise
+        for i in range(len(z)):
+            z[i] = max(0.0, z[i])
+        return z
+\end{lstlisting}
+
+\problem{Softmax}
+\begin{lstlisting}
+import numpy as np
+from numpy.typing import NDArray
+
+class Solution:
+    def softmax(self, z: NDArray[np.float64]) -> NDArray[np.float64]:
+        # z is a 1D NumPy array of logits
+        # Hint: subtract max(z) for numerical stability before computing exp
+        # return np.round(your_answer, 4)
+        z = z - np.max(z)
+        z = np.exp(z)
+        return np.round(z / np.sum(z), 4)
+\end{lstlisting}
+
+\problem{Cross entropy loss}
+\begin{lstlisting}
+class Solution:
+    def binary_cross_entropy(self, y_true: NDArray[np.float64], y_pred: NDArray[np.float64]) -> float:
+        # y_true: true labels (0 or 1)
+        # y_pred: predicted probabilities
+        # Hint: clip y_pred to [1e-7, 1 - 1e-7] to avoid log(0)
+        # return round(your_answer, 4)
+        OMY = 1-y_true
+        y_pred = np.clip(y_pred, 1e-7, 1 - 1e-7)
+        OMP = 1-y_pred
+        n = len(y_pred)
+        return np.round(- np.sum(y_true * np.log(y_pred) + OMY * np.log(OMP)) / n, 4)
+
+    def categorical_cross_entropy(self, y_true: NDArray[np.float64], y_pred: NDArray[np.float64]) -> float:
+        # y_true: one-hot encoded true labels (shape: n_samples x n_classes)
+        # y_pred: predicted probabilities (shape: n_samples x n_classes)
+        # Hint: clip y_pred to [1e-7, 1 - 1e-7] to avoid log(0)
+        # return round(your_answer, 4)
+        n = y_true.shape[0]
+        y_pred = np.clip(y_pred, 1e-7, 1 - 1e-7)
+        return np.round((-np.sum(np.sum((y_true * np.log(y_pred)), 0)) / n), 4)
+\end{lstlisting}
+
+\problem{Linear regression}
+\begin{lstlisting}
+import numpy as np
+from numpy.typing import NDArray
+
+class Solution:
+    def get_model_prediction(self, X: NDArray[np.float64], weights: NDArray[np.float64]) -> NDArray[np.float64]:
+        # X is (n, m), weights is (m,) -> return (n,) predictions
+        # Round to 5 decimal places
+        return np.round( X @ weights, 5)
+
+    def get_error(self, model_prediction: NDArray[np.float64], ground_truth: NDArray[np.float64]) -> float:
+        # Compute mean squared error between predictions and ground truth
+        # Round to 5 decimal places
+        return np.round(np.sum((model_prediction - ground_truth)**2) / len(model_prediction), 5)
+\end{lstlisting}
+
+\problem{Linear regression, training}
+\begin{lstlisting}
+import numpy as np
+from numpy.typing import NDArray
+
+class Solution:
+    def get_derivative(self, model_prediction: NDArray[np.float64], ground_truth: NDArray[np.float64], N: int, X: NDArray[np.float64], desired_weight: int) -> float:
+        # note that N is just len(X)
+        return -2 * np.dot(ground_truth - model_prediction, X[:, desired_weight]) / N
+
+    def get_model_prediction(self, X: NDArray[np.float64], weights: NDArray[np.float64]) -> NDArray[np.float64]:
+        return np.squeeze(np.matmul(X, weights))
+
+    learning_rate = 0.01
+
+    def train_model(
+        self,
+        X: NDArray[np.float64],
+        Y: NDArray[np.float64],
+        num_iterations: int,
+        initial_weights: NDArray[np.float64]
+    ) -> NDArray[np.float64]:
+        # For each iteration:
+        #   1. Compute predictions with get_model_prediction(X, weights)
+        #   2. For each weight index j, compute gradient with get_derivative()
+        #   3. Update: weights[j] -= learning_rate * gradient
+        # Return np.round(final_weights, 5)
+        final_weights = initial_weights.copy()
+        for i in range(num_iterations):
+            preds = self.get_model_prediction(X, final_weights)
+            for i in range(len(final_weights)):
+                final_weights[i] -= self.learning_rate * self.get_derivative(preds, Y, len(preds), X, i)
+        return np.round(final_weights, 5)
+\end{lstlisting}
+
+\end{notes}
+
+
+% ===== Day 8 =====
+\studyday{Binary search and FlashAttention}
+\coding{Solve 3 NeetCode problems (Binary Search). Focus on searching rotated or modified spaces.}
+
+
+\problem{Binary Search}
+Maintain a candidate interval containing the target if it exists. For \([1,3,5,7,9]\) and target \(7\), the first midpoint contains \(5\), so the next interval starts at index \(3\). Discarding the midpoint on a mismatch guarantees progress and gives \(O(\log n)\) comparisons.
+\sourcefile{BS_binary_search.py}
+\begin{lstlisting}
+class Solution:
+    def mysearch(self, nums: list[int], target: int) -> int:
+        """
+        straight forward binary search
+        O(log n)
+        """
+        n = len(nums)
+        if n == 0:
+            return -1
+        current_index = n//2
+        left = 0
+        right = n
+        while nums[current_index] != target and right - left > 1:
+            print("enter index:", current_index)
+            if nums[current_index] > target:
+                right = current_index
+                current_index = left + (right - left) // 2
+            else:
+                left = current_index
+                current_index = current_index + (right - left) // 2
+            print("exit index:", current_index)
+        if right-left <= 1 and nums[current_index] != target:
+            return -1
+        else:
+            return current_index
+
+    def search(self, nums: list[int], target: int) -> int:
+        left = 0
+        right = n = len(nums)
+        while left < right:
+            middle = left + ((right-left)//2)
+            if nums[middle] >= target:
+                right = middle
+            else:
+                left = middle+1
+        if left < len(nums) and nums[left] == target:
+            return left
+        else:
+            return -1
+
+q = Solution()
+nums=[-1,0,3,5,9,12]
+target=9
+print(q.search(nums, target))
+\end{lstlisting}
+
+\Needspace{225pt}
+\problem{Search a 2D Matrix}
+For \(n\) columns, flat index \(i\) maps to \((\lfloor i/n\rfloor,i\bmod n)\). With four columns, index \(6\) means row \(1\), column \(2\). Binary search takes \(O(\log(mn))\) time when row-major order is sorted. The staircase variant needs only sorted rows and columns and takes \(O(m+n)\) time.
+\sourcefile{BS_search2d.py}
+\begin{lstlisting}
+class Solution:
+    def convertTo2Dindex(self, flat_index: int) -> list[int]:
+        """
+        Given a 5x4 grid and the number 14
+        row_id = (14/4).__ceil__() = 4
+        col_id = 4 - (14 - row_id*4) = 4-(12-12) = 2
+        """
+        # print(flat_index, self.m, self.n)
+        flat_index += 1
+        assert flat_index <= self.m*self.n
+        
+        if flat_index % self.n == 0:
+            row_id = flat_index // self.n - 1
+        else:
+            row_id = flat_index // self.n
+
+        if flat_index % self.n == 0:
+            col_id = self.n - 1
+        else:
+            col_id = flat_index % self.n - 1
+
+        return [row_id, col_id]
+
+    def searchMatrix(self, matrix: list[list[int]], target: int) -> bool:
+        """
+        search in a 2D matrix with non-decreasing rows, and next element always more.
+        Idea 1. sequential search. O(n^2)
+        Idea 2. Given any index a, convert to an equivalent 2-d coordinate. Now run binary search
+        in the flattened index, and check. Time O((mn)(log mn))
+        """
+        self.m = len(matrix)
+        self.n = len(matrix[0])
+        total_len = self.m * self.n
+
+        if total_len == 1:
+            if matrix[0][0] == target:
+                return True
+            else:
+                return False
+
+        left = 0
+        right = total_len
+
+        while left < right:
+            middle = left + ((right-left)//2)
+            row, col = self.convertTo2Dindex(middle)
+            print(middle, row, col)
+            if matrix[row][col] == target:
+                return True
+
+            if matrix[row][col] > target:
+                right = middle
+            else:
+                left = middle+1
+        return False
+
+    def staircaseSearch(self, matrix, target):
+        """
+        O(m+n)
+        """
+        m, n = len(matrix), len(matrix[0])
+        r, c = 0, n-1
+        while r < m and c >= 0:
+            if matrix[r][c] > target:
+                c -= 1
+            elif matrix[r][c] < target:
+                r += 1
+            else:
+                return True
+        return False
+
+
+q = Solution()
+matrix = [[1,3,5,7],[10,11,16,20],[23,30,34,60]]
+target = 3
+print(q.staircaseSearch(matrix, target))
+\end{lstlisting}
+
+\Needspace{225pt}
+\problem{Koko Eating Bananas}
+At speed \(k\), the required hours are \(T(k)=\sum_i\lceil p_i/k\rceil\). This function is nonincreasing, so search for the smallest feasible speed. With piles \([3,6,7,11]\) and eight hours, \(T(3)=10\) and \(T(4)=8\). The minimum speed is \(4\).
+\sourcefile{BS_koko_bananas.py}
+\begin{lstlisting}
+class Solution:
+    def minEatingSpeed(self, piles: list[int], h: int) -> int:
+        assert h >= len(piles)
+        right = max(piles)
+        left = 1
+        res = right
+        
+        def total_time(rate):
+            t = 0
+            for i in piles:
+                t += (float(i) / rate).__ceil__()
+            return t
+        
+        while left <= right:
+            mid = left + (right-left) // 2
+            timeToEat = total_time(mid)
+            
+            if timeToEat <= h:
+                res = mid
+                right = mid-1
+            else:
+                left = mid+1
+        return res
+\end{lstlisting}
+\ml{Deep dive into \textbf{FlashAttention mechanics}. Understand SRAM vs.~HBM data transfer costs.}
+\begin{notes}
+% Add your ml essentials notes here.
+\end{notes}
+
+
+% ===== Day 9 =====
+\studyday{Tree traversal and attention}
+\coding{Solve 3 NeetCode problems (Trees - Basics \& Traversals). Ensure clean recursive logic.}
+\begin{notes}
+\problem{Invert tree}
+The problem is basically mirror reflection of the trees. Several ways to solves it:
+\begin{enumerate}
+    \item Using BFS along with a queue. At each round see the elements and push them in a dequeue. Now reconstruct again by pulling from the queue.
+    \item Using DFS. At each round swap the nodes, and run the algo recursively.
+    \item Iteratrive DFS, use a stack and run the DFS without recursion.
+\end{enumerate}
+
+\sourcefile{T_invert_binary_tree.py}
+\begin{lstlisting}
+class Solution:
+    def swapRecursively(self, root):
+        """
+        this is DFS
+        """
+        
+        if root == None:
+            return root 
+        dummy = root.left
+        root.left = root.right
+        root.right = dummy
+        if root.left != None:
+            self.swapRecursively(root.left)
+        if root.right != None:
+            self.swapRecursively(root.right)
+        return root
+        
+    def invertTree(self, root: Optional[TreeNode]) -> Optional[TreeNode]:
+        root = self.swapRecursively(root)
+        return root
+\end{lstlisting}
+\begin{timecomplexity}{Time and space complexity}
+\end{timecomplexity}
+
+\problem{Maximum depth of a binary tree}
+Can be done same as before with an additional counter on the dept. Here implemented using an iterative DFS.
+
+\sourcefile{T_max_depth_bin_tree.py}
+\begin{lstlisting}
+class Solution:    
+    def maxDepth(self, root: Optional[TreeNode]) -> Optional[TreeNode]:
+        """
+        Can run DFS again, but lets try running it iteratively
+        """
+        stack = [[root, 1]]
+        depth = 0
+        while stack:
+            node, local_depth = stack.pop()
+            if node:
+                depth = max(depth, local_depth)
+                stack.append([node.left, local_depth+1])
+                stack.append([node.right, local_depth+1])
+        return depth
+\end{lstlisting}
+\begin{timecomplexity}{Time and space complexity}
+\end{timecomplexity}
+
+\problem{Diameter of a binary tree}
+Use DFS again! But this using recursive gives a much simpler code than having to power through the code where one has write out the stack
+
+\sourcefile{T_diameter_of_bin_tree.py}
+\begin{lstlisting}
+class Solution:
+    def dfs(self, root):
+        if root == None:
+            return 0
+        left = self.dfs(root.left)
+        right = self.dfs(root.right)
+        self.diameter = max(self.diameter, left + right)
+        return 1 + max(left, right)
+        
+    def diameterOfBinaryTree(self, root: Optional[TreeNode]) -> int:
+        """
+        sum of max left height and max right height
+        has to be DFS, trying recursively again
+        """
+        self.diameter = 0
+        self.dfs(root)
+        return self.diameter
+\end{lstlisting}
+\begin{timecomplexity}{Time and space complexity}
+\end{timecomplexity}
+\end{notes}
+
+\ml{Connect FlashAttention mechanics directly to your background in fast sublinear matrix algorithms.}
+\begin{notes}
+% Add your ml essentials notes here.
+\end{notes}
+
+
+% ===== Day 10 =====
+\studyday{Search trees and the KV cache}
+\coding{Solve 3 NeetCode problems (Advanced Trees / BST). Focus on structural tree properties.}
+\begin{notes}
+\problem{Lowest Common Ancestor in Binary Search Tree}
+
+The idea is simple, if the values are smaller, search in the left tree, if greater search in the right tree. Else either of the values are equal to the root, in which case return the root.
+
+\sourcefile{T_lowest_common_ancestor_BST.py}
+\begin{lstlisting}
+class Solution:
+    def lowestCommonAncestor(self, root: TreeNode, p: TreeNode, q: TreeNode) -> TreeNode:
+        if root == None:
+            return
+        # so that p is always smaller than q
+        if p.val > q.val:
+            p, q = q, p
+            
+        LCA = None
+        if root.val < p.val and root.val < q.val:
+            LCA = self.lowestCommonAncestor(root.right, p, q)
+        elif root.val > p.val and root.val > q.val:
+            LCA = self.lowestCommonAncestor(root.left, p, q)
+        else:
+            return root
+        return LCA
+\end{lstlisting}
+\begin{timecomplexity}{Time and space complexity}
+\end{timecomplexity}
+
+\problem{Level order traversal of binary tree}
+Can be done either using a BFS or a DFS. Doing it using BFS and a queue.
+
+\sourcefile{T_bin_tree_level_order_traversal.py}
+\begin{lstlisting}
+class Solution:
+    def levelOrder(self, root: Optional[TreeNode]) -> list[list[int]]:
+        """
+        BFS
+        """
+        if root == None:
+            return []
+    
+        queue = deque([root])
+        level_order = []
+        level = 0
+        while queue:
+            size = len(queue)
+            row = []
+            for i in range(size):
+                node = queue.popleft()
+                if node:
+                    row.append(node.val)
+                    queue.append(node.left)
+                    queue.append(node.right) 
+            if len(row) > 0:
+                level_order.append(row)
+        return level_order
+\end{lstlisting}
+\begin{timecomplexity}{Time and space complexity}
+\end{timecomplexity}
+
+\problem{Binary tree right side view}
+
+Again a BFS/DFS problem. As I do here, one can use BFS to first see all nodes and only store the last value per level. One can also use DFS and only record the right most value at each level. Either works.
+
+\sourcefile{T_bin_tree_right_side_view.py}
+\begin{lstlisting}
+class Solution:
+    def rightSideView(self, root: Optional[TreeNode]) -> list[int]:
+        """
+        again a BFS since I have to do a level order
+        """
+        # if root == None:
+        #     return []
+        
+        RSV = []
+        q = deque([root])
+        level_order = []
+        while q:
+            size = len(q)
+            curr_level = []
+            for i in range(size):
+                node = q.popleft()
+                if node:
+                    curr_level.append(node.val)
+                    q.append(node.left)
+                    q.append(node.right)
+                else:
+                    pass
+            if len(curr_level) > 0:
+                RSV.append(curr_level[-1])
+        return RSV
+\end{lstlisting}
+\begin{timecomplexity}{Time and space complexity}
+\end{timecomplexity}
+
+\end{notes}
+
+\ml{Analyze \textbf{KV Cache optimization methods} (PagedAttention, Multi-Query, and Grouped-Query Attention).}
+\begin{notes}
+% Add your ml essentials notes here.
+\end{notes}
+
+
+% ===== Day 11 =====
+\studyday{Tries and memory bandwidth}
+\coding{Solve 3 NeetCode problems (Tries). Implement efficient prefix matching algorithms from scratch.}
+\begin{notes}
+\problem{Implement prefix tree (Trie)}
+
+Several ways of actually having the main node, the implementation is straightforward. Just be careful about how to place the end of the word token or looking for it during searches.
+
+\sourcefile{Tr_implement_prefix_tree.py}
+\begin{lstlisting}
+class TrieNode:
+    def __init__(self):
+        self.children = [None for _ in range(26)]
+        self.EndOfWord = False 
+
+class PrefixTree:
+    def __init__(self):
+        self.root = TrieNode()
+
+    def insert(self, word: str) -> None:
+        start = ord("a")
+        current_node = self.root
+        for i in range(len(word)):
+            c_index = ord(word[i]) - start
+            if not current_node.children[c_index]:
+                current_node.children[c_index] = TrieNode()
+            current_node = current_node.children[c_index]
+        current_node.EndOfWord = True
+
+    def search(self, word: str) -> bool:
+        start = ord("a")
+        current_node = self.root
+        for i in range(len(word)):
+            c_index = ord(word[i]) - start
+            if not current_node.children[c_index]:
+                return False
+            current_node = current_node.children[c_index]
+        if current_node.EndOfWord == True:
+            return True
+        return False
+
+    def startsWith(self, prefix: str) -> bool:
+        start = ord("a")
+        current_node = self.root
+        for i in range(len(prefix)):
+            c_index = ord(prefix[i]) - start
+            if not current_node.children[c_index]:
+                return False
+            current_node = current_node.children[c_index]
+        return True
+\end{lstlisting}
+\begin{timecomplexity}{Time and space complexity}
+\end{timecomplexity}
+
+\problem{Design add and search word data structure}
+Same construction of the prefix tree, but kind of tricky with search matching incomplete words containing ".". One can always run BFS/DFS to find all possible words, and return \texttt{True} as long as one word reaches \texttt{end}.
+
+\sourcefile{Tr_design_Add_Search_word_DS.py}
+\begin{lstlisting}
+class TrieNode:
+    def __init__(self):
+        self.children = {}
+        self.end = False
+
+class WordDictionary:
+    def __init__(self):
+        self.root = TrieNode()
+        
+    def addWord(self, word:str) -> None:
+        current_node = self.root
+        for i in range(len(word)):
+            if word[i] not in current_node.children:
+                current_node.children[word[i]] = TrieNode()
+            current_node = current_node.children[word[i]]
+        current_node.end = True
+        
+    def search(self, word:str) -> bool:
+        def dfs(idx, root):
+            current_node = root
+            for i in range(idx, len(word)):
+                if word[i] == ".":
+                    for child in current_node.children.values():
+                        if dfs(i+1, child):
+                            return True
+                    return False
+                else:
+                    if word[i] not in current_node.children:
+                        return False
+                    current_node = current_node.children[word[i]]
+            return current_node.end
+        
+        return dfs(0, self.root)
+\end{lstlisting}
+\begin{timecomplexity}{Time and space complexity}
+\end{timecomplexity}
+
+\problem{Word search 2}
+
+This is a hard problem.
+
+\sourcefile{Tr_word_search2.py}
+\begin{lstlisting}
+class TrieNode:
+    def __init__(self):
+        self.children = {}
+        self.idx = -1
+        self.refs = 0
+        
+    def addWord(self, word, i):
+        cur = self
+        cur.refs += 1
+        for c in word:
+            if c not in cur.children:
+                cur.children[c] = TrieNode()
+            cur = cur.children[c]
+            cur.refs += 1
+        cur.idx = i
+
+class Solution:
+    def findWords(self, board: list[list[str]], words: list[str]) -> list[str]:
+        root = TrieNode()
+        for i in range(len(words)):
+            root.addWord(words[i], i)
+        
+        m, n = len(board), len(board[0])
+        res = []
+        
+        def dfs(r, c, node):
+            if r < 0 or c < 0 or r >= m or c >= n or board[r][c] == "*" or board[r][c] not in node.children:
+                return 0
+            
+            tmp = board[r][c]
+            board[r][c] = "*"
+            prev = node
+            node = node.children[tmp]
+            found = 0
+            if node.idx != -1:
+                res.append(words[node.idx])
+                node.idx = -1
+                found += 1
+            
+            found += dfs(r+1, c, node)
+            found += dfs(r-1, c, node)
+            found += dfs(r, c+1, node)
+            found += dfs(r, c-1, node)
+            
+            board[r][c] = tmp
+            node.refs -= found
+            if not node.refs:
+                del prev.children[tmp]
+            return found
+        
+        for r in range(m):
+            for c in range(n):
+                root.refs -= dfs(r,c,root)
+        return res
+\end{lstlisting}
+\begin{timecomplexity}{Time and space complexity}
+\end{timecomplexity}
+
+\end{notes}
+
+\ml{Evaluate the memory bandwidth footprint of scaling context windows up to millions of tokens.}
+\begin{notes}
+% Add your ml essentials notes here.
+\end{notes}
+
+
+% ===== Day 12 =====
+\studyday{Priority queues and memory layout}
+\coding{Solve 3 NeetCode problems (Heap / Priority Queue). Master streaming data constraints.}
+\begin{notes}
+\problem{Kth largest element of a heap}
+While my solution here keeps the whole heap, a simpler solution is to keep only k elements in the heap. As such returning only the first element always will suffice. Nevertheless here is my solution.
+
+\sourcefile{HPQ_kth_largest_element.py}
+\begin{lstlisting}
+import heapq
+
+class KthLargest:
+    def __init__(self, k: int, nums: list[int]):
+        max_heap = [-n for n in nums]
+        heapq.heapify(max_heap)
+        self.max_heap = max_heap
+        self.k = k
+        
+    def add(self, val: int) -> int:
+        # insert the value
+        heapq.heappush(self.max_heap, -val)
+        
+        if len(self.max_heap) < self.k:
+            return
+        
+        candidates = [(self.max_heap[0], 0)] # top element in heap
+        n = len(self.max_heap)
+        for i in range(self.k - 1):
+            _, idx = heapq.heappop(candidates)
+            left = 2*idx + 1
+            right = 2*idx + 2
+            
+            if left < n:
+                heapq.heappush(candidates, (self.max_heap[left], left))
+            if right < n:
+                heapq.heappush(candidates, (self.max_heap[right], right))
+        return -candidates[0][0]
+\end{lstlisting}
+\begin{timecomplexity}{Time and space complexity}
+\end{timecomplexity}
+
+\problem{Last stone weight}
+This is again a simple problem. Construct min heap by first negating all the stone weights (so basically get a max heap). now while length of stones is at least 1, keep doing, pop the top two elements (record them before, note their difference, if non-zero, push the difference into the heap. Keep running until 1 or no stones are left.
+
+\sourcefile{HPQ_last_stone_weight.py}
+\begin{lstlisting}
+import heapq
+class Solution:
+    def lastStoneWeight(self, stones: list[int]) -> int:
+        stones = [-s for s in stones]
+        heapq.heapify(stones) # creates a min heap (- so max heap)
+        while len(stones) > 1:
+            x = stones[0]
+            heapq.heappop(stones)
+            y = stones[0]
+            heapq.heappop(stones)
+            if x == y:
+                continue
+            new_y = x-y
+            heapq.heappush(stones, new_y)
+        if stones:
+            return -stones[0] 
+        else:
+            return 0
+\end{lstlisting}
+\begin{timecomplexity}{Time and space complexity}
+\end{timecomplexity}
+
+\problem{$k$ closest points to the origin}
+
+Another simple problem, if you know how to use \emph{min heap}. I have using it for quite sometime now, given other problems also had used it. Anyway the solution is constructing a min heap using distance as the key and pts as secondary value that is stored in the min heap. You construct the min heap from the inputs and distances and then in the output append the top and pop for $k$ times. Return the output..
+
+\sourcefile{HPQ_k_closest_point_to_origin.py}
+\begin{lstlisting}
+import heapq
+class Solution:
+    def dist(self, x1, y1, x2, y2):
+        return (x1 - x2)**2 + (y1-y2)**2 # square root doesnt matter
+    def kClosest(self, points: list[list[int]], k: int) -> list[list[int]]:
+        min_heap = []
+        for pts in points:
+            heapq.heappush(min_heap, (self.dist(pts[0], pts[1], 0, 0), pts))
+        
+        outputs = []
+        for _ in range(k):
+            outputs.append(min_heap[0][-1])
+            heapq.heappop(min_heap)
+        return outputs
+\end{lstlisting}
+\begin{timecomplexity}{Time and space complexity}
+\end{timecomplexity}
+
+\end{notes}
+
+\ml{Review memory layouts. Contrast standard attention calculation overhead with optimized layout methods.}
+\begin{notes}
+% Add your ml essentials notes here.
+\end{notes}
+
+
+% ===== Day 13 =====
+\studyday{Designing a vector search engine}
+\coding{Complete 5 NeetCode problems (Advanced Heap / Priority Queue problems and one two pointers).}
+\begin{notes}
+\problem{Find kth largest element in an array}
+Similar to the problem we saw earlier. Use min heap of size at most k. Return the top at the end.
+
+\sourcefile{HPQ_kth_largest_element_in_array.py}
+\begin{lstlisting}
+import heapq
+
+class Solution:
+    def findKthLargest(self, nums: list[int], k: int) -> int:
+        """
+        only going to keep k elements this time.
+        """
+        min_heap = []
+        heapq.heapify(min_heap)
+
+        n = len(nums)
+        for i in range(n):
+            cur_val = nums[i]
+            if len(min_heap) > k-1:
+                if min_heap[0] < cur_val:
+                    heapq.heappop(min_heap)
+                    heapq.heappush(min_heap, cur_val)
+                else:
+                    continue
+            else:
+                heapq.heappush(min_heap, cur_val)
+            
+        return min_heap[0]
+\end{lstlisting}
+\begin{timecomplexity}{Time and space complexity}
+\end{timecomplexity}
+
+\problem{Task scheduler}
+The idea is simple. Have a max heap which contains the tasks and time required to run them, since we always want to run the tasks requiring most cycles soonest. At each loop, we check the top and run that task, then if other instances are remaining, we push it to the priority queue and add time when it can come back online. We check at each iteration whether anything from q can come back online, if yes, bring them back to max heap, and go to the next iteration.
+
+\sourcefile{HPQ_task_scheduler.py}
+\begin{lstlisting}
+import heapq
+from collections import Counter, deque
+class Solution:
+    def leastInterval(self, tasks: list[str], n: int) -> int:
+        count = Counter(tasks)
+        max_heap = [(-c, task) for task, c in count.items()]
+        heapq.heapify(max_heap)
+
+        time = 0
+        schedule = [] 
+        q = deque()
+        while max_heap or q:
+            time += 1
+            if not max_heap:
+                time = q[0][2]
+            else:
+                cnt, task = heapq.heappop(max_heap)
+                schedule.append((time, task))
+                cnt += 1
+                if cnt:
+                    q.append((cnt, task, time+n))
+            if q and q[0][2] == time:
+                cnt, task, _ = q.popleft()
+                heapq.heappush(max_heap, (cnt, task))
+        return time
+\end{lstlisting}
+\begin{timecomplexity}{Time and space complexity}
+\end{timecomplexity}
+
+\problem{Twitter}
+Use heap only during getNewsFeed, else just use dictionary. For getNewsFeed, pool followerIds including own, and then construct the wall from all the available tweets across all. Heappop and reverse order to return the result.
+
+\sourcefile{HPQ_twitter.py}
+\begin{lstlisting}
+from collections import defaultdict
+import heapq
+
+class Twitter:
+    def __init__(self):
+        self.count = 0
+        self.tweetMap = defaultdict(list)
+        self.followMap = defaultdict(set)
+
+    def postTweet(self, userId: int, tweetId: int) -> None:
+        self.tweetMap[userId].append([self.count, tweetId])
+        self.count -= 1
+
+    def getNewsFeed(self, userId: int) -> list[int]:
+        res = []
+        minHeap = []
+
+        self.followMap[userId].add(userId)
+        for followeeId in self.followMap[userId]:
+            if followeeId in self.tweetMap:
+                index = len(self.tweetMap[followeeId]) - 1
+                count, tweetId = self.tweetMap[followeeId][index]
+                heapq.heappush(minHeap, [count, tweetId, followeeId, index - 1])
+
+        while minHeap and len(res) < 10:
+            count, tweetId, followeeId, index = heapq.heappop(minHeap)
+            res.append(tweetId)
+            if index >= 0:
+                count, tweetId = self.tweetMap[followeeId][index]
+                heapq.heappush(minHeap, [count, tweetId, followeeId, index - 1])
+        return res
+
+    def follow(self, followerId: int, followeeId: int) -> None:
+        self.followMap[followerId].add(followeeId)
+
+    def unfollow(self, followerId: int, followeeId: int) -> None:
+        if followeeId in self.followMap[followerId]:
+            self.followMap[followerId].remove(followeeId)
+\end{lstlisting}
+\begin{timecomplexity}{Time and space complexity}
+\end{timecomplexity}
+
+\problem{Find median from data stream}
+Have two heaps, a small one tracks of small values (as negatives), and a large one keeps track of large values. Make sure to keep the sizes of the heaps within 1 of each other.
+
+\sourcefile{HPQ_find_median_from_data_stream.py}
+\begin{lstlisting}
+import heapq
+class MedianFinder:
+    def __init__(self):
+        self.small = []
+        self.large = []
+    def addNum(self, num: int) -> None:
+        heapq.heappush(self.small, -num)
+        heapq.heappush(self.large, -heapq.heappop(self.small))
+        if len(self.large) > len(self.small):
+            heapq.heappush(self.small, -heapq.heappop(self.large))
+
+    def findMedian(self) -> float:
+        if len(self.small) > len(self.large):
+            return -self.small[0]
+        return (-self.small[0]+self.large[0]) / 2.0
+\end{lstlisting}
+\begin{timecomplexity}{Time and space complexity}
+\end{timecomplexity}
+
+\problem{Container with most water}
+Use two pointers, left at 0 and right at n-1. Each round check for max volume, if left is smaller or equal to right, move left right, or right left.
+
+\sourcefile{TP_contain_with_most_water.py}
+\begin{lstlisting}
+class Solution:
+    def maxArea(self, heights: list[int]) -> int:
+        n = len(heights)
+        l = 0
+        r = n-1
+        max_vol = 0
+        while l < r:
+            vol = min(heights[l], heights[r]) * (r-l)
+            max_vol = max(vol, max_vol)
+            if heights[l] <= heights[r]:
+                l += 1
+            else:
+                r -= 1
+        return max_vol
+\end{lstlisting}
+\begin{timecomplexity}{Time and space complexity}
+\end{timecomplexity}
+\end{notes}
+
+\ml{\textbf{MLSD Case Study:} Design a real-time embedding generation and sublinear vector search engine for 1 Billion elements.}
+\begin{notes}
+% Add your ml essentials notes here.
+\end{notes}
+
+
+% ===== Day 14 =====
+\studyday{Profiling vector search}
+\coding{Complete 5 NeetCode problems (Trees \& Binary Search Hards). Lock down recursive tree space-complexities.}
+\begin{notes}
+\problem{Finding min in rotated array}
+A rotated sorted array with distinct values splits into two sorted halves: a larger left segment and a smaller right segment. The minimum is the first element of that right segment.
+
+\sourcefile{BS_min_in_rotated_sorted_array.py}
+\begin{lstlisting}
+class Solution:
+    def findMin(self, nums: list[int]) -> int:
+        n = len(nums)
+        left, right = 0, n-1
+        while left < right:
+            mid = left + (right - left) // 2
+            if nums[mid] > nums[right]:
+                left = mid+1
+            else:
+                right = mid
+        return nums[left]
+\end{lstlisting}
+\begin{timecomplexity}{Time and space complexity}
+\end{timecomplexity}
+
+\problem{Search in rotated array}
+We can solve it as -- a) using one pass find the min element. This gives you the rotated index set, and b) run the binary search on this rotated index set. This is a two pass solution. One can also do this in a single pass. At each round check if nums in left is smaller than nums in mid, and if target is to the right of the mid, increase left to the right of mid, else decrease right. Do similar for the other case.
+
+\sourcefile{BS_find_in_rotated_sorted_array.py}
+\begin{lstlisting}
+class Solution:
+    def search(self, nums: list[int], target: int) -> int:
+        n = len(nums)
+        l, r = 0, n-1
+        while l <= r:
+            mid = l + (r-l) // 2
+            if target == nums[mid]:
+                return mid
+            if nums[l] <= nums[mid]:
+                if target > nums[mid] or target < nums[l]:
+                    l = mid+1
+                else:
+                    r = mid-1
+            else:
+                if target < nums[mid] or target > nums[r]:
+                    r = mid - 1
+                else:
+                    l = mid+1
+        return -1
+\end{lstlisting}
+\begin{timecomplexity}{Time and space complexity}
+\end{timecomplexity}
+
+\problem{Construct binary tree from preorder and inorder traversal}
+Pick next root from preorder, and find where it splits in inorder. Recurse on this idea until all nodes are constructed and attached. Below is the implementation of Morris traversal. The idea is to use the right pointers of nodes to temporarily store parent references, simulating the call stack. We build nodes as we iterate through preorder, connecting them via left/right pointers. When we finish a left subtree (detected by matching the inorder sequence), we restore the original structure by clearing temporary links and moving up the tree.
+
+\sourcefile{T_bin_tree_from_PO_IO.py}
+\begin{lstlisting}
+class Solution:
+    def buildTree(self, preorder: list[int], inorder: list[int]) -> Optional[TreeNode]:
+        head = TreeNode(None)
+        curr = head
+        i, j, n = 0, 0, len(preorder)
+        while i < n and j < n:
+            curr.right = TreeNode(preorder[i], right = curr.right)
+            curr = curr.right
+            i += 1
+            while i < n and curr.val != inorder[j]:
+                curr.left = TreeNode(preorder[i], right = curr)
+                curr = curr.left
+                i += 1
+            j += 1
+            while curr.right and j < n and curr.right.val == inorder[j]:
+                prev = curr.right
+                curr.right = None
+                curr = prev
+                j += 1
+        return head.right
+\end{lstlisting}
+\begin{timecomplexity}{Time and space complexity}
+\end{timecomplexity}
+
+\problem{Binary tree maximum path sum}
+Run DFS from the root and find leftval and rightval. The total value of the path is nodeval + leftval + rightval. Simple implementation is quadratic. We add here a better implementation.
+
+\sourcefile{T_bin_tree_max_path_sum.py}
+\begin{lstlisting}
+class Solution:
+    def maxPathSum(self, root: Optional[TreeNode]) -> int:
+        result = [root.val]
+
+        def dfs(root):
+            if not root:
+                return 0
+
+            left_max = dfs(root.left)
+            right_max = dfs(root.right)
+            left_max = max(left_max, 0)
+            right_max = max(right_max, 0)
+
+            result[0] = max(result[0], root.val + left_max + right_max)
+            return root.val + max(left_max, right_max)
+        dfs(root)
+        return result[0]
+\end{lstlisting}
+\begin{timecomplexity}{Time and space complexity}
+\end{timecomplexity}
+
+\problem{Serialize and deserialize a binary tree}
+Using a preorder + null marker is sufficient for serializing and deserializing. Note, preorder is just DFS!
+
+\sourcefile{T_serialize_deserialize.py}
+\begin{lstlisting}
+class Codec:
+    # Encodes a tree to a single string.
+    def __init__(self):
+        self.null = "#"
+
+    def serialize(self, root: Optional[TreeNode]) -> str:
+        out = []
+        def dfs(node):
+            if not node:
+                out.append(self.null)
+                return
+            out.append(str(node.val))
+            dfs(node.left)
+            dfs(node.right)
+        dfs(root)
+        return ",".join(out)
+        
+    # Decodes your encoded data to tree.
+    def deserialize(self, data: str) -> Optional[TreeNode]:
+        node_vals = iter(data.split(","))
+        def dfs():
+            val = next(node_vals)
+            if val == self.null:
+                return None
+            node = TreeNode(int(val))
+            node.left = dfs()
+            node.right = dfs()
+            return node
+        return dfs()
+\end{lstlisting}
+\begin{timecomplexity}{Time and space complexity}
+\end{timecomplexity}
+\end{notes}
+
+\ml{Profile the vector search engine designed on Day 13. Address indexing updates, sharding, and latency guarantees.}
+\begin{notes}
+% Add your ml essentials notes here.
+\end{notes}
+
+
+% ===== Day 15 =====
+\studyday{Graph traversal and quantization}
+\coding{Solve 3 NeetCode problems (Graphs - BFS/DFS). Practice matrix-as-a-graph setups.}
+\begin{notes}
+
+\problem{Number of islands}
+So basically we need to find connected components in the graph using \texttt{networkx} it is trivial. To do this by hand, we can use \emph{union find}.
+
+\sourcefile{G_number_of_islands.py}
+\begin{lstlisting}
+class UnionFind:
+    def __init__(self, n):
+        self.parent = list(range(n+1))
+        self.size = [1] * (n+1)
+
+    def find(self, node):
+        if self.parent[node] != None:
+            self.parent[node] = self.find(self.parent[node])
+        return self.parent[node]
+
+    def union(self, u, v):
+        pu = self.parent[u]
+        pv = self.parent[v]
+        if pu == pv:
+            return False
+        if self.size[pu] >= self.size[pv]:
+            self.size[pu] += self.size[pv]
+            self.parent[pv] = self.parent[pu]
+        else:
+            self.size[pv] += self.size[pu]
+            self.parent[pu] = self.parent[pv]
+        return True
+
+class Solution:
+    def numIslands(self, grid: list[list[str]]) -> int:
+        islands = 0
+        m, n = len(grid), len(grid[0])
+        UF = UnionFind(m * n)
+        directions = [(1,0), (0,1), (-1, 0), (0, -1)]
+
+        def index(r, c):
+            return r*n + c
+
+        for r in range(m):
+            for c in range(n):
+                if grid[r][c] == "1":
+                    islands += 1
+                    for dr, dc in directions:
+                        nr, nc = r+dr, c+dc
+                        if nr < 0 or nc < 0 or nr >= m or nc >= n or grid[nr][nc] == "0":
+                            continue
+                        if UF.union(index(r,c), index(nr, nc)):
+                            islands -= 1
+        return islands
+\end{lstlisting}
+\begin{timecomplexity}{Time and space complexity}
+\end{timecomplexity}
+
+\problem{Max area of islands}
+Either run DFS and count the size of the connected components. Or like before run union find and count the number of unique components, similar as the last one, with the added complexity of reporting the size.
+
+\sourcefile{G_max_area_of_islands.py}
+\begin{lstlisting}
+class UnionFind:
+    def __init__(self, n):
+        self.parent = list(range(n+1))
+        self.size = [1] * (n+1)
+
+    def find(self, node):
+        if self.parent[node] != node:
+            self.parent[node] = self.find(self.parent[node])
+        return self.parent[node]
+
+    def union(self, u, v):
+        pu = self.find(u)
+        pv = self.find(v)
+        if pu == pv:
+            return False
+        if self.size[pu] >= self.size[pv]:
+            self.size[pu] += self.size[pv]
+            self.parent[pv] = pu
+        else:
+            self.size[pv] += self.size[pu]
+            self.parent[pu] = pv
+        return True
+
+    def getSize(self, node):
+        parent = self.find(node)
+        return self.size[parent]
+
+class Solution:
+    def maxAreaOfIsland(self, grid: list[list[int]]) -> int:
+        area = 0
+        m, n = len(grid), len(grid[0])
+        UF = UnionFind(m*n)
+        directions = [(1,0), (0,1), (-1,0), (0,-1)]
+
+        def index(r, c):
+            return r*n + c
+
+        for r in range(m):
+            for c in range(n):
+                if grid[r][c] == 1:
+                    for dr, dc in directions:
+                        nr, nc = r+dr, c+dc
+                        if (nr < 0 or nc < 0 or nr >= m or nc >= n or grid[nr][nc] == 0):
+                            continue
+                        UF.union(index(r,c), index(nr, nc))
+                    area = max(area, UF.getSize(index(r,c)))
+        return area
+\end{lstlisting}
+\begin{timecomplexity}{Time and space complexity}
+\end{timecomplexity}
+
+\problem{Clone graph}
+This is cleanest form of a problem where we'd need to run DFS/BFS. Basically run either of the algorithms and copy.
+\sourcefile{G_clone_graph.py}
+\begin{lstlisting}
+from typing import Optional
+
+# Definition for a Node.
+class Node:
+    def __init__(self, val: int = 0, neighbors: Optional[list['Node']] = None):
+        self.val = val
+        self.neighbors = neighbors if neighbors is not None else []
+
+class Solution:
+    def cloneGraph(self, node: Optional['Node']) -> Optional['Node']:
+        if not node:
+            return None
+
+        old_to_new = {}
+
+        def dfs(curr):
+            if curr in old_to_new:
+                return old_to_new[curr]
+
+            copy = Node(curr.val)
+            old_to_new[curr] = copy
+
+            for neighbor in curr.neighbors:
+                copy.neighbors.append(dfs(neighbor))
+            return copy
+        return dfs(node)
+\end{lstlisting}
+\begin{timecomplexity}{Time and space complexity}
+\end{timecomplexity}
+
+\end{notes}
+
+\ml{Deep dive into \textbf{Quantization algorithms} (Post-Training Quantization vs.~Quantization-Aware Training).}
+\begin{notes}
+\end{notes}
+
+
+% ===== Day 16 =====
+\studyday{Topological sorting and numerical precision}
+\coding{Solve 3 NeetCode problems (Graphs - Cycle Detection \& Topological Sort).}
+\begin{notes}
+\problem{Islands and treasure}
+Run parallel BFS from all qualified nodes.
+\sourcefile{G_walls_gates.py}
+\begin{lstlisting}
+from collections import deque
+
+class Solution:
+    def islandsAndTreasure(self, grid: list[list[int]]) -> None:
+        m, n = len(grid), len(grid[0])
+        visit  = set()
+        q = deque()
+
+        def add_cells(r, c):
+            if (min(r,c) < 0 or r == m or c == n or (r, c) in visit or grid[r][c] == -1):
+                return
+            visit.add((r,c))
+            q.append([r,c])
+
+        for i in range(m):
+            for j in range(n):
+                if grid[i][j] == 0:
+                    q.append([i,j])
+                    visit.add((i,j))
+        dist = 0
+        while q:
+            for i in range(len(q)):
+                r, c = q.popleft()
+                grid[r][c] = dist
+                add_cells(r+1,c)
+                add_cells(r-1,c)
+                add_cells(r,c+1)
+                add_cells(r,c-1)
+            dist+= 1
+\end{lstlisting}
+\begin{timecomplexity}{Time and space complexity}
+\end{timecomplexity}
+
+\problem{Pacific atlantic waterflow}
+Run two DFS one starting at the top row and one starting in the left column. Put results in two sets. Then report the overlap.
+
+\sourcefile{G_pacific_atlantic_water_flow.py}
+\begin{lstlisting}
+class Solution:
+    def pacificAtlantic(self, heights: list[list[int]]) -> list[list[int]]:
+        pac, atl = set(), set()
+        m, n = len(heights), len(heights[0])
+
+        def dfs(r, c, visit, prevHeight):
+            if (r,c) in visit or r< 0 or c < 0 or r == m or c == n or heights[r][c] < prevHeight:
+                return
+            visit.add((r, c))
+            dfs(r+1, c, visit, heights[r][c])
+            dfs(r-1, c, visit, heights[r][c])
+            dfs(r, c+1, visit, heights[r][c])
+            dfs(r, c-1, visit, heights[r][c])
+
+        for c in range(n):
+            dfs(0, c, pac, heights[0][c])
+            dfs(m-1, c, atl, heights[m-1][c])
+
+        for r in range(m):
+            dfs(r, 0, pac, heights[r][0])
+            dfs(r, n-1, atl, heights[r][n-1])
+
+        res = []
+        for r in range(m):
+            for c in range(n):
+                if (r,c) in pac and (r,c) in atl:
+                    res.append([r,c])
+
+        return res
+\end{lstlisting}
+\begin{timecomplexity}{Time and space complexity}
+\end{timecomplexity}
+
+\problem{Course schedule}
+Use topological sort. Build a graph. compute indegree. Use a queue to mark courses. If at the end finished courses equal total course, return \texttt{True}.
+\sourcefile{G_course_schedule.py}
+\begin{lstlisting}
+from collections import deque
+class Solution:
+    def canFinish(self, numCourses: int, prerequisites: list[list[int]]) -> bool:
+        indegree = [0] * numCourses
+        adj = [[] for i in range(numCourses)]
+        for src, dst in prerequisites:
+            indegree[dst] += 1
+            adj[src].append(dst)
+
+        q = deque()
+        for n in range(numCourses):
+            if indegree[n] == 0:
+                q.append(n)
+
+        finish = 0
+        while q:
+            node = q.popleft()
+            finish += 1
+            for neighbor in adj[node]:
+                indegree[neighbor] -= 1
+                if indegree[neighbor] == 0:
+                    q.append(neighbor)
+
+        return finish == numCourses
+\end{lstlisting}
+\begin{timecomplexity}{Time and space complexity}
+\end{timecomplexity}
+\end{notes}
+
+\ml{Study numerical precision limits (INT8/FP4 math, scaling factors, and hardware casting rules).}
+\begin{notes}
+% Add your ml essentials notes here.
+\end{notes}
+
+
+% ===== Day 17 =====
+\studyday{Shortest paths and pruning}
+\coding{Solve 3 NeetCode problems (Advanced Graphs - Dijkstra's algorithm).}
+\begin{notes}
+\problem{Network delay time}
+Imagine constructing a graph from the source and destination with the time information being the edge weights. 
+Given $k$ as the source node, run DFS/BFS and put all visited nodes in a set also keep track of total time. 
+After completion, if set is equal to the total number of nodes in the graph, return maximum of the total times, else, return $-1$.
+While this is what needs to done, perhaps the fastest way to have this idea implemented is the Djisktra's algorithm!
+
+\sourcefile{AG_network_delay.py}
+\begin{lstlisting}
+import heapq
+from collections import defaultdict
+class Solution:
+    def networkDelayTime(self, times: list[list[int]], n: int, k: int) -> int:
+        edges = defaultdict(list)
+        for u,v,t in times:
+            edges[u].append((v,t))
+        min_heap = [(0, k)]
+        visited = set()
+        total_time = 0
+        while min_heap:
+            step_time, visited_node = heapq.heappop(min_heap)
+            if visited_node in visited:
+                continue
+            visited.add(visited_node)
+            total_time = step_time
+
+            for to_visit, time in edges[visited_node]:
+                if to_visit not in visited:
+                    heapq.heappush(min_heap, (step_time+time, to_visit))
+        return total_time if len(visited) == n else -1
+\end{lstlisting}
+\begin{timecomplexity}{Time and space complexity}
+\end{timecomplexity}
+
+\problem{Min cost to connect points}
+One solution is to run Djiktra's from each node. This would then take normal Djiktra's time times the total number of nodes in the graph. 
+Observe that we need to contruct a minimum spanning tree for this problem.
+So, we can use Prim's or Kruskals algorithm.
+Below is an implementation of Prim's algorithm with optimal space complexity.
+
+\sourcefile{AG_min_cost_connect_pts.py}
+\begin{lstlisting}
+class Solution:
+    def minCostConnectPoints(self, points: list[list[int]]) -> int:
+        n, node = len(points), 0
+        dist = [float("inf")] * n
+        visited = [False] * n
+        edges, result = 0, 0
+
+        while edges < n-1:
+            visited[node] = True
+            next_node = -1
+
+            for i in range(n):
+                if visited[i]:
+                    continue
+                current_distance = (abs(points[i][0] - points[node][0])) + (abs(points[0][i] - points[0][node]))
+                dist[i] = min(dist[i], current_distance)
+                if next_node == -1 or dist[i] < dist[next_node]:
+                    next_node = i
+            result += dist[next_node]
+            node = next_node
+            edges += 1
+            
+        return result
+\end{lstlisting}
+\begin{timecomplexity}{Time and space complexity}
+\end{timecomplexity}
+
+\problem{Cheapest flights within $k$ stops}
+We can use Bellman-Ford here.
+
+\sourcefile{AG_cheapest_flight_k_stops.py}
+\begin{lstlisting}
+class Solution:
+    def findCheapestPrice(self, n: int, flights: list[list[int]], src: int, dst: int, k: int) -> int:
+        prices = [float("inf")] * n
+        prices[src] = 0
+
+        for i in range(k+1):
+            tmp_prices = prices.copy()
+
+            for s, d, p in flights:
+                if prices[s] == float("inf"):
+                    continue
+                if prices[s] + p < tmp_prices[d]:
+                    tmp_prices[d] = prices[s] + p
+            prices = tmp_prices
+        return -1 if prices[dst] == float("inf") else prices[dst]
+\end{lstlisting}
+\begin{timecomplexity}{Time and space complexity}
+\end{timecomplexity}
+\end{notes}
+
+\ml{Study \textbf{Pruning and Sparsity frameworks} (Structured vs.~Unstructured pruning methods).}
+\begin{notes}
+% Add your ml essentials notes here.
+\end{notes}
+
+
+% ===== Day 18 =====
+\studyday{Spanning trees and structured sparsity}
+\coding{Solve 3 NeetCode problems (Advanced Graphs - Prim's or Kruskal's).}
+\begin{notes}
+\problem{Reconstruct flight path}
+This is a Eulerian path problem and can be solved using Hierholzer's Algorithm.
+
+\sourcefile{AG_reconstruct_flight_path.py}
+\begin{lstlisting}
+from collections import defaultdict
+class Solution:
+    def findItinerary(self, tickets: List[List[str]]) -> List[str]:
+        adj = defaultdict(list)
+        for src, dst in sorted(tickets)[::-1]:
+            adj[src].append(dst)
+        result = []
+        def dfs(src):
+            while adj[src]:
+                dst = adj[src].pop()
+                dfs(dst)
+            result.append(src)
+        
+        dfs("JFK")
+        return result[::-1]
+\end{lstlisting}
+\begin{timecomplexity}{Time and space complexity}
+\end{timecomplexity}
+
+\problem{Swim in rising water}
+Basically find path from source to destination, such that the largest edge weight is minimized.
+So we can run Djiktra's algorithm here.
+
+\sourcefile{AG_swim_in_rising_water.py}
+\begin{lstlisting}
+import heapq
+class Solution:
+    def swimInWater(self, grid: list[list[int]]) -> int:
+        N = len(grid)
+        visit = set()
+        min_height = [[grid[0][0], 0, 0]]
+        directions = [[0,1], [1,0], [0,-1], [-1,0]]
+        visit.add((0,0))
+
+        while min_height:
+            time, row, col = heapq.heappop(min_height)
+            if row == N-1 and col == N-1:
+                return time
+            for dRow, dCol in directions:
+                neiRow, neiCol = row+dRow, col+dCol
+                if neiRow < 0 or neiCol < 0 or neiRow == N or neiCol == N or (neiRow, neiCol) in visit:
+                    continue
+                visit.add((neiRow, neiCol))
+                heapq.heappush(min_height, [max(time, grid[neiRow][neiCol]), neiRow, neiCol])
+\end{lstlisting}
+\begin{timecomplexity}{Time and space complexity}
+\end{timecomplexity}
+
+\problem{Alien dictionary}
+This is a well known topological sort problem, and one should be implementing Kahn's algorithm
+
+\sourcefile{AG_alien_dict.py}
+\begin{lstlisting}
+from collections import deque
+class Solution:
+    def foreignDictionary(self, words: list[str]) -> str:
+        adj = {c:set() for w in words for c in w}
+        indegree = {c:0 for c in adj}
+
+        for i in range(len(words)-1):
+            w1, w2 = words[i], words[i+1]
+            min_len = min(len(w1), len(w2))
+            if len(w1) > len(w2) and w1[:min_len] == w2[:min_len]:
+                return ""
+            for j in range(min_len):
+                if w1[j] != w2[j]:
+                    if w2[j] not in adj[w1[j]]:
+                        adj[w1[j]].add(w2[j])
+                        indegree[w2[j]] += 1
+                    break
+        q = deque([c for c in indegree if indegree[c] == 0])
+        result = []
+
+        while q:
+            char = q.popleft()
+            result.append(char)
+            for neighbor in adj[char]:
+                indegree[neighbor] -= 1
+                if indegree[neighbor] == 0:
+                    q.append(neighbor)
+        if len(result) != len(indegree):
+            return ""
+        return "".join(result)
+\end{lstlisting}
+\begin{timecomplexity}{Time and space complexity}
+\end{timecomplexity}
+\end{notes}
+
+\ml{Analyze how NVIDIA structural sparsity patterns (e.g., 2:4 sparsity) interact directly with execution kernels.}
+\begin{notes}
+% Add your ml essentials notes here.
+\end{notes}
+
+
+% ===== Day 19 =====
+\studyday{Connectivity and low-rank adaptation}
+\coding{Solve 3 NeetCode problems (Graph review and connectivity).}
+\begin{notes}
+\problem{Graph valid tree}
+A valid tree has no cycles and is connected. 
+Using union find we can put together nodes into single components.
+If while merging we see two components already belong to the same component, we return False, else continue.
+Check if at the end only one distinct component exist.
+
+\sourcefile{G_valid_tree.py}
+\begin{lstlisting}
+class DSU:
+    def __init__(self, n):
+        self.comps = n
+        self.parent = list(range(n+1))
+        self.size = [1] * (n+1)
+    
+    def find(self, node):
+        if self.parent[node] != node:
+            self.parent[node] = self.find(self.parent[node])
+        return self.parent[node]
+    
+    def union(self, u, v):
+        pu = self.find(u)
+        pv = self.find(v)
+        if pu == pv:
+            return False
+        self.comps -= 1
+        if self.size[pu] < self.size[pv]:
+            pu, pv = pv, pu
+        self.size[pu] += self.size[pv]
+        self.parent[pv] = pu
+        return True
+    
+    def components(self):
+        return self.comps
+
+class Solution:
+    def validTree(self, n: int, edges: list[list[int]]) -> bool:
+        if len(edges) > n-1:
+            return False
+        
+        dsu = DSU(n)
+        for u, v in edges:
+            if not dsu.union(u, v):
+                return False
+        return dsu.components() == 1
+\end{lstlisting}
+\begin{timecomplexity}{Time and space complexity}
+\end{timecomplexity}
+
+\problem{Number of connected components in an undirected graph}
+Same as before, just return components.
+
+\sourcefile{G_count_connected_comps.py}
+\begin{lstlisting}
+class DSU:
+    def __init__(self, n):
+        self.comps = n
+        self.parent = list(range(n+1))
+        self.size = [1] * (n+1)
+    
+    def find(self, node):
+        if self.parent[node] != node:
+            self.parent[node] = self.find(self.parent[node])
+        return self.parent[node]
+    
+    def union(self, u, v):
+        pu = self.find(u)
+        pv = self.find(v)
+        if pu == pv:
+            return False
+        self.comps -= 1
+        if self.size[pu] < self.size[pv]:
+            pu, pv = pv, pu
+        self.size[pu] += self.size[pv]
+        self.parent[pv] = pu
+        return True
+    
+    def components(self):
+        return self.comps
+
+class Solution:
+    def countComponents(self, n: int, edges: list[list[int]]) -> bool:
+        dsu = DSU(n)
+        for u, v in edges:
+            dsu.union(u,v)
+        return dsu.components()
+\end{lstlisting}
+\begin{timecomplexity}{Time and space complexity}
+\end{timecomplexity}
+
+\problem{Redundant connection}
+Run union-find again.
+When the new edge is being connected, see if the nodes are in the same component, if they are, then find the redundant edge in the list already maintained.
+
+\sourcefile{G_redundant_connection.py}
+\begin{lstlisting}
+class Solution:
+    def findRedundantConnection(self, edges: list[list[int]]) -> list[int]:
+        parents = [i for i in range(len(edges)+1)]
+        rank = [1] * (len(edges) + 1)
+
+        def find(n):
+            p = parents[n]
+            while p != parents[p]:
+                parents[p] = parents[parents[p]]
+                p = parents[p]
+            return p
+        
+        def union(n1, n2):
+            p1, p2 = find(n1), find(n2)
+            if p1 == p2:
+                return False
+            if rank[p1] > rank[p2]:
+                parents[p2] = p1
+                rank[p1] += rank[p2]
+            else:
+                parents[p1] = p2
+                rank[p2] += rank[p1]
+            return True
+        
+        for n1, n2 in edges:
+            if not union(n1, n2):
+                return [n1, n2]
+\end{lstlisting}
+\begin{timecomplexity}{Time and space complexity}
+\end{timecomplexity}
+\end{notes}
+
+\ml{Review \textbf{Low-Rank Adaptation (LoRA)} and variants. Understand SVD-based initialization tricks for low-rank matrices.}
+\begin{notes}
+% Add your ml essentials notes here.
+\end{notes}
+
+
+% ===== Day 20 =====
+\studyday{Network flow and on-device inference}
+\coding{Complete 5 NeetCode problems (Graph Hards / Network Flow concepts).}
+\begin{notes}
+\problem{Rotting oranges}
+Similar to the fill problem. 
+A simple BFS can handle it.
+
+\sourcefile{G_rotting_fruit.py}
+\begin{lstlisting}
+from collections import deque
+class Solution:
+    def orangesRotting(self, grid: list[list[int]]) -> int:
+        q = deque()
+        fresh = 0
+        time = 0
+        directions = [[0,1], [1,0], [0,-1], [-1,0]]
+
+        m, n = len(grid), len(grid[0])
+        for r in range(m):
+            for c in range(n):
+                if grid[r][c] == 1:
+                    fresh += 1
+                if grid[r][c] == 2:
+                    q.append((r,c))
+        
+        while fresh > 0 and q:
+            length = len(q)
+            for i in range(length):
+                r,c = q.popleft()
+
+                for dr, dc in directions:
+                    row, col = r + dr, c + dc
+                    if row >= 0 and col >= 0 and row < m and col < n and grid[row][col] == 1:
+                        grid[row][col] = 2
+                        q.append((row, col))
+                        fresh -=1
+            time += 1
+        return time if fresh == 0 else -1
+\end{lstlisting}
+\begin{timecomplexity}{Time and space complexity}
+\end{timecomplexity}
+
+\problem{Surrounded regions}
+Another simple matrix DFS problem. Can be also done using BFS or union-find.
+
+\sourcefile{G_surrounded_regions.py}
+\begin{lstlisting}
+class Solution:
+    def solve(self, board: list[list[str]]) -> None:
+        m, n = len(board), len(board[0])
+
+        def capture(r,c):
+            if r < 0 or c < 0 or r == m or c == n or board[r][c] != "O":
+                return
+            board[r][c] = "T"
+            capture(r+1, c)
+            capture(r, c+1)
+            capture(r-1, c)
+            capture(r, c-1)
+        
+        for r in range(m):
+            if board[r][0] == "O":
+                capture(r,0)
+            if board[r][n-1] == "O":
+                capture(r, n-1)
+
+        for c in range(n):
+            if board[0][c] == "O":
+                capture(0,c)
+            if board[m-1][c] == "O":
+                capture(m-1, c)
+        
+        # cleanup
+        for r in range(m):
+            for c in range(n):
+                if board[r][c] == "O":
+                    board[r][c] = "X"
+                elif board[r][c] == "T":
+                    board[r][c] = "O"
+\end{lstlisting}
+\begin{timecomplexity}{Time and space complexity}
+\end{timecomplexity}
+
+\problem{Course schedule II}
+We will use topological sort using DFS.
+
+\sourcefile{G_course_schedule_2.py}
+\begin{lstlisting}
+class Solution:
+    def findOrder(self, numCourses: int, prerequisites: list[list[int]]) -> list[int]:
+        adj = [[] for i in range(numCourses)]
+        indegree = [0] * numCourses
+        for fro, to in prerequisites:
+            indegree[fro] += 1
+            adj[to].append(fro)
+        output = []
+
+        def dfs(node):
+            output.append(node)
+            indegree[node] -= 1
+            for neighbor in adj[node]:
+                indegree[neighbor] -= 1
+                if indegree[neighbor] == 0:
+                    dfs(neighbor)
+        
+        for i in range(numCourses):
+            if indegree[i] == 0:
+                dfs(i)
+        
+        return output if len(output) == numCourses else []
+\end{lstlisting}
+\begin{timecomplexity}{Time and space complexity}
+\end{timecomplexity}
+
+\problem{Word ladder}
+Instead of precomputing the entire adjacency graph, we can generate neighbors on the fly. For each word, we try replacing each character with all 26 letters. If the resulting word exists in our word set, it is a valid neighbor. This approach trades precomputation time for potentially more neighbor generation during BFS.
+
+\sourcefile{G_word_ladder.py}
+\begin{lstlisting}
+class Solution:
+    def ladderLength(self, beginWord: str, endWord: str, wordList: list[str]) -> int:
+        if endWord not in wordList or beginWord == endWord:
+            return 0
+        words, result = set(wordList), 0
+        q = deque([beginWord])
+        while q:
+            result += 1
+            for _ in range(len(q)):
+                node = q.popleft()
+                if node == endWord:
+                    return result
+                for i in range(len(node)):
+                    for c in range(97,123):
+                        if chr(c) == node[i]:
+                            continue
+                        neighbor = node[:i] + chr(c) + node[i+1:]
+                        if neighbor in words:
+                            q.append(neighbor)
+                            words.remove(neighbor)
+        return 0
+\end{lstlisting}
+\begin{timecomplexity}{Time and space complexity}
+\end{timecomplexity}
+
+\problem{Time based key-value store}
+Each key stores its values in the order they were inserted, and timestamps are guaranteed to be increasing for each key.
+This means we can keep a simple list of (value, timestamp) pairs for every key.
+
+\sourcefile{BS_time_based_KV_store.py}
+\begin{lstlisting}
+class TimeMap:
+    def __init__(self):
+        self.keyStore = {} # for each key: list of [val, timestamp]
+
+    def set(self, key: str, value: str, timestamp: int) -> None:
+        if key not in self.keyStore:
+            self.keyStore[key] = []
+        self.keyStore[key].append([value, timestamp])
+
+    def get(self, key: str, timestamp: int) -> str:
+        result, values = "", self.keyStore.get(key, [])
+        left, right = 0, len(values)-1
+        while left <= right:
+            middle = (left+right) // 2
+            if values[middle][1] <= timestamp:
+                result = values[middle][0]
+                left = middle+1
+            else:
+                right = middle-1
+        return result
+\end{lstlisting}
+\begin{timecomplexity}{Time and space complexity}
+\end{timecomplexity}
+\end{notes}
+
+\ml{\textbf{MLSD Case Study:} Design an on-device deployment pipeline to shrink an LLM to run locally on a phone under strict RAM limits.}
+\begin{notes}
+% Add your ml essentials notes here.
+\end{notes}
+
+
+% ===== Day 21 =====
+\studyday{Optimizing on-device inference}
+\coding{Complete 5 NeetCode problems (Math \& Geometry).}
+\begin{notes}
+\problem{Rotate image}
+Reverse the matrix vertically and then perform a transpose for in-place rotation.
+
+\sourcefile{MG_rotate_image.py}
+\begin{lstlisting}
+class Solution:
+    def rotate(self, matrix: List[List[int]]) -> None:
+        matrix.reverse()
+        for i in range(len(matrix)):
+            for j in range(i+1,len(matrix)):
+                matrix[i][j], matrix[j][i] = matrix[j][i], matrix[i][j]
+\end{lstlisting}
+\begin{timecomplexity}{Time and space complexity}
+\end{timecomplexity}
+
+\problem{Spiral matrix}
+Mark the boundaries and print according to that.
+
+\sourcefile{MG_spiral_matrix.py}
+\begin{lstlisting}
+class Solution:
+    def spiralOrder(self, matrix: list[list[int]]) -> list[int]:
+        result = []
+        left, right = 0, len(matrix[0])
+        top, bottom = 0, len(matrix)
+
+        while left < right and top < bottom:
+            for i in range(left,right):
+                result.append(matrix[top][i])
+            top += 1
+            for i in range(top, bottom):
+                result.append(matrix[i][right-1])
+            right -= 1
+            if not (left < right and top < bottom):
+                break
+            for i in range(right-1, left-1, -1):
+                result.append(matrix[bottom-1][i])
+            bottom -= 1
+            for i in range(bottom-1, top-1, -1):
+                result.append(matrix[i][left])
+            left += 1
+        
+        return result
+
+\end{lstlisting}
+\begin{timecomplexity}{Time and space complexity}
+\end{timecomplexity}
+
+\problem{Set matrix zeros}
+\sourcefile{MG_set_matrix_zeros.py}
+\begin{lstlisting}
+class Solution:
+    def setZeroes(self, matrix: list[list[int]]) -> None:
+        m, n = len(matrix), len(matrix[0])
+        zero_row = False
+
+        for r in range(m):
+            for c in range(n):
+                if matrix[r][c] == 0:
+                    matrix [0][c] = 0
+                    if r > 0:
+                        matrix[r][0] = 0
+                    else:
+                        zero_row = True
+        
+        for r in range(1, m):
+            for c in range(1, n):
+                if matrix[0][c] == 0 or matrix[r][0] == 0:
+                    matrix[r][c] = 0
+        
+        if matrix[0][0] == 0:
+            for r in range(m):
+                matrix[r][0] = 0
+
+        if zero_row:
+            for c in range(n):
+                matrix[0][c] = 0
+\end{lstlisting}
+\begin{timecomplexity}{Time and space complexity}
+\end{timecomplexity}
+
+\problem{Non cyclical number}
+A number either reaches 1 or cycles. The cycle detection can be made through slow and fast pointers. 
+
+\sourcefile{MG_happy_number.py}
+\begin{lstlisting}
+class Solution:
+    def sumOfSquares(self, n):
+        output = 0
+        while n:
+            digit = n%10
+            output += digit ** 2
+            n = n// 10
+        return output
+
+    def isHappy(self, n: int) -> bool:
+        slow, fast = n, self.sumOfSquares(n)
+        power  = lam = 1
+
+        while slow != fast:
+            if power == lam:
+                slow=fast
+                power *= 2
+                lam = 0
+            fast = self.sumOfSquares(fast)
+            lam += 1
+        return True if fast == 1 else False
+\end{lstlisting}
+\begin{timecomplexity}{Time and space complexity}
+\end{timecomplexity}
+
+\problem{Plus one}
+Use carry as a flag to check any number needs summing over.
+
+\sourcefile{MG_plus_one.py}
+\begin{lstlisting}
+class Solution:
+    def modOp(self, num):
+        num = num+1
+        if num > 9:
+            return num%10, num // 10
+        else:
+            return num, 0
+    def plusOne(self, digits: list[int]) -> list[int]:
+        n = len(digits)
+        carry = 1
+
+        for i in range(n-1, -1, -1):
+            if carry == 0:
+                continue
+            val, carry = self.modOp(digits[i])
+            digits[i] = val
+            if i == 0 and carry == 1:
+                digits.insert(0, carry)
+        return digits
+\end{lstlisting}
+\begin{timecomplexity}{Time and space complexity}
+\end{timecomplexity}
+\end{notes}
+
+\ml{Optimize your previous on-device design. Focus on minimizing thermal throttling, battery drain, and model loading latency.}
+\begin{notes}
+% Add your ml essentials notes here.
+\end{notes}
+
+
+% ===== Day 22 =====
+\studyday{Backtracking and the research narrative}
+\coding{Solve 3 NeetCode problems (Backtracking - Permutations \& Combinations).}
+\begin{notes}
+\problem{Combination sum}
+Recursively run DFS with updated targets.
+
+\sourcefile{B_comb_sum.py}
+\begin{lstlisting}
+class Solution:
+    def dfs(self, i, current, total):
+        if total == self.target:
+            self.result.append(current.copy())
+            return
+        if i >= len(self.nums) or total > self.target:
+            return
+        current.append(self.nums[i])
+        self.dfs(i, current, total+self.nums[i])
+        current.pop()
+        self.dfs(i+1, current, total)
+        
+    def combinationSum(self, nums: list[int], target: int) -> list[list[int]]:
+        self.nums = nums
+        self.target = target
+        self.result = []
+        self.dfs(0, [], 0)
+        return self.result
+\end{lstlisting}
+\begin{timecomplexity}{Time and space complexity}
+\end{timecomplexity}
+
+\problem{Combination sum 2}
+Same as above, just be careful with what to add next.
+
+\sourcefile{B_comb_sum_2.py}
+\begin{lstlisting}
+class Solution:
+    def dfs(self, i, path, total):
+        if total == self.target:
+            self.result.append(path.copy())
+            return
+        for j in range(i, len(self.candidates)):
+            if j > i and self.candidates[j] == self.candidates[j-1]:
+                continue
+            if total + self.candidates[j] > self.target:
+                break
+            
+            path.append(self.candidates[j])
+            self.dfs(j+1, path, total+self.candidates[j])
+            path.pop()
+            
+    def combinationSum2(self, candidates: list[int], target: int) -> list[list[int]]:
+        self.candidates = candidates
+        self.candidates.sort()
+        self.target = target
+        self.result = []
+        self.dfs(0, [], 0)
+        return self.result
+\end{lstlisting}
+\begin{timecomplexity}{Time and space complexity}
+\end{timecomplexity}
+
+\problem{Permutations}
+Have to use backtracking. There are several ways of doing this, but anyway need to use a mask of whether a number has been picked in a current iteration. The backtrack function basically handles that.
+
+\sourcefile{B_permutations.py}
+\begin{lstlisting}
+class Solution:
+    def backtrack(self, permutation, nums, pick):
+        if len(permutation) == len(nums):
+            self.result.append(permutation[:])
+            return
+        for i in range(len(nums)):
+            if not pick[i]:
+                permutation.append(nums[i])
+                pick[i] = True
+                self.backtrack(permutation, nums, pick)
+                permutation.pop()
+                pick[i] = False
+            
+    def permute(self, nums: list[int]) -> list[list[int]]:
+        self.result = []
+        self.backtrack([], nums, [False]*len(nums))
+        return self.result
+\end{lstlisting}
+\begin{timecomplexity}{Time and space complexity}
+\end{timecomplexity}
+\end{notes}
+
+\practice{Job Talk}{Outline your presentation deck. Cover impact, a technical discussion of sublinear matrix algorithms and potential applications at Google.}
+\begin{notes}
+% Add your job talk notes here.
+\end{notes}
+
+
+% ===== Day 23 =====
+\studyday{Pruning the search tree}
+\coding{Solve 3 NeetCode problems (Backtracking - Pruning search trees).}
+\begin{notes}
+\problem{Subsets 2}
+Simple backtracking principle.
+Sort the values before running. 
+Once in the iterations, check if at any index the number matches with the previous. If it does, skip, else continue running the backtracking algorithm.
+
+\sourcefile{B_subsets_2.py}
+\begin{lstlisting}
+class Solution:
+    def backtrack(self, idx, subset):
+        self.result.append(subset[::])
+        for i in range(idx, self.n):
+            if i > idx and self.nums[i] == self.nums[i-1]:
+                continue
+            subset.append(self.nums[i])
+            self.backtrack(i+1, subset)
+            subset.pop()
+        
+    def subsetsWithDup(self, nums: list[int]) -> list[list[int]]:
+        self.nums = nums
+        self.n = len(nums)
+        self.nums.sort()
+        self.result = []
+        self.backtrack(0,[])
+        return self.result
+
+nums = [7,7]
+q =Solution()
+print(q.subsetsWithDup(nums))
+\end{lstlisting}
+\begin{timecomplexity}{Time and space complexity}
+\end{timecomplexity}
+
+\problem{Subsets}
+This is a simpler version of the previous code. 
+One need not run the sorting algorithm or the check if the previous number is same as the current one.
+Always remember to run backtrack after incrementing the index.
+
+\sourcefile{B_susbsets.py}
+\begin{lstlisting}
+class Solution:
+    def backtrack(self, idx, subset):
+        self.result.append(subset[::])
+        for i in range(idx, self.n):
+            subset.append(self.nums[i])
+            self.backtrack(i+1, subset)
+            subset.pop()
+            
+    def subsets(self, nums: list[int]) -> list[list[int]]:
+        self.nums = nums
+        self.n = len(nums)
+        self.result = []
+        self.backtrack(0, [])
+        return self.result
+\end{lstlisting}
+\begin{timecomplexity}{Time and space complexity}
+\end{timecomplexity}
+
+\problem{Generate parentheses}
+For any $n$, the number of opens possible is $n$, and not, the closed index can never be greater than open. 
+So in the backtrack function, track these two conditions. 
+When valid, append accordingly to the stack and run backtrack, and then pop the stack.
+If open equals closed and $n$, it is a valid combination, and so add to the result.
+\sourcefile{B_generate_parentheses.py}
+\begin{lstlisting}
+class Solution:
+    def backtrack(self, open, closed):
+        if open == closed == self.n:
+            self.result.append("".join(self.stack))
+            return
+        if open < self.n:
+            self.stack.append("(")
+            self.backtrack(open+1, closed)
+            self.stack.pop()
+        if closed < open:
+            self.stack.append(")")
+            self.backtrack(open, closed+1)
+            self.stack.pop()
+    def generateParenthesis(self, n: int) -> list[str]:
+        self.stack = []
+        self.n = n
+        self.result = []
+        self.backtrack(0, 0)
+        return self.result
+\end{lstlisting}
+\begin{timecomplexity}{Time and space complexity}
+\end{timecomplexity}
+\end{notes}
+
+\practice{Job Talk}{Draft technical core slides. Use exact equations for your randomized linear algebra/sketching proofs.}
+\begin{notes}
+% Add your job talk notes here.
+\end{notes}
+
+
+% ===== Day 24 =====
+\studyday{One-dimensional dynamic programming}
+\coding{Solve 3 NeetCode problems (1-D Dynamic Programming basics).}
+\begin{notes}
+\problem{}
+\sourcefile{}
+\begin{lstlisting}
+\end{lstlisting}
+\begin{timecomplexity}{Time and space complexity}
+\end{timecomplexity}
+
+\problem{}
+\sourcefile{}
+\begin{lstlisting}
+\end{lstlisting}
+\begin{timecomplexity}{Time and space complexity}
+\end{timecomplexity}
+
+\problem{}
+\sourcefile{}
+\begin{lstlisting}
+\end{lstlisting}
+\begin{timecomplexity}{Time and space complexity}
+\end{timecomplexity}
+\end{notes}
+
+\practice{Job Talk}{Build the ``Google Integration'' slides. Explicitly map your theoretical matrix work to accelerating Google's production models (Gemini/DeepMind).}
+\begin{notes}
+% Add your job talk notes here.
+\end{notes}
+
+
+% ===== Day 25 =====
+\studyday{Optimizing the recurrence}
+\coding{Solve 3 NeetCode problems (Advanced 1-D Dynamic Programming optimization).}
+\begin{notes}
+\problem{}
+\sourcefile{}
+\begin{lstlisting}
+\end{lstlisting}
+\begin{timecomplexity}{Time and space complexity}
+\end{timecomplexity}
+
+\problem{}
+\sourcefile{}
+\begin{lstlisting}
+\end{lstlisting}
+\begin{timecomplexity}{Time and space complexity}
+\end{timecomplexity}
+
+\problem{}
+\sourcefile{}
+\begin{lstlisting}
+\end{lstlisting}
+\begin{timecomplexity}{Time and space complexity}
+\end{timecomplexity}
+\end{notes}
+
+\practice{Job Talk}{Formulate a ``Defensibility Matrix.'' Anticipate 15 highly critical questions on edge cases, data drift, and complexity bounds.}
+\begin{notes}
+% Add your job talk notes here.
+\end{notes}
+
+
+% ===== Day 26 =====
+\studyday{Sequence alignment}
+\coding{Solve 3 NeetCode problems (2-D Dynamic Programming alignment basics).}
+\begin{notes}
+\problem{}
+\sourcefile{}
+\begin{lstlisting}
+\end{lstlisting}
+\begin{timecomplexity}{Time and space complexity}
+\end{timecomplexity}
+
+\problem{}
+\sourcefile{}
+\begin{lstlisting}
+\end{lstlisting}
+\begin{timecomplexity}{Time and space complexity}
+\end{timecomplexity}
+
+\problem{}
+\sourcefile{}
+\begin{lstlisting}
+\end{lstlisting}
+\begin{timecomplexity}{Time and space complexity}
+\end{timecomplexity}
+\end{notes}
+
+\practice{Job Talk}{Record a self-delivery run of your presentation. Check for pacing, timing, and vocal clarity.}
+\begin{notes}
+% Add your job talk notes here.
+\end{notes}
+
+
+% ===== Day 27 =====
+\studyday{Knapsack variants and slide revision}
+\coding{Complete 5 NeetCode problems (2-D Dynamic Programming - Knapsack variants).}
+\begin{notes}
+\problem{}
+\sourcefile{}
+\begin{lstlisting}
+\end{lstlisting}
+\begin{timecomplexity}{Time and space complexity}
+\end{timecomplexity}
+
+\problem{}
+\sourcefile{}
+\begin{lstlisting}
+\end{lstlisting}
+\begin{timecomplexity}{Time and space complexity}
+\end{timecomplexity}
+
+\problem{}
+\sourcefile{}
+\begin{lstlisting}
+\end{lstlisting}
+\begin{timecomplexity}{Time and space complexity}
+\end{timecomplexity}
+
+\problem{}
+\sourcefile{}
+\begin{lstlisting}
+\end{lstlisting}
+\begin{timecomplexity}{Time and space complexity}
+\end{timecomplexity}
+
+\problem{}
+\sourcefile{}
+\begin{lstlisting}
+\end{lstlisting}
+\begin{timecomplexity}{Time and space complexity}
+\end{timecomplexity}
+
+\end{notes}
+
+\practice{Job Talk}{Edit slides based on Day 26's video review. Ensure visualizations cleanly convey scale and efficiency gains.}
+\begin{notes}
+% Add your job talk notes here.
+\end{notes}
+
+
+% ===== Day 28 =====
+\studyday{Dynamic programming review}
+\coding{Complete 5 NeetCode problems (Dynamic Programming Hards).}
+\begin{notes}
+\problem{}
+\sourcefile{}
+\begin{lstlisting}
+\end{lstlisting}
+\begin{timecomplexity}{Time and space complexity}
+\end{timecomplexity}
+
+\problem{}
+\sourcefile{}
+\begin{lstlisting}
+\end{lstlisting}
+\begin{timecomplexity}{Time and space complexity}
+\end{timecomplexity}
+
+\problem{}
+\sourcefile{}
+\begin{lstlisting}
+\end{lstlisting}
+\begin{timecomplexity}{Time and space complexity}
+\end{timecomplexity}
+
+\problem{}
+\sourcefile{}
+\begin{lstlisting}
+\end{lstlisting}
+\begin{timecomplexity}{Time and space complexity}
+\end{timecomplexity}
+
+\problem{}
+\sourcefile{}
+\begin{lstlisting}
+\end{lstlisting}
+\begin{timecomplexity}{Time and space complexity}
+\end{timecomplexity}
+\end{notes}
+
+\practice{Job Talk}{Conduct a full live delivery of your presentation to an empty room or peer. Practice managing mid-slide interruptions seamlessly.}
+\begin{notes}
+% Add your job talk notes here.
+\end{notes}
+
+
+% ===== Day 29 =====
+\studyday{Greedy choice and retrieval}
+\coding{Solve 3 NeetCode problems (Greedy algorithms). Focus on local optimization validity.}
+\begin{notes}
+\problem{}
+\sourcefile{}
+\begin{lstlisting}
+\end{lstlisting}
+\begin{timecomplexity}{Time and space complexity}
+\end{timecomplexity}
+
+\problem{}
+\sourcefile{}
+\begin{lstlisting}
+\end{lstlisting}
+\begin{timecomplexity}{Time and space complexity}
+\end{timecomplexity}
+
+\problem{}
+\sourcefile{}
+\begin{lstlisting}
+\end{lstlisting}
+\begin{timecomplexity}{Time and space complexity}
+\end{timecomplexity}
+
+\end{notes}
+
+\ml{Study \textbf{Retrieval-Augmented Generation (RAG) Architecture at Scale}. Focus on vector database indexing and sharding rules.}
+\begin{notes}
+% Add your ml essentials notes here.
+\end{notes}
+
+\practice{Behavioral}{Draft 2 behavioral stories using the \textbf{STAR framework} focused on \emph{Technical Leadership} and \emph{Managing Ambiguity} in your current post-PhD role.}
+\begin{notes}
+% Add your behavioral notes here.
+\end{notes}
+
+
+% ===== Day 30 =====
+\studyday{Interval merging and data pipelines}
+\coding{Solve 3 NeetCode problems (Intervals - Overlaps and Merges).}
+\begin{notes}
+\problem{}
+\sourcefile{}
+\begin{lstlisting}
+\end{lstlisting}
+\begin{timecomplexity}{Time and space complexity}
+\end{timecomplexity}
+
+\problem{}
+\sourcefile{}
+\begin{lstlisting}
+\end{lstlisting}
+\begin{timecomplexity}{Time and space complexity}
+\end{timecomplexity}
+
+\problem{}
+\sourcefile{}
+\begin{lstlisting}
+\end{lstlisting}
+\begin{timecomplexity}{Time and space complexity}
+\end{timecomplexity}
+\end{notes}
+
+\ml{Review data engineering at scale: handling multi-modal web data, streaming deduplication, and parsing pipelines.}
+\begin{notes}
+% Add your ml essentials notes here.
+\end{notes}
+
+\practice{Behavioral}{Draft 2 behavioral stories using the \textbf{STAR framework} focused on \emph{Handling Technical Disagreements with Senior Stakeholders}.}
+\begin{notes}
+% Add your behavioral notes here.
+\end{notes}
+
+
+% ===== Day 31 =====
+\studyday{Geometry and knowledge distillation}
+\coding{Solve 3 NeetCode problems (Matrix manipulation and complex graph layouts). Focus on matrix transformations or coordinate spaces.}
+\begin{notes}
+\problem{}
+\sourcefile{}
+\begin{lstlisting}
+\end{lstlisting}
+\begin{timecomplexity}{Time and space complexity}
+\end{timecomplexity}
+
+\problem{}
+\sourcefile{}
+\begin{lstlisting}
+\end{lstlisting}
+\begin{timecomplexity}{Time and space complexity}
+\end{timecomplexity}
+
+\problem{}
+\sourcefile{}
+\begin{lstlisting}
+\end{lstlisting}
+\begin{timecomplexity}{Time and space complexity}
+\end{timecomplexity}
+\end{notes}
+
+\ml{Study \textbf{Knowledge Distillation mechanics} for autoregressive models. Focus on sequence-level distillation loss algorithms.}
+\begin{notes}
+% Add your ml essentials notes here.
+\end{notes}
+
+
+% ===== Day 32 =====
+\studyday{Bit operations and system design}
+\coding{Solve 3 NeetCode problems (Bit Manipulation basics).}
+\begin{notes}
+\problem{}
+\sourcefile{}
+\begin{lstlisting}
+\end{lstlisting}
+\begin{timecomplexity}{Time and space complexity}
+\end{timecomplexity}
+
+\problem{}
+\sourcefile{}
+\begin{lstlisting}
+\end{lstlisting}
+\begin{timecomplexity}{Time and space complexity}
+\end{timecomplexity}
+
+\problem{}
+\sourcefile{}
+\begin{lstlisting}
+\end{lstlisting}
+\begin{timecomplexity}{Time and space complexity}
+\end{timecomplexity}
+\end{notes}
+
+\ml{Memorize a strict architectural template for the ML System Design loop (Requirements -\textgreater{} High-Level Architecture -\textgreater{} Component Deep Dive -\textgreater{} Scale Overheads).}
+\begin{notes}
+% Add your ml essentials notes here.
+\end{notes}
+
+
+% ===== Day 33 =====
+\studyday{Bit manipulation and design review}
+\coding{Solve 3 NeetCode problems (Advanced Bit Manipulation / Tricks).}
+\begin{notes}
+\problem{}
+\sourcefile{}
+\begin{lstlisting}
+\end{lstlisting}
+\begin{timecomplexity}{Time and space complexity}
+\end{timecomplexity}
+
+\problem{}
+\sourcefile{}
+\begin{lstlisting}
+\end{lstlisting}
+\begin{timecomplexity}{Time and space complexity}
+\end{timecomplexity}
+
+\problem{}
+\sourcefile{}
+\begin{lstlisting}
+\end{lstlisting}
+\begin{timecomplexity}{Time and space complexity}
+\end{timecomplexity}
+\end{notes}
+
+\ml{Review all MLSD templates. Practice rapid component drawing and bottleneck identification.}
+\begin{notes}
+% Add your ml essentials notes here.
+\end{notes}
+
+
+% ===== Day 34 =====
+\studyday{Designing an AlphaFold inference service}
+\coding{Complete 5 NeetCode problems (Math, Bitwise, and Greedy Hards).}
+\begin{notes}
+\problem{}
+\sourcefile{}
+\begin{lstlisting}
+\end{lstlisting}
+\begin{timecomplexity}{Time and space complexity}
+\end{timecomplexity}
+
+\problem{}
+\sourcefile{}
+\begin{lstlisting}
+\end{lstlisting}
+\begin{timecomplexity}{Time and space complexity}
+\end{timecomplexity}
+
+\problem{}
+\sourcefile{}
+\begin{lstlisting}
+\end{lstlisting}
+\begin{timecomplexity}{Time and space complexity}
+\end{timecomplexity}
+
+\problem{}
+\sourcefile{}
+\begin{lstlisting}
+\end{lstlisting}
+\begin{timecomplexity}{Time and space complexity}
+\end{timecomplexity}
+
+\problem{}
+\sourcefile{}
+\begin{lstlisting}
+\end{lstlisting}
+\begin{timecomplexity}{Time and space complexity}
+\end{timecomplexity}
+\end{notes}
+
+\ml{\textbf{MLSD Case Study:} Design Google DeepMind's AlphaFold inference pipeline at scale. Detail data ingest, matrix transformation steps, and latency profiles.}
+\begin{notes}
+% Add your ml essentials notes here.
+\end{notes}
+
+
+% ===== Day 35 =====
+\studyday{Review and behavioral practice}
+\coding{Complete 5 NeetCode problems (Review of worst-performing topics from Days 1--28).}
+\begin{notes}
+\problem{}
+\sourcefile{}
+\begin{lstlisting}
+\end{lstlisting}
+\begin{timecomplexity}{Time and space complexity}
+\end{timecomplexity}
+
+\problem{}
+\sourcefile{}
+\begin{lstlisting}
+\end{lstlisting}
+\begin{timecomplexity}{Time and space complexity}
+\end{timecomplexity}
+
+\problem{}
+\sourcefile{}
+\begin{lstlisting}
+\end{lstlisting}
+\begin{timecomplexity}{Time and space complexity}
+\end{timecomplexity}
+
+\problem{}
+\sourcefile{}
+\begin{lstlisting}
+\end{lstlisting}
+\begin{timecomplexity}{Time and space complexity}
+\end{timecomplexity}
+
+\problem{}
+\sourcefile{}
+\begin{lstlisting}
+\end{lstlisting}
+\begin{timecomplexity}{Time and space complexity}
+\end{timecomplexity}
+\end{notes}
+
+\practice{Behavioral}{Peer-review behavioral scripts. Practice delivery out loud, emphasizing individual engineering wins over collective team accomplishments.}
+\begin{notes}
+% Add your behavioral notes here.
+\end{notes}
+
+
+% ===== Day 36 =====
+\studyday{Coding practice}
+\coding{Solve 3 LeetCode Mediums back-to-back.}
+\begin{notes}
+\problem{}
+\sourcefile{}
+\begin{lstlisting}
+\end{lstlisting}
+\begin{timecomplexity}{Time and space complexity}
+\end{timecomplexity}
+
+\problem{}
+\sourcefile{}
+\begin{lstlisting}
+\end{lstlisting}
+\begin{timecomplexity}{Time and space complexity}
+\end{timecomplexity}
+
+\problem{}
+\sourcefile{}
+\begin{lstlisting}
+\end{lstlisting}
+\begin{timecomplexity}{Time and space complexity}
+\end{timecomplexity}
+\end{notes}
+
+\practice{Review}{Review your personal repository of structural mistakes made during NeetCode sessions over Days 1--35.}
+\begin{notes}
+% Add your review notes here.
+\end{notes}
+
+
+% ===== Day 37 =====
+\studyday{Back-to-back problems}
+\coding{Solve 2 LeetCode Hards back-to-back.}
+\begin{notes}
+\problem{}
+\sourcefile{}
+\begin{lstlisting}
+\end{lstlisting}
+\begin{timecomplexity}{Time and space complexity}
+\end{timecomplexity}
+
+\problem{}
+\sourcefile{}
+\begin{lstlisting}
+\end{lstlisting}
+\begin{timecomplexity}{Time and space complexity}
+\end{timecomplexity}
+\end{notes}
+
+\practice{Review}{Read through 20 recent Google Research / DeepMind interview reports on Blind or Glassdoor to identify localized pattern anomalies.}
+\begin{notes}
+% Add your review notes here.
+\end{notes}
+
+
+% ===== Day 38 =====
+\studyday{Revisiting search and graph problems}
+\coding{Re-solve 3 NeetCode problems that you initially failed or struggled with in Days 8--21.}
+\begin{notes}
+\problem{}
+\sourcefile{}
+\begin{lstlisting}
+\end{lstlisting}
+\begin{timecomplexity}{Time and space complexity}
+\end{timecomplexity}
+
+\problem{}
+\sourcefile{}
+\begin{lstlisting}
+\end{lstlisting}
+\begin{timecomplexity}{Time and space complexity}
+\end{timecomplexity}
+
+\problem{}
+\sourcefile{}
+\begin{lstlisting}
+\end{lstlisting}
+\begin{timecomplexity}{Time and space complexity}
+\end{timecomplexity}
+\end{notes}
+
+\practice{Job Talk}{Execute one final presentation run-through of your slides.}
+\begin{notes}
+% Add your job talk notes here.
+\end{notes}
+
+
+% ===== Day 39 =====
+\studyday{Revisiting dynamic programming}
+\coding{Re-solve 3 NeetCode problems that you initially failed or struggled with in Days 22--35.}
+\begin{notes}
+\problem{}
+\sourcefile{}
+\begin{lstlisting}
+\end{lstlisting}
+\begin{timecomplexity}{Time and space complexity}
+\end{timecomplexity}
+
+\problem{}
+\sourcefile{}
+\begin{lstlisting}
+\end{lstlisting}
+\begin{timecomplexity}{Time and space complexity}
+\end{timecomplexity}
+
+\problem{}
+\sourcefile{}
+\begin{lstlisting}
+\end{lstlisting}
+\begin{timecomplexity}{Time and space complexity}
+\end{timecomplexity}
+\end{notes}
+
+\ml{Review blueprints, architecture blocks, and data flows drawn across Days 1--35.}
+\begin{notes}
+% Add your ml essentials notes here.
+\end{notes}
+
+
+% ===== Day 40 =====
+\studyday{Algorithms and hardware review}
+\coding{Light algorithmic review. Trace through randomized selection implementations, reservoir sampling, and complex graph loops mentally.}
+\begin{notes}
+% Add your coding notes here.
+\end{notes}
+
+\ml{Verify your hardware intuition checklist (e.g., SRAM vs HBM speeds, networking overhead scales, quantization ratios).}
+\begin{notes}
+% Add your ml essentials notes here.
+\end{notes}
+
+
+% ===== Day 41 =====
+\studyday{A simulated interview loop}
+\practice{Interview practice}{Run a continuous simulation block without outside distractions.}
+\begin{notes}
+% Add your interview practice notes here.
+\end{notes}
+
+\par\noindent\(\circ\) 1 Mock System Design Prompt (Self-administered or with peer).
+
+\par\noindent\(\circ\) 1 Random LeetCode Hard problem (Whiteboard / plain text editor only).
+
+\par\noindent\(\circ\) Complete execution of your Job Talk presentation out loud.
+
+
+% ===== Day 42 =====
+\studyday{Rest and equipment checks}
+\practice{Recovery}{Do not open code editors, system architecture design maps, or presentation slide decks.}
+\begin{notes}
+% Add your recovery notes here.
+\end{notes}
+
+Confirm hardware configurations, test video conferencing setups, isolate your interviewing space, and rest.
+
+\end{document}
