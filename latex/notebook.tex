@@ -22,14 +22,24 @@
 
 \renewcommand{\headrulewidth}{0pt}
 
+% Switch to \showcodefalse or \showcodetrue accordingly.
+\newif\ifshowcode
+\showcodetrue
+\ifshowcode
 \usepackage{listings}
-\usepackage{upquote,needspace}
+
+\usepackage{upquote}
 \lstset{language=Python,basicstyle=\ttfamily\fontsize{9}{10.3}\selectfont,columns=fullflexible,
  keepspaces=true,showstringspaces=false,breaklines=true,breakatwhitespace=false,
  keywordstyle=\color{blue}\bfseries,commentstyle=\color{accent},
  stringstyle=\color{plum},frame=l,rulecolor=\color{blue!32},xleftmargin=9pt,
  framesep=6pt,aboveskip=5pt,belowskip=10pt,
  literate={≤}{{\(\leq\)}}1 {–}{{--}}1}
+\else
+\usepackage{verbatim}
+\newenvironment{lstlisting}{\comment}{\endcomment}
+\fi
+\usepackage{needspace}
 \newcommand{\task}[3]{\par\addvspace{12pt}\begingroup\setlength{\fboxsep}{9pt}%
 \noindent\textcolor{#1}{\vrule width 3pt}%
 \colorbox{#1!6}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep-3pt\relax}
@@ -38,8 +48,8 @@
 \newcommand{\ml}[1]{\task{accent}{ML essentials}{#1}}
 \newcommand{\practice}[2]{\task{plum}{#1}{#2}}
 \newcommand{\problem}[1]{\section{#1}}
-\newcommand{\sourcefile}[1]{\par\smallskip{\small\sffamily\color{blue}
-\href{https://github.com/archanray/coding_practice/blob/main/neetcode150/#1}{Python code:\quad\texttt{\detokenize{#1}}}}\par\nopagebreak}
+\newcommand{\sourcefile}[2][neetcode150]{\if\relax\detokenize{#2}\relax\else\par\smallskip{\small\sffamily\color{blue}
+\href{https://github.com/archanray/coding_practice/blob/main/#1/#2}{Python code:\quad\texttt{\detokenize{#2}}}}\par\ifshowcode\nopagebreak\fi\fi}
 % Add your own notes inside this environment. Empty notes print nothing.
 \newenvironment{notes}{\par}{\par}
 \newcommand{\studyday}[1]{\chapter{#1}}
@@ -681,6 +691,7 @@ print(q.evalRPN(tokens))
 
 \ml{Analyze the communication overheads of \textbf{All-Reduce vs.~All-to-All} collective primitives.}
 \begin{notes}
+\sourcefile[ML_codes]{communications.py}
 \begin{lstlisting}
 import torch
 import torch.distributed as dist
@@ -1681,6 +1692,7 @@ class Solution:
 
 \problem{Remove $n$th from the end}
 Go over once, reverse it. Go from back and remove. Again reverse it. Total time: approx $n+n+n = 3n$
+\sourcefile{LL_remove_nth_from_end.py}
 \begin{lstlisting}
     class Solution:
             def removeNthFromEnd(self, head: Optional[ListNode], n: int) -> Optional[ListNode]:
@@ -1953,6 +1965,7 @@ class Solution:
 \ml{Practise some ML coding. Map out structural bottlenecks of your previous LLM design. Address device-to-device latency and checkpointing storage.}
 \begin{notes}
 \problem{Gradient descent}
+\sourcefile[neetcodeML]{gradient_descent.py}
 \begin{lstlisting}
 class Solution:
     def get_minimizer(self, iterations: int, learning_rate: float, init: int) -> float:
@@ -1967,6 +1980,7 @@ class Solution:
 \end{lstlisting}
 
 \problem{Sigmoid and ReLU}
+\sourcefile[neetcodeML]{sigmoid_and_relu.py}
 \begin{lstlisting}
 import numpy as np
 from numpy.typing import NDArray
@@ -1989,6 +2003,7 @@ class Solution:
 \end{lstlisting}
 
 \problem{Softmax}
+\sourcefile[neetcodeML]{softmax.py}
 \begin{lstlisting}
 import numpy as np
 from numpy.typing import NDArray
@@ -2004,6 +2019,7 @@ class Solution:
 \end{lstlisting}
 
 \problem{Cross entropy loss}
+\sourcefile[neetcodeML]{cross_entropy_loss.py}
 \begin{lstlisting}
 class Solution:
     def binary_cross_entropy(self, y_true: NDArray[np.float64], y_pred: NDArray[np.float64]) -> float:
@@ -2028,6 +2044,8 @@ class Solution:
 \end{lstlisting}
 
 \problem{Linear regression}
+Predict \(\hat y=Xw\) and compute the mean squared error \(\frac{1}{n}\sum_{i=1}^n(\hat y_i-y_i)^2\). Round both results to five decimal places.
+\sourcefile[neetcodeML]{linear_regression.py}
 \begin{lstlisting}
 import numpy as np
 from numpy.typing import NDArray
@@ -2045,6 +2063,7 @@ class Solution:
 \end{lstlisting}
 
 \problem{Linear regression, training}
+\sourcefile[neetcodeML]{linear_regression.py}
 \begin{lstlisting}
 import numpy as np
 from numpy.typing import NDArray
@@ -3106,7 +3125,7 @@ class Solution:
 \problem{Max area of islands}
 Either run DFS and count the size of the connected components. Or like before run union find and count the number of unique components, similar as the last one, with the added complexity of reporting the size.
 
-\sourcefile{G_max_area_of_islands.py}
+\sourcefile{G_max_area_of_island.py}
 \begin{lstlisting}
 class UnionFind:
     def __init__(self, n):
@@ -3669,7 +3688,7 @@ class Solution:
 Similar to the fill problem. 
 A simple BFS can handle it.
 
-\sourcefile{G_rotting_fruit.py}
+\sourcefile{G_rotting_oranges.py}
 \begin{lstlisting}
 from collections import deque
 class Solution:
@@ -3779,7 +3798,7 @@ class Solution:
 \problem{Word ladder}
 Instead of precomputing the entire adjacency graph, we can generate neighbors on the fly. For each word, we try replacing each character with all 26 letters. If the resulting word exists in our word set, it is a valid neighbor. This approach trades precomputation time for potentially more neighbor generation during BFS.
 
-\sourcefile{G_word_ladder.py}
+\ifshowcode\else\emph{Enable listings to view the Word Ladder implementation in this notebook.}\par\fi
 \begin{lstlisting}
 class Solution:
     def ladderLength(self, beginWord: str, endWord: str, wordList: list[str]) -> int:
@@ -3810,7 +3829,7 @@ class Solution:
 Each key stores its values in the order they were inserted, and timestamps are guaranteed to be increasing for each key.
 This means we can keep a simple list of (value, timestamp) pairs for every key.
 
-\sourcefile{BS_time_based_KV_store.py}
+\sourcefile{BS_time_base_KV_store.py}
 \begin{lstlisting}
 class TimeMap:
     def __init__(self):
@@ -4129,7 +4148,7 @@ This is a simpler version of the previous code.
 One need not run the sorting algorithm or the check if the previous number is same as the current one.
 Always remember to run backtrack after incrementing the index.
 
-\sourcefile{B_susbsets.py}
+\sourcefile{B_subset.py}
 \begin{lstlisting}
 class Solution:
     def backtrack(self, idx, subset):

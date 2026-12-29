@@ -53,149 +53,149 @@
 \contentsline {section}{\numberline {7.9}Cross entropy loss}{39}{section.7.9}%
 \contentsline {section}{\numberline {7.10}Linear regression}{40}{section.7.10}%
 \contentsline {section}{\numberline {7.11}Linear regression, training}{40}{section.7.11}%
-\contentsline {chapter}{\numberline {8}Binary search and FlashAttention}{41}{chapter.8}%
-\contentsline {section}{\numberline {8.1}Binary Search}{41}{section.8.1}%
-\contentsline {section}{\numberline {8.2}Search a 2D Matrix}{42}{section.8.2}%
-\contentsline {section}{\numberline {8.3}Koko Eating Bananas}{43}{section.8.3}%
-\contentsline {chapter}{\numberline {9}Tree traversal and attention}{45}{chapter.9}%
-\contentsline {section}{\numberline {9.1}Invert tree}{45}{section.9.1}%
-\contentsline {section}{\numberline {9.2}Maximum depth of a binary tree}{45}{section.9.2}%
-\contentsline {section}{\numberline {9.3}Diameter of a binary tree}{46}{section.9.3}%
-\contentsline {chapter}{\numberline {10}Search trees and the KV cache}{47}{chapter.10}%
-\contentsline {section}{\numberline {10.1}Lowest Common Ancestor in Binary Search Tree}{47}{section.10.1}%
-\contentsline {section}{\numberline {10.2}Level order traversal of binary tree}{47}{section.10.2}%
-\contentsline {section}{\numberline {10.3}Binary tree right side view}{48}{section.10.3}%
-\contentsline {chapter}{\numberline {11}Tries and memory bandwidth}{50}{chapter.11}%
-\contentsline {section}{\numberline {11.1}Implement prefix tree (Trie)}{50}{section.11.1}%
-\contentsline {section}{\numberline {11.2}Design add and search word data structure}{51}{section.11.2}%
-\contentsline {section}{\numberline {11.3}Word search 2}{52}{section.11.3}%
-\contentsline {chapter}{\numberline {12}Priority queues and memory layout}{54}{chapter.12}%
-\contentsline {section}{\numberline {12.1}Kth largest element of a heap}{54}{section.12.1}%
-\contentsline {section}{\numberline {12.2}Last stone weight}{55}{section.12.2}%
-\contentsline {section}{\numberline {12.3}$k$ closest points to the origin}{55}{section.12.3}%
-\contentsline {chapter}{\numberline {13}Designing a vector search engine}{57}{chapter.13}%
-\contentsline {section}{\numberline {13.1}Find kth largest element in an array}{57}{section.13.1}%
-\contentsline {section}{\numberline {13.2}Task scheduler}{57}{section.13.2}%
-\contentsline {section}{\numberline {13.3}Twitter}{58}{section.13.3}%
-\contentsline {section}{\numberline {13.4}Find median from data stream}{59}{section.13.4}%
-\contentsline {section}{\numberline {13.5}Container with most water}{60}{section.13.5}%
-\contentsline {chapter}{\numberline {14}Profiling vector search}{61}{chapter.14}%
-\contentsline {section}{\numberline {14.1}Finding min in rotated array}{61}{section.14.1}%
-\contentsline {section}{\numberline {14.2}Search in rotated array}{61}{section.14.2}%
-\contentsline {section}{\numberline {14.3}Construct binary tree from preorder and inorder traversal}{62}{section.14.3}%
-\contentsline {section}{\numberline {14.4}Binary tree maximum path sum}{63}{section.14.4}%
-\contentsline {section}{\numberline {14.5}Serialize and deserialize a binary tree}{63}{section.14.5}%
-\contentsline {chapter}{\numberline {15}Graph traversal and quantization}{65}{chapter.15}%
-\contentsline {section}{\numberline {15.1}Number of islands}{65}{section.15.1}%
-\contentsline {section}{\numberline {15.2}Max area of islands}{66}{section.15.2}%
-\contentsline {section}{\numberline {15.3}Clone graph}{67}{section.15.3}%
-\contentsline {chapter}{\numberline {16}Topological sorting and numerical precision}{68}{chapter.16}%
-\contentsline {section}{\numberline {16.1}Islands and treasure}{68}{section.16.1}%
-\contentsline {section}{\numberline {16.2}Pacific atlantic waterflow}{68}{section.16.2}%
-\contentsline {section}{\numberline {16.3}Course schedule}{69}{section.16.3}%
-\contentsline {chapter}{\numberline {17}Shortest paths and pruning}{71}{chapter.17}%
-\contentsline {section}{\numberline {17.1}Network delay time}{71}{section.17.1}%
-\contentsline {section}{\numberline {17.2}Min cost to connect points}{71}{section.17.2}%
-\contentsline {section}{\numberline {17.3}Cheapest flights within $k$ stops}{72}{section.17.3}%
-\contentsline {chapter}{\numberline {18}Spanning trees and structured sparsity}{74}{chapter.18}%
-\contentsline {section}{\numberline {18.1}Reconstruct flight path}{74}{section.18.1}%
-\contentsline {section}{\numberline {18.2}Swim in rising water}{74}{section.18.2}%
-\contentsline {section}{\numberline {18.3}Alien dictionary}{75}{section.18.3}%
-\contentsline {chapter}{\numberline {19}Connectivity and low-rank adaptation}{77}{chapter.19}%
-\contentsline {section}{\numberline {19.1}Graph valid tree}{77}{section.19.1}%
-\contentsline {section}{\numberline {19.2}Number of connected components in an undirected graph}{78}{section.19.2}%
-\contentsline {section}{\numberline {19.3}Redundant connection}{78}{section.19.3}%
-\contentsline {chapter}{\numberline {20}Network flow and on-device inference}{80}{chapter.20}%
-\contentsline {section}{\numberline {20.1}Rotting oranges}{80}{section.20.1}%
-\contentsline {section}{\numberline {20.2}Surrounded regions}{80}{section.20.2}%
-\contentsline {section}{\numberline {20.3}Course schedule II}{81}{section.20.3}%
-\contentsline {section}{\numberline {20.4}Word ladder}{82}{section.20.4}%
-\contentsline {section}{\numberline {20.5}Time based key-value store}{82}{section.20.5}%
-\contentsline {chapter}{\numberline {21}Optimizing on-device inference}{84}{chapter.21}%
-\contentsline {section}{\numberline {21.1}Rotate image}{84}{section.21.1}%
-\contentsline {section}{\numberline {21.2}Spiral matrix}{84}{section.21.2}%
-\contentsline {section}{\numberline {21.3}Set matrix zeros}{85}{section.21.3}%
-\contentsline {section}{\numberline {21.4}Non cyclical number}{85}{section.21.4}%
-\contentsline {section}{\numberline {21.5}Plus one}{86}{section.21.5}%
-\contentsline {chapter}{\numberline {22}Backtracking and the research narrative}{87}{chapter.22}%
-\contentsline {section}{\numberline {22.1}Combination sum}{87}{section.22.1}%
-\contentsline {section}{\numberline {22.2}Combination sum 2}{87}{section.22.2}%
-\contentsline {section}{\numberline {22.3}Permutations}{88}{section.22.3}%
-\contentsline {chapter}{\numberline {23}Pruning the search tree}{89}{chapter.23}%
-\contentsline {section}{\numberline {23.1}Subsets 2}{89}{section.23.1}%
-\contentsline {section}{\numberline {23.2}Subsets}{89}{section.23.2}%
-\contentsline {section}{\numberline {23.3}Generate parentheses}{90}{section.23.3}%
-\contentsline {chapter}{\numberline {24}One-dimensional dynamic programming}{92}{chapter.24}%
-\contentsline {section}{\numberline {24.1}}{92}{section.24.1}%
-\contentsline {section}{\numberline {24.2}}{92}{section.24.2}%
-\contentsline {section}{\numberline {24.3}}{92}{section.24.3}%
-\contentsline {chapter}{\numberline {25}Optimizing the recurrence}{93}{chapter.25}%
-\contentsline {section}{\numberline {25.1}}{93}{section.25.1}%
-\contentsline {section}{\numberline {25.2}}{93}{section.25.2}%
-\contentsline {section}{\numberline {25.3}}{93}{section.25.3}%
-\contentsline {chapter}{\numberline {26}Sequence alignment}{94}{chapter.26}%
-\contentsline {section}{\numberline {26.1}}{94}{section.26.1}%
-\contentsline {section}{\numberline {26.2}}{94}{section.26.2}%
-\contentsline {section}{\numberline {26.3}}{94}{section.26.3}%
-\contentsline {chapter}{\numberline {27}Knapsack variants and slide revision}{95}{chapter.27}%
-\contentsline {section}{\numberline {27.1}}{95}{section.27.1}%
-\contentsline {section}{\numberline {27.2}}{95}{section.27.2}%
-\contentsline {section}{\numberline {27.3}}{95}{section.27.3}%
-\contentsline {section}{\numberline {27.4}}{95}{section.27.4}%
+\contentsline {chapter}{\numberline {8}Binary search and FlashAttention}{42}{chapter.8}%
+\contentsline {section}{\numberline {8.1}Binary Search}{42}{section.8.1}%
+\contentsline {section}{\numberline {8.2}Search a 2D Matrix}{43}{section.8.2}%
+\contentsline {section}{\numberline {8.3}Koko Eating Bananas}{44}{section.8.3}%
+\contentsline {chapter}{\numberline {9}Tree traversal and attention}{46}{chapter.9}%
+\contentsline {section}{\numberline {9.1}Invert tree}{46}{section.9.1}%
+\contentsline {section}{\numberline {9.2}Maximum depth of a binary tree}{46}{section.9.2}%
+\contentsline {section}{\numberline {9.3}Diameter of a binary tree}{47}{section.9.3}%
+\contentsline {chapter}{\numberline {10}Search trees and the KV cache}{48}{chapter.10}%
+\contentsline {section}{\numberline {10.1}Lowest Common Ancestor in Binary Search Tree}{48}{section.10.1}%
+\contentsline {section}{\numberline {10.2}Level order traversal of binary tree}{48}{section.10.2}%
+\contentsline {section}{\numberline {10.3}Binary tree right side view}{49}{section.10.3}%
+\contentsline {chapter}{\numberline {11}Tries and memory bandwidth}{51}{chapter.11}%
+\contentsline {section}{\numberline {11.1}Implement prefix tree (Trie)}{51}{section.11.1}%
+\contentsline {section}{\numberline {11.2}Design add and search word data structure}{52}{section.11.2}%
+\contentsline {section}{\numberline {11.3}Word search 2}{53}{section.11.3}%
+\contentsline {chapter}{\numberline {12}Priority queues and memory layout}{55}{chapter.12}%
+\contentsline {section}{\numberline {12.1}Kth largest element of a heap}{55}{section.12.1}%
+\contentsline {section}{\numberline {12.2}Last stone weight}{56}{section.12.2}%
+\contentsline {section}{\numberline {12.3}$k$ closest points to the origin}{56}{section.12.3}%
+\contentsline {chapter}{\numberline {13}Designing a vector search engine}{58}{chapter.13}%
+\contentsline {section}{\numberline {13.1}Find kth largest element in an array}{58}{section.13.1}%
+\contentsline {section}{\numberline {13.2}Task scheduler}{58}{section.13.2}%
+\contentsline {section}{\numberline {13.3}Twitter}{59}{section.13.3}%
+\contentsline {section}{\numberline {13.4}Find median from data stream}{60}{section.13.4}%
+\contentsline {section}{\numberline {13.5}Container with most water}{61}{section.13.5}%
+\contentsline {chapter}{\numberline {14}Profiling vector search}{62}{chapter.14}%
+\contentsline {section}{\numberline {14.1}Finding min in rotated array}{62}{section.14.1}%
+\contentsline {section}{\numberline {14.2}Search in rotated array}{62}{section.14.2}%
+\contentsline {section}{\numberline {14.3}Construct binary tree from preorder and inorder traversal}{63}{section.14.3}%
+\contentsline {section}{\numberline {14.4}Binary tree maximum path sum}{64}{section.14.4}%
+\contentsline {section}{\numberline {14.5}Serialize and deserialize a binary tree}{64}{section.14.5}%
+\contentsline {chapter}{\numberline {15}Graph traversal and quantization}{66}{chapter.15}%
+\contentsline {section}{\numberline {15.1}Number of islands}{66}{section.15.1}%
+\contentsline {section}{\numberline {15.2}Max area of islands}{67}{section.15.2}%
+\contentsline {section}{\numberline {15.3}Clone graph}{68}{section.15.3}%
+\contentsline {chapter}{\numberline {16}Topological sorting and numerical precision}{69}{chapter.16}%
+\contentsline {section}{\numberline {16.1}Islands and treasure}{69}{section.16.1}%
+\contentsline {section}{\numberline {16.2}Pacific atlantic waterflow}{69}{section.16.2}%
+\contentsline {section}{\numberline {16.3}Course schedule}{70}{section.16.3}%
+\contentsline {chapter}{\numberline {17}Shortest paths and pruning}{72}{chapter.17}%
+\contentsline {section}{\numberline {17.1}Network delay time}{72}{section.17.1}%
+\contentsline {section}{\numberline {17.2}Min cost to connect points}{72}{section.17.2}%
+\contentsline {section}{\numberline {17.3}Cheapest flights within $k$ stops}{73}{section.17.3}%
+\contentsline {chapter}{\numberline {18}Spanning trees and structured sparsity}{75}{chapter.18}%
+\contentsline {section}{\numberline {18.1}Reconstruct flight path}{75}{section.18.1}%
+\contentsline {section}{\numberline {18.2}Swim in rising water}{75}{section.18.2}%
+\contentsline {section}{\numberline {18.3}Alien dictionary}{76}{section.18.3}%
+\contentsline {chapter}{\numberline {19}Connectivity and low-rank adaptation}{78}{chapter.19}%
+\contentsline {section}{\numberline {19.1}Graph valid tree}{78}{section.19.1}%
+\contentsline {section}{\numberline {19.2}Number of connected components in an undirected graph}{79}{section.19.2}%
+\contentsline {section}{\numberline {19.3}Redundant connection}{79}{section.19.3}%
+\contentsline {chapter}{\numberline {20}Network flow and on-device inference}{81}{chapter.20}%
+\contentsline {section}{\numberline {20.1}Rotting oranges}{81}{section.20.1}%
+\contentsline {section}{\numberline {20.2}Surrounded regions}{81}{section.20.2}%
+\contentsline {section}{\numberline {20.3}Course schedule II}{82}{section.20.3}%
+\contentsline {section}{\numberline {20.4}Word ladder}{83}{section.20.4}%
+\contentsline {section}{\numberline {20.5}Time based key-value store}{83}{section.20.5}%
+\contentsline {chapter}{\numberline {21}Optimizing on-device inference}{85}{chapter.21}%
+\contentsline {section}{\numberline {21.1}Rotate image}{85}{section.21.1}%
+\contentsline {section}{\numberline {21.2}Spiral matrix}{85}{section.21.2}%
+\contentsline {section}{\numberline {21.3}Set matrix zeros}{86}{section.21.3}%
+\contentsline {section}{\numberline {21.4}Non cyclical number}{86}{section.21.4}%
+\contentsline {section}{\numberline {21.5}Plus one}{87}{section.21.5}%
+\contentsline {chapter}{\numberline {22}Backtracking and the research narrative}{88}{chapter.22}%
+\contentsline {section}{\numberline {22.1}Combination sum}{88}{section.22.1}%
+\contentsline {section}{\numberline {22.2}Combination sum 2}{88}{section.22.2}%
+\contentsline {section}{\numberline {22.3}Permutations}{89}{section.22.3}%
+\contentsline {chapter}{\numberline {23}Pruning the search tree}{90}{chapter.23}%
+\contentsline {section}{\numberline {23.1}Subsets 2}{90}{section.23.1}%
+\contentsline {section}{\numberline {23.2}Subsets}{90}{section.23.2}%
+\contentsline {section}{\numberline {23.3}Generate parentheses}{91}{section.23.3}%
+\contentsline {chapter}{\numberline {24}One-dimensional dynamic programming}{93}{chapter.24}%
+\contentsline {section}{\numberline {24.1}}{93}{section.24.1}%
+\contentsline {section}{\numberline {24.2}}{93}{section.24.2}%
+\contentsline {section}{\numberline {24.3}}{93}{section.24.3}%
+\contentsline {chapter}{\numberline {25}Optimizing the recurrence}{94}{chapter.25}%
+\contentsline {section}{\numberline {25.1}}{94}{section.25.1}%
+\contentsline {section}{\numberline {25.2}}{94}{section.25.2}%
+\contentsline {section}{\numberline {25.3}}{94}{section.25.3}%
+\contentsline {chapter}{\numberline {26}Sequence alignment}{95}{chapter.26}%
+\contentsline {section}{\numberline {26.1}}{95}{section.26.1}%
+\contentsline {section}{\numberline {26.2}}{95}{section.26.2}%
+\contentsline {section}{\numberline {26.3}}{95}{section.26.3}%
+\contentsline {chapter}{\numberline {27}Knapsack variants and slide revision}{96}{chapter.27}%
+\contentsline {section}{\numberline {27.1}}{96}{section.27.1}%
+\contentsline {section}{\numberline {27.2}}{96}{section.27.2}%
+\contentsline {section}{\numberline {27.3}}{96}{section.27.3}%
+\contentsline {section}{\numberline {27.4}}{96}{section.27.4}%
 \contentsline {section}{\numberline {27.5}}{96}{section.27.5}%
-\contentsline {chapter}{\numberline {28}Dynamic programming review}{97}{chapter.28}%
-\contentsline {section}{\numberline {28.1}}{97}{section.28.1}%
-\contentsline {section}{\numberline {28.2}}{97}{section.28.2}%
-\contentsline {section}{\numberline {28.3}}{97}{section.28.3}%
-\contentsline {section}{\numberline {28.4}}{97}{section.28.4}%
+\contentsline {chapter}{\numberline {28}Dynamic programming review}{98}{chapter.28}%
+\contentsline {section}{\numberline {28.1}}{98}{section.28.1}%
+\contentsline {section}{\numberline {28.2}}{98}{section.28.2}%
+\contentsline {section}{\numberline {28.3}}{98}{section.28.3}%
+\contentsline {section}{\numberline {28.4}}{98}{section.28.4}%
 \contentsline {section}{\numberline {28.5}}{98}{section.28.5}%
-\contentsline {chapter}{\numberline {29}Greedy choice and retrieval}{99}{chapter.29}%
-\contentsline {section}{\numberline {29.1}}{99}{section.29.1}%
-\contentsline {section}{\numberline {29.2}}{99}{section.29.2}%
-\contentsline {section}{\numberline {29.3}}{99}{section.29.3}%
-\contentsline {chapter}{\numberline {30}Interval merging and data pipelines}{100}{chapter.30}%
-\contentsline {section}{\numberline {30.1}}{100}{section.30.1}%
-\contentsline {section}{\numberline {30.2}}{100}{section.30.2}%
-\contentsline {section}{\numberline {30.3}}{100}{section.30.3}%
-\contentsline {chapter}{\numberline {31}Geometry and knowledge distillation}{101}{chapter.31}%
-\contentsline {section}{\numberline {31.1}}{101}{section.31.1}%
-\contentsline {section}{\numberline {31.2}}{101}{section.31.2}%
-\contentsline {section}{\numberline {31.3}}{101}{section.31.3}%
-\contentsline {chapter}{\numberline {32}Bit operations and system design}{102}{chapter.32}%
-\contentsline {section}{\numberline {32.1}}{102}{section.32.1}%
-\contentsline {section}{\numberline {32.2}}{102}{section.32.2}%
-\contentsline {section}{\numberline {32.3}}{102}{section.32.3}%
-\contentsline {chapter}{\numberline {33}Bit manipulation and design review}{103}{chapter.33}%
-\contentsline {section}{\numberline {33.1}}{103}{section.33.1}%
-\contentsline {section}{\numberline {33.2}}{103}{section.33.2}%
-\contentsline {section}{\numberline {33.3}}{103}{section.33.3}%
-\contentsline {chapter}{\numberline {34}Designing an AlphaFold inference service}{104}{chapter.34}%
-\contentsline {section}{\numberline {34.1}}{104}{section.34.1}%
-\contentsline {section}{\numberline {34.2}}{104}{section.34.2}%
-\contentsline {section}{\numberline {34.3}}{104}{section.34.3}%
-\contentsline {section}{\numberline {34.4}}{104}{section.34.4}%
+\contentsline {chapter}{\numberline {29}Greedy choice and retrieval}{100}{chapter.29}%
+\contentsline {section}{\numberline {29.1}}{100}{section.29.1}%
+\contentsline {section}{\numberline {29.2}}{100}{section.29.2}%
+\contentsline {section}{\numberline {29.3}}{100}{section.29.3}%
+\contentsline {chapter}{\numberline {30}Interval merging and data pipelines}{101}{chapter.30}%
+\contentsline {section}{\numberline {30.1}}{101}{section.30.1}%
+\contentsline {section}{\numberline {30.2}}{101}{section.30.2}%
+\contentsline {section}{\numberline {30.3}}{101}{section.30.3}%
+\contentsline {chapter}{\numberline {31}Geometry and knowledge distillation}{102}{chapter.31}%
+\contentsline {section}{\numberline {31.1}}{102}{section.31.1}%
+\contentsline {section}{\numberline {31.2}}{102}{section.31.2}%
+\contentsline {section}{\numberline {31.3}}{102}{section.31.3}%
+\contentsline {chapter}{\numberline {32}Bit operations and system design}{103}{chapter.32}%
+\contentsline {section}{\numberline {32.1}}{103}{section.32.1}%
+\contentsline {section}{\numberline {32.2}}{103}{section.32.2}%
+\contentsline {section}{\numberline {32.3}}{103}{section.32.3}%
+\contentsline {chapter}{\numberline {33}Bit manipulation and design review}{104}{chapter.33}%
+\contentsline {section}{\numberline {33.1}}{104}{section.33.1}%
+\contentsline {section}{\numberline {33.2}}{104}{section.33.2}%
+\contentsline {section}{\numberline {33.3}}{104}{section.33.3}%
+\contentsline {chapter}{\numberline {34}Designing an AlphaFold inference service}{105}{chapter.34}%
+\contentsline {section}{\numberline {34.1}}{105}{section.34.1}%
+\contentsline {section}{\numberline {34.2}}{105}{section.34.2}%
+\contentsline {section}{\numberline {34.3}}{105}{section.34.3}%
+\contentsline {section}{\numberline {34.4}}{105}{section.34.4}%
 \contentsline {section}{\numberline {34.5}}{105}{section.34.5}%
-\contentsline {chapter}{\numberline {35}Review and behavioral practice}{106}{chapter.35}%
-\contentsline {section}{\numberline {35.1}}{106}{section.35.1}%
-\contentsline {section}{\numberline {35.2}}{106}{section.35.2}%
-\contentsline {section}{\numberline {35.3}}{106}{section.35.3}%
-\contentsline {section}{\numberline {35.4}}{106}{section.35.4}%
+\contentsline {chapter}{\numberline {35}Review and behavioral practice}{107}{chapter.35}%
+\contentsline {section}{\numberline {35.1}}{107}{section.35.1}%
+\contentsline {section}{\numberline {35.2}}{107}{section.35.2}%
+\contentsline {section}{\numberline {35.3}}{107}{section.35.3}%
+\contentsline {section}{\numberline {35.4}}{107}{section.35.4}%
 \contentsline {section}{\numberline {35.5}}{107}{section.35.5}%
-\contentsline {chapter}{\numberline {36}Coding practice}{108}{chapter.36}%
-\contentsline {section}{\numberline {36.1}}{108}{section.36.1}%
-\contentsline {section}{\numberline {36.2}}{108}{section.36.2}%
-\contentsline {section}{\numberline {36.3}}{108}{section.36.3}%
-\contentsline {chapter}{\numberline {37}Back-to-back problems}{109}{chapter.37}%
-\contentsline {section}{\numberline {37.1}}{109}{section.37.1}%
-\contentsline {section}{\numberline {37.2}}{109}{section.37.2}%
-\contentsline {chapter}{\numberline {38}Revisiting search and graph problems}{110}{chapter.38}%
-\contentsline {section}{\numberline {38.1}}{110}{section.38.1}%
-\contentsline {section}{\numberline {38.2}}{110}{section.38.2}%
-\contentsline {section}{\numberline {38.3}}{110}{section.38.3}%
-\contentsline {chapter}{\numberline {39}Revisiting dynamic programming}{111}{chapter.39}%
-\contentsline {section}{\numberline {39.1}}{111}{section.39.1}%
-\contentsline {section}{\numberline {39.2}}{111}{section.39.2}%
-\contentsline {section}{\numberline {39.3}}{111}{section.39.3}%
-\contentsline {chapter}{\numberline {40}Algorithms and hardware review}{112}{chapter.40}%
-\contentsline {chapter}{\numberline {41}A simulated interview loop}{113}{chapter.41}%
-\contentsline {chapter}{\numberline {42}Rest and equipment checks}{114}{chapter.42}%
+\contentsline {chapter}{\numberline {36}Coding practice}{109}{chapter.36}%
+\contentsline {section}{\numberline {36.1}}{109}{section.36.1}%
+\contentsline {section}{\numberline {36.2}}{109}{section.36.2}%
+\contentsline {section}{\numberline {36.3}}{109}{section.36.3}%
+\contentsline {chapter}{\numberline {37}Back-to-back problems}{110}{chapter.37}%
+\contentsline {section}{\numberline {37.1}}{110}{section.37.1}%
+\contentsline {section}{\numberline {37.2}}{110}{section.37.2}%
+\contentsline {chapter}{\numberline {38}Revisiting search and graph problems}{111}{chapter.38}%
+\contentsline {section}{\numberline {38.1}}{111}{section.38.1}%
+\contentsline {section}{\numberline {38.2}}{111}{section.38.2}%
+\contentsline {section}{\numberline {38.3}}{111}{section.38.3}%
+\contentsline {chapter}{\numberline {39}Revisiting dynamic programming}{112}{chapter.39}%
+\contentsline {section}{\numberline {39.1}}{112}{section.39.1}%
+\contentsline {section}{\numberline {39.2}}{112}{section.39.2}%
+\contentsline {section}{\numberline {39.3}}{112}{section.39.3}%
+\contentsline {chapter}{\numberline {40}Algorithms and hardware review}{113}{chapter.40}%
+\contentsline {chapter}{\numberline {41}A simulated interview loop}{114}{chapter.41}%
+\contentsline {chapter}{\numberline {42}Rest and equipment checks}{115}{chapter.42}%

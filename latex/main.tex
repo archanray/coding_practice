@@ -1,9 +1,11 @@
 % Set main.tex as the Overleaf main document and use pdfLaTeX.
-% Edit notebook.tex as usual. Compile it directly for syntax highlighting.
+% With \showcodetrue in notebook.tex, this wrapper prints plain code.
+% Compile notebook.tex directly for syntax highlighting.
 \RequirePackage{verbatim}
 \DeclareUnicodeCharacter{2264}{\ensuremath{\leq}}
 \makeatletter
 \AddToHook{begindocument/end}{%
+  \ifshowcode
   \renewenvironment{lstlisting}{%
     \fontsize{9}{10.3}\selectfont
     \setlength{\parskip}{0pt}%
@@ -14,6 +16,7 @@
     \def\verbatim@processline{\rightskip=0pt plus 1fil\OriginalLine}%
     \verbatim
   }{\endverbatim}%
+  \fi
 }
 \makeatother
 \input{notebook.tex}
