@@ -24,7 +24,7 @@
 
 % Switch to \showcodefalse or \showcodetrue accordingly.
 \newif\ifshowcode
-\showcodetrue
+\showcodefalse
 \ifshowcode
 \usepackage{listings}
 
@@ -4286,23 +4286,103 @@ class Solution:
 \studyday{Optimizing the recurrence}
 \coding{Solve 3 NeetCode problems (Advanced 1-D Dynamic Programming optimization).}
 \begin{notes}
-\problem{}
-\sourcefile{}
+\problem{House robber 2}
+Variant of the house robber problem.
+Observe, in one, you must start with 1st, and in the other you must end with nth house. 
+Run two DPs accordingly and choose max.
+We again run bottom-up DPs.
+\sourcefile{DP1_house_robber_2.py}
 \begin{lstlisting}
+class Solution:
+    def runner(self, nums):
+        if not nums:
+            return 0
+        if len(nums) == 1:
+            return nums[0]
+
+        dp = [0] * (self.n-1)
+        dp[0] = nums[0]
+        dp[1] = max(nums[0], nums[1])
+        for i in range(2,self.n-1):
+            dp[i] = max(dp[i-1], dp[i-2]+nums[i])
+        return dp[-1]
+    def rob(self, nums: list[int]) -> int:
+        self.n = len(nums)
+        if self.n == 1:
+            return nums[0]
+        return max(self.runner(nums[1:]), self.runner(nums[:self.n-1]))
 \end{lstlisting}
 \begin{timecomplexity}{Time and space complexity}
 \end{timecomplexity}
 
-\problem{}
-\sourcefile{}
+\problem{Longest palindromic substring}
+The solution to this is called Manacher's algorithm.
+Insert $\#$ or any other special character between each characters in the string.
+The DP tracks the length of palindrome centered at each character.
+Maintain two pointer, center and right.
+For each $i$, expand around $i$, if palindrome expands beyond right, update center and right.
+After processing find index with longest palindrome and return the palindrome.
+
+This cal also be done using two points only and as 2D DP, which are left as worthy exercises.
+\sourcefile{DP1_LPS.py}
 \begin{lstlisting}
+class Solution:
+    def manacher(self, s):
+        t = "#"+"#".join(s)+"#"
+        n = len(t)
+        dp = [0] * (n)
+        l, r = 0, 0
+        for i in range(n):
+            if i < r:
+                dp[i] = min( r-i, dp[ l + (r-i) ] )
+            else:
+                dp[i] = 0
+            while i + dp[i] + 1 < n and i - dp[i] - 1 >= 0 and t[i + dp[i] + 1] == t[i - dp[i] - 1]:
+                dp[i] += 1
+            if i + dp[i] > r:
+                l, r = i - dp[i], i + dp[i]
+        return dp
+    def longestPalindrome(self, s: str) -> str:
+        dp = self.manacher(s)
+        result_length, center_idx = max((v, i) for i, v in enumerate(dp))
+        result_idx = (center_idx - result_length) // 2
+        return s[result_idx:result_idx+result_length]
 \end{lstlisting}
 \begin{timecomplexity}{Time and space complexity}
 \end{timecomplexity}
 
-\problem{}
-\sourcefile{}
+\problem{Palindromic substrings}
+Naive is start at each index and expand out. 
+However, similar to the previous one, we again use Manacher's algorithm.
+Just know that each center contributes towards $(i+1) / 2$ palindromes.
+So count accordingly.
+
+As an exercise try doing this same problem using DP2 and two pointer.
+\sourcefile{DP1_palindromic_substrings.py}
 \begin{lstlisting}
+class Solution:
+    def manacher(self, s):
+        t = "#"+"#".join(s)+"#"
+        n = len(t)
+        dp = [0] * n
+        l, r = 0, 0
+        for i in range(n):
+            if i < r:
+                dp[i] = min( r-i, dp[l + (r-i)])
+            else:
+                dp[i] = 0
+            while i + dp[i] + 1 < n and i - dp[i] - 1 >= 0 and t[i + dp[i] + 1] == t[i - dp[i] - 1]:
+                dp[i] += 1
+            while i + dp[i] > r:
+                l, r = i - dp[i], i+dp[i]
+        return dp
+
+    def countSubstrings(self, s: str) -> int:
+        dp = self.manacher(s)
+        result = 0
+        for i in dp:
+            result += (i + 1) // 2
+        return result
 \end{lstlisting}
 \begin{timecomplexity}{Time and space complexity}
 \end{timecomplexity}
