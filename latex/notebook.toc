@@ -126,76 +126,76 @@
 \contentsline {section}{\numberline {23.2}Subsets}{90}{section.23.2}%
 \contentsline {section}{\numberline {23.3}Generate parentheses}{91}{section.23.3}%
 \contentsline {chapter}{\numberline {24}One-dimensional dynamic programming}{93}{chapter.24}%
-\contentsline {section}{\numberline {24.1}}{93}{section.24.1}%
-\contentsline {section}{\numberline {24.2}}{93}{section.24.2}%
-\contentsline {section}{\numberline {24.3}}{93}{section.24.3}%
-\contentsline {chapter}{\numberline {25}Optimizing the recurrence}{94}{chapter.25}%
-\contentsline {section}{\numberline {25.1}}{94}{section.25.1}%
-\contentsline {section}{\numberline {25.2}}{94}{section.25.2}%
-\contentsline {section}{\numberline {25.3}}{94}{section.25.3}%
-\contentsline {chapter}{\numberline {26}Sequence alignment}{95}{chapter.26}%
-\contentsline {section}{\numberline {26.1}}{95}{section.26.1}%
-\contentsline {section}{\numberline {26.2}}{95}{section.26.2}%
-\contentsline {section}{\numberline {26.3}}{95}{section.26.3}%
-\contentsline {chapter}{\numberline {27}Knapsack variants and slide revision}{96}{chapter.27}%
-\contentsline {section}{\numberline {27.1}}{96}{section.27.1}%
-\contentsline {section}{\numberline {27.2}}{96}{section.27.2}%
-\contentsline {section}{\numberline {27.3}}{96}{section.27.3}%
-\contentsline {section}{\numberline {27.4}}{96}{section.27.4}%
-\contentsline {section}{\numberline {27.5}}{96}{section.27.5}%
-\contentsline {chapter}{\numberline {28}Dynamic programming review}{98}{chapter.28}%
-\contentsline {section}{\numberline {28.1}}{98}{section.28.1}%
-\contentsline {section}{\numberline {28.2}}{98}{section.28.2}%
-\contentsline {section}{\numberline {28.3}}{98}{section.28.3}%
-\contentsline {section}{\numberline {28.4}}{98}{section.28.4}%
-\contentsline {section}{\numberline {28.5}}{98}{section.28.5}%
-\contentsline {chapter}{\numberline {29}Greedy choice and retrieval}{100}{chapter.29}%
-\contentsline {section}{\numberline {29.1}}{100}{section.29.1}%
-\contentsline {section}{\numberline {29.2}}{100}{section.29.2}%
-\contentsline {section}{\numberline {29.3}}{100}{section.29.3}%
-\contentsline {chapter}{\numberline {30}Interval merging and data pipelines}{101}{chapter.30}%
-\contentsline {section}{\numberline {30.1}}{101}{section.30.1}%
-\contentsline {section}{\numberline {30.2}}{101}{section.30.2}%
-\contentsline {section}{\numberline {30.3}}{101}{section.30.3}%
-\contentsline {chapter}{\numberline {31}Geometry and knowledge distillation}{102}{chapter.31}%
-\contentsline {section}{\numberline {31.1}}{102}{section.31.1}%
-\contentsline {section}{\numberline {31.2}}{102}{section.31.2}%
-\contentsline {section}{\numberline {31.3}}{102}{section.31.3}%
-\contentsline {chapter}{\numberline {32}Bit operations and system design}{103}{chapter.32}%
-\contentsline {section}{\numberline {32.1}}{103}{section.32.1}%
-\contentsline {section}{\numberline {32.2}}{103}{section.32.2}%
-\contentsline {section}{\numberline {32.3}}{103}{section.32.3}%
-\contentsline {chapter}{\numberline {33}Bit manipulation and design review}{104}{chapter.33}%
-\contentsline {section}{\numberline {33.1}}{104}{section.33.1}%
-\contentsline {section}{\numberline {33.2}}{104}{section.33.2}%
-\contentsline {section}{\numberline {33.3}}{104}{section.33.3}%
-\contentsline {chapter}{\numberline {34}Designing an AlphaFold inference service}{105}{chapter.34}%
-\contentsline {section}{\numberline {34.1}}{105}{section.34.1}%
-\contentsline {section}{\numberline {34.2}}{105}{section.34.2}%
-\contentsline {section}{\numberline {34.3}}{105}{section.34.3}%
-\contentsline {section}{\numberline {34.4}}{105}{section.34.4}%
-\contentsline {section}{\numberline {34.5}}{105}{section.34.5}%
-\contentsline {chapter}{\numberline {35}Review and behavioral practice}{107}{chapter.35}%
-\contentsline {section}{\numberline {35.1}}{107}{section.35.1}%
-\contentsline {section}{\numberline {35.2}}{107}{section.35.2}%
-\contentsline {section}{\numberline {35.3}}{107}{section.35.3}%
-\contentsline {section}{\numberline {35.4}}{107}{section.35.4}%
-\contentsline {section}{\numberline {35.5}}{107}{section.35.5}%
-\contentsline {chapter}{\numberline {36}Coding practice}{109}{chapter.36}%
-\contentsline {section}{\numberline {36.1}}{109}{section.36.1}%
-\contentsline {section}{\numberline {36.2}}{109}{section.36.2}%
-\contentsline {section}{\numberline {36.3}}{109}{section.36.3}%
-\contentsline {chapter}{\numberline {37}Back-to-back problems}{110}{chapter.37}%
-\contentsline {section}{\numberline {37.1}}{110}{section.37.1}%
-\contentsline {section}{\numberline {37.2}}{110}{section.37.2}%
-\contentsline {chapter}{\numberline {38}Revisiting search and graph problems}{111}{chapter.38}%
-\contentsline {section}{\numberline {38.1}}{111}{section.38.1}%
-\contentsline {section}{\numberline {38.2}}{111}{section.38.2}%
-\contentsline {section}{\numberline {38.3}}{111}{section.38.3}%
-\contentsline {chapter}{\numberline {39}Revisiting dynamic programming}{112}{chapter.39}%
-\contentsline {section}{\numberline {39.1}}{112}{section.39.1}%
-\contentsline {section}{\numberline {39.2}}{112}{section.39.2}%
-\contentsline {section}{\numberline {39.3}}{112}{section.39.3}%
-\contentsline {chapter}{\numberline {40}Algorithms and hardware review}{113}{chapter.40}%
-\contentsline {chapter}{\numberline {41}A simulated interview loop}{114}{chapter.41}%
-\contentsline {chapter}{\numberline {42}Rest and equipment checks}{115}{chapter.42}%
+\contentsline {section}{\numberline {24.1}Climbing stairs}{93}{section.24.1}%
+\contentsline {section}{\numberline {24.2}Min cost climbing stairs}{93}{section.24.2}%
+\contentsline {section}{\numberline {24.3}House robber}{94}{section.24.3}%
+\contentsline {chapter}{\numberline {25}Optimizing the recurrence}{95}{chapter.25}%
+\contentsline {section}{\numberline {25.1}}{95}{section.25.1}%
+\contentsline {section}{\numberline {25.2}}{95}{section.25.2}%
+\contentsline {section}{\numberline {25.3}}{95}{section.25.3}%
+\contentsline {chapter}{\numberline {26}Sequence alignment}{96}{chapter.26}%
+\contentsline {section}{\numberline {26.1}}{96}{section.26.1}%
+\contentsline {section}{\numberline {26.2}}{96}{section.26.2}%
+\contentsline {section}{\numberline {26.3}}{96}{section.26.3}%
+\contentsline {chapter}{\numberline {27}Knapsack variants and slide revision}{97}{chapter.27}%
+\contentsline {section}{\numberline {27.1}}{97}{section.27.1}%
+\contentsline {section}{\numberline {27.2}}{97}{section.27.2}%
+\contentsline {section}{\numberline {27.3}}{97}{section.27.3}%
+\contentsline {section}{\numberline {27.4}}{97}{section.27.4}%
+\contentsline {section}{\numberline {27.5}}{97}{section.27.5}%
+\contentsline {chapter}{\numberline {28}Dynamic programming review}{99}{chapter.28}%
+\contentsline {section}{\numberline {28.1}}{99}{section.28.1}%
+\contentsline {section}{\numberline {28.2}}{99}{section.28.2}%
+\contentsline {section}{\numberline {28.3}}{99}{section.28.3}%
+\contentsline {section}{\numberline {28.4}}{99}{section.28.4}%
+\contentsline {section}{\numberline {28.5}}{99}{section.28.5}%
+\contentsline {chapter}{\numberline {29}Greedy choice and retrieval}{101}{chapter.29}%
+\contentsline {section}{\numberline {29.1}}{101}{section.29.1}%
+\contentsline {section}{\numberline {29.2}}{101}{section.29.2}%
+\contentsline {section}{\numberline {29.3}}{101}{section.29.3}%
+\contentsline {chapter}{\numberline {30}Interval merging and data pipelines}{102}{chapter.30}%
+\contentsline {section}{\numberline {30.1}}{102}{section.30.1}%
+\contentsline {section}{\numberline {30.2}}{102}{section.30.2}%
+\contentsline {section}{\numberline {30.3}}{102}{section.30.3}%
+\contentsline {chapter}{\numberline {31}Geometry and knowledge distillation}{103}{chapter.31}%
+\contentsline {section}{\numberline {31.1}}{103}{section.31.1}%
+\contentsline {section}{\numberline {31.2}}{103}{section.31.2}%
+\contentsline {section}{\numberline {31.3}}{103}{section.31.3}%
+\contentsline {chapter}{\numberline {32}Bit operations and system design}{104}{chapter.32}%
+\contentsline {section}{\numberline {32.1}}{104}{section.32.1}%
+\contentsline {section}{\numberline {32.2}}{104}{section.32.2}%
+\contentsline {section}{\numberline {32.3}}{104}{section.32.3}%
+\contentsline {chapter}{\numberline {33}Bit manipulation and design review}{105}{chapter.33}%
+\contentsline {section}{\numberline {33.1}}{105}{section.33.1}%
+\contentsline {section}{\numberline {33.2}}{105}{section.33.2}%
+\contentsline {section}{\numberline {33.3}}{105}{section.33.3}%
+\contentsline {chapter}{\numberline {34}Designing an AlphaFold inference service}{106}{chapter.34}%
+\contentsline {section}{\numberline {34.1}}{106}{section.34.1}%
+\contentsline {section}{\numberline {34.2}}{106}{section.34.2}%
+\contentsline {section}{\numberline {34.3}}{106}{section.34.3}%
+\contentsline {section}{\numberline {34.4}}{106}{section.34.4}%
+\contentsline {section}{\numberline {34.5}}{106}{section.34.5}%
+\contentsline {chapter}{\numberline {35}Review and behavioral practice}{108}{chapter.35}%
+\contentsline {section}{\numberline {35.1}}{108}{section.35.1}%
+\contentsline {section}{\numberline {35.2}}{108}{section.35.2}%
+\contentsline {section}{\numberline {35.3}}{108}{section.35.3}%
+\contentsline {section}{\numberline {35.4}}{108}{section.35.4}%
+\contentsline {section}{\numberline {35.5}}{108}{section.35.5}%
+\contentsline {chapter}{\numberline {36}Coding practice}{110}{chapter.36}%
+\contentsline {section}{\numberline {36.1}}{110}{section.36.1}%
+\contentsline {section}{\numberline {36.2}}{110}{section.36.2}%
+\contentsline {section}{\numberline {36.3}}{110}{section.36.3}%
+\contentsline {chapter}{\numberline {37}Back-to-back problems}{111}{chapter.37}%
+\contentsline {section}{\numberline {37.1}}{111}{section.37.1}%
+\contentsline {section}{\numberline {37.2}}{111}{section.37.2}%
+\contentsline {chapter}{\numberline {38}Revisiting search and graph problems}{112}{chapter.38}%
+\contentsline {section}{\numberline {38.1}}{112}{section.38.1}%
+\contentsline {section}{\numberline {38.2}}{112}{section.38.2}%
+\contentsline {section}{\numberline {38.3}}{112}{section.38.3}%
+\contentsline {chapter}{\numberline {39}Revisiting dynamic programming}{113}{chapter.39}%
+\contentsline {section}{\numberline {39.1}}{113}{section.39.1}%
+\contentsline {section}{\numberline {39.2}}{113}{section.39.2}%
+\contentsline {section}{\numberline {39.3}}{113}{section.39.3}%
+\contentsline {chapter}{\numberline {40}Algorithms and hardware review}{114}{chapter.40}%
+\contentsline {chapter}{\numberline {41}A simulated interview loop}{115}{chapter.41}%
+\contentsline {chapter}{\numberline {42}Rest and equipment checks}{116}{chapter.42}%

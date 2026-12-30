@@ -4209,23 +4209,68 @@ class Solution:
 \studyday{One-dimensional dynamic programming}
 \coding{Solve 3 NeetCode problems (1-D Dynamic Programming basics).}
 \begin{notes}
-\problem{}
-\sourcefile{}
+\problem{Climbing stairs}
+We use a bottom-up DP approach. 
+To reach step $i$, we can come from either of $i-1$ or $i-2$. 
+So the total ways to reach is the sum of ways to reach $dp[i-1]$ and $dp[i-2]$. 
+We use this principle. 
+One way to optimize space complexity is to keep track of the last two only.
+
+\sourcefile{DP1_climbing_stairs.py}
 \begin{lstlisting}
+class Solution:
+    def climbStairs(self, n: int) -> int:
+        if n <= 2:
+            return n
+        dp = [0] * (n+1)
+        dp[1], dp[2] = 1, 2
+        for i in range(3,n+1):
+            dp[i] = dp[i-1] + dp[i-2]
+        return dp[n]
 \end{lstlisting}
 \begin{timecomplexity}{Time and space complexity}
 \end{timecomplexity}
 
-\problem{}
-\sourcefile{}
+\problem{Min cost climbing stairs}
+Same as before, we again use a bottom up approach. 
+Note, since the cost is given per row here, we just use that to optimize.
+\sourcefile{DP1_min_cost_climbing_stairs.py}
 \begin{lstlisting}
+class Solution:
+    def minCostClimbingStairs(self, cost: list[int]) -> int:
+        n = len(cost)
+        dp = [0] * (n+1)
+        
+        for i in range(2, n+1):
+            dp[i] = min(dp[i-1] + cost[i-1], dp[i-2] + cost[i-2])
+            
+        return dp[n]
 \end{lstlisting}
 \begin{timecomplexity}{Time and space complexity}
 \end{timecomplexity}
 
-\problem{}
-\sourcefile{}
+\problem{House robber}
+Similar to before, we again use a bottom up approach.
+At any point we check if $dp[i-1]$ is greater than $dp[i-2]+nums[i]$.
+The rest of the task remains in initializing correctly.
+\sourcefile{DP1_house_robber.py}
 \begin{lstlisting}
+class Solution:
+    def rob(self, nums: list[int]) -> int:
+        if not nums:
+            return 0
+        
+        n = len(nums)
+        if n == 1:
+            return nums[0]
+        dp = [0] * n
+        dp[0] = nums[0]
+        dp[1] = max(nums[0], nums[1])
+        
+        for i in range(2, n):
+            dp[i] = max(dp[i-1], dp[i-2]+nums[i])
+        
+        return dp[n-1]
 \end{lstlisting}
 \begin{timecomplexity}{Time and space complexity}
 \end{timecomplexity}

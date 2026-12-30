@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.25 (MiKTeX 23.10.12) (preloaded format=pdflatex 2023.11.26)  29 DEC 2026 15:28
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (MiKTeX 23.10.12) (preloaded format=pdflatex 2023.11.26)  29 DEC 2026 19:35
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -721,98 +721,105 @@ Day 23.
 Day 24.
 [93
 
-]
+] [94]
 Day 25.
-[94
-
-]
-Day 26.
 [95
 
 ]
-Day 27.
+Day 26.
 [96
 
-] [97]
-Day 28.
-[98
-
-] [99]
-Day 29.
-[100
-
 ]
-Day 30.
+Day 27.
+[97
+
+] [98]
+Day 28.
+[99
+
+] [100]
+Day 29.
 [101
 
 ]
-Day 31.
+Day 30.
 [102
 
 ]
-Day 32.
+Day 31.
 [103
 
 ]
-Day 33.
+Day 32.
 [104
 
 ]
-Day 34.
+Day 33.
 [105
 
-] [106]
-Day 35.
-[107
-
-] [108]
-Day 36.
-[109
-
 ]
-Day 37.
+Day 34.
+[106
+
+] [107]
+Day 35.
+[108
+
+] [109]
+Day 36.
 [110
 
 ]
-Day 38.
+Day 37.
 [111
 
 ]
-Day 39.
+Day 38.
 [112
 
 ]
-Day 40.
+Day 39.
 [113
 
 ]
-Day 41.
+Day 40.
 [114
 
 ]
-Day 42.
+Day 41.
 [115
+
+]
+Day 42.
+[116
 
 ] (notebook.aux)
  ***********
 LaTeX2e <2023-11-01>
 L3 programming layer <2023-11-09>
  ***********
-Package rerunfilecheck Info: File `notebook.out' has not changed.
-(rerunfilecheck)             Checksum: 8F1B9D0490608BDD6DAEB8F4A6DE655A;26337.
+
+
+Package rerunfilecheck Warning: File `notebook.out' has changed.
+(rerunfilecheck)                Rerun to get outlines right
+(rerunfilecheck)                or use package `bookmark'.
+
+Package rerunfilecheck Info: Checksums for `notebook.out':
+(rerunfilecheck)             Before: 8F1B9D0490608BDD6DAEB8F4A6DE655A;26337
+(rerunfilecheck)             After:  F4847C1C5ECD9BF0943BF669EAAA9E6F;26631.
  ) 
 Here is how much of TeX's memory you used:
- 17083 strings out of 474587
- 263109 string characters out of 5745229
+ 17123 strings out of 474587
+ 263700 string characters out of 5745229
  2471558 words of memory out of 5000000
- 35902 multiletter control sequences out of 15000+600000
+ 35907 multiletter control sequences out of 15000+600000
  664735 words of font info for 93 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
  79i,13n,93p,752b,2065s stack positions out of 10000i,1000n,20000p,200000b,200000s
 <C:/Users/Archan/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmbx10.pfb><C:/Users/Archan/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmbx12.pfb><C:/Users/Archan/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmex10.pfb><C:/Users/Archan/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmmi10.pfb><C:/Users/Archan/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmmi12.pfb><C:/Users/Archan/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmmi8.pfb><C:/Users/Archan/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr10.pfb><C:/Users/Archan/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr12.pfb><C:/Users/Archan/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr8.pfb><C:/Users/Archan/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmri10.pfb><C:/Users/Archan/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmri12.pfb><C:/Users/Archan/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmss10.pfb><C:/Users/Archan/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmssbx10.pfb><C:/Users/Archan/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmsy10.pfb><C:/Users/Archan/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmsy8.pfb><C:/Users/Archan/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmsy9.pfb><C:/Users/Archan/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmtk10.pfb><C:/Users/Archan/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmtt10.pfb><C:/Users/Archan/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmtt9.pfb>
-Output written on notebook.pdf (119 pages, 1155229 bytes).
+Output written on notebook.pdf (120 pages, 1164205 bytes).
 PDF statistics:
- 4978 PDF objects out of 5155 (max. 8388607)
- 3154 named destinations out of 3580 (max. 500000)
+ 5026 PDF objects out of 5155 (max. 8388607)
+ 3189 named destinations out of 3580 (max. 500000)
  1473 words of extra memory for PDF output out of 10000 (max. 10000000)
 
