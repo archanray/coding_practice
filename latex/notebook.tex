@@ -4798,23 +4798,59 @@ class Solution:
 \studyday{Bit operations and system design}
 \coding{Solve 3 NeetCode problems (Bit Manipulation basics).}
 \begin{notes}
-\problem{}
-\sourcefile{}
+\problem{Single number}
+Sorting through and finding the number is easy.
+One can also use a hash and then keep checking for collision to find the only number with no collision.
+However, observe that performing XOR $a\oplus b = 0$ and $a\oplus 0 = a$.
+Also XOR is commutative and associative!
+So if we just XOR all the numbers we will find the one!
+
+\sourcefile{BM_single_number.py}
 \begin{lstlisting}
+class Solution:
+    def singleNumber(self, nums: list[int]) -> int:
+        result = 0
+        for num in nums:
+            result = result ^ num
+        return result
 \end{lstlisting}
 \begin{timecomplexity}{Time and space complexity}
 \end{timecomplexity}
 
-\problem{}
-\sourcefile{}
+\problem{Number of 1 bits}
+Again one can just run a decimal to binary conversion and keep track of ones. 
+However, that might take a long time.
+This is same as finding the Hamming weight of a number.
+If we subtract $1$ from the number it flips the rightmost $1$ to $0$, and everything to that index's right is set to $1$.
+Furthermore, performing $n \wedge (n-1)$ removes the rightmost $1$ bit from $n$.
+\sourcefile{BM_num_one_bits.py}
 \begin{lstlisting}
+class Solution:
+    def hammingWeight(self, n: int) -> int:
+        result = 0
+        while n:
+            n &= n-1
+            result += 1
+        return result
 \end{lstlisting}
 \begin{timecomplexity}{Time and space complexity}
 \end{timecomplexity}
 
-\problem{}
-\sourcefile{}
+\problem{Counting bits}
+One can count the bits as before for every number in the range $[0,n]$.
+However, clearly this has a DP solution. We employ that here.
+\sourcefile{BM_counting_bits.py}
 \begin{lstlisting}
+class Solution:
+    def countBits(self, n: int) -> list[int]:
+        dp = [0] * (n+1)
+        offset = 1
+
+        for i in range(1, n+1):
+            if offset * 2 == i:
+                offset = i
+            dp[i] = 1+ dp[i-offset]
+        return dp
 \end{lstlisting}
 \begin{timecomplexity}{Time and space complexity}
 \end{timecomplexity}
