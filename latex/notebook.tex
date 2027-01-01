@@ -24,7 +24,7 @@
 
 % Switch to \showcodefalse or \showcodetrue accordingly.
 \newif\ifshowcode
-\showcodefalse
+\showcodetrue
 \ifshowcode
 \usepackage{listings}
 
@@ -4866,23 +4866,67 @@ class Solution:
 \studyday{Bit manipulation and design review}
 \coding{Solve 3 NeetCode problems (Advanced Bit Manipulation / Tricks).}
 \begin{notes}
-\problem{}
-\sourcefile{}
+\problem{Reverse bits}
+The input is a 32 bit integer. 
+Naive is to first compute all the bits, and then flip them and recompute back.
+Instead, for each bit position from $0$ to $31$, we can extract the $i$th bit of $n$, shift this bit to position $31-i$, and then add it to the result.
+\sourcefile{BM_reverse_bits.py}
 \begin{lstlisting}
+class Solution:
+    def reverseBits(self, n: int) -> int:
+        result = 0
+        for i in range(32):
+            bit = (n >> i) & 1
+            result += (bit << (31-i))
+        return result
 \end{lstlisting}
 \begin{timecomplexity}{Time and space complexity}
 \end{timecomplexity}
 
-\problem{}
-\sourcefile{}
+\problem{Missing number}
+Well you can iter through the list, and see if the number exist (if the list is sorted), else you'd incur the cost of sorting.
+You can also construct a hash set (or a normal set), but then this would require about $O(n)$ extra space.
+Then one can iter from $0$ to $n-1$, compute the XOR or iter and numbers. The answer is either 0 or the missing number. 
+So keep track of the flag is $0$ exists.
+finally the sum of $n-1$ natural numbers are known to be $n(n-1)/2$. 
+Do the sum and return the difference, and check for $0$.
+\sourcefile{BM_missing_number.py}
 \begin{lstlisting}
+class Solution:
+    def missingNumberXOR(self, nums: list[int]) -> int:
+        n = len(nums)
+        result = n
+        for i in range(n):
+            result = result ^ (i^ nums[i])
+        return result
+    def missingNumber(self, nums):
+        n = len(nums)
+        result = n
+        for i in range(n):
+            result += i - nums[i]
+        return result
 \end{lstlisting}
 \begin{timecomplexity}{Time and space complexity}
 \end{timecomplexity}
 
-\problem{}
-\sourcefile{}
+\problem{Sum of two integers}
+Observe that $a \oplus b$ gives bit by bit sum ignoring carry.
+$a ^ b$ gives us the information where both bits are same. 
+So shifting by $1$ using $\ll 1$ gives us whether carry needs to be accounted for.
+Keep doing this until no carry is left, and we are done!
+\sourcefile{BM_sum_ints.py}
 \begin{lstlisting}
+class Solution:
+    def getSum(self, a: int, b: int) -> int:
+        MASK = 0xFFFFFFFF
+        MAX_INT = 0x7FFFFFFF
+        
+        while b != 0:
+            carry = (a & b) << 1
+            a = (a ^ b) & MASK
+            b = carry & MASK
+        
+        return a if a <= MAX_INT else ~(a ^ MASK)
 \end{lstlisting}
 \begin{timecomplexity}{Time and space complexity}
 \end{timecomplexity}
